@@ -29,7 +29,8 @@ type Server struct {
 	// notificación de prueba. Solo para desarrollo: no tiene autenticación.
 	PushTestRoute bool
 	// Purchases guarda las suscripciones; Verifier comprueba la firma de
-	// Apple. Sin Verifier, POST /purchases responde 503.
+	// Apple (main lo arma con la raíz embebida). Sin Verifier, POST /purchases
+	// responde 503.
 	Purchases billing.Store
 	Verifier  *billing.Verifier
 	Now       func() time.Time
@@ -310,7 +311,7 @@ func (s *Server) postPurchase(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.Verifier == nil {
-		writeError(w, http.StatusServiceUnavailable, "La API corre sin la raíz de Apple (APPSTORE_ROOT_CA): las compras están desactivadas.")
+		writeError(w, http.StatusServiceUnavailable, "La API corre sin verificador de compras: las compras están desactivadas.")
 		return
 	}
 	var req purchaseRequest
