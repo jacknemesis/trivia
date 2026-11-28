@@ -84,6 +84,19 @@ struct LessonView: View {
         }
         .background(.white)
         .animation(.spring(response: 0.3, dampingFraction: 0.9), value: model.phase)
+        .onChange(of: model.phase) { _, new in
+            switch new {
+            case .correct: SoundPlayer.shared.play(.correct(combo: model.combo))
+            case .wrong: SoundPlayer.shared.play(.error)
+            default: break
+            }
+        }
+        .onChange(of: model.selection) { _, new in
+            if new != nil, model.phase == .answering { SoundPlayer.shared.play(.toque) }
+        }
+        .onChange(of: model.picked) { _, _ in
+            if model.phase == .answering { SoundPlayer.shared.play(.toque) }
+        }
         .sensoryFeedback(trigger: model.phase) { _, new -> SensoryFeedback? in
             switch new {
             case .correct: return model.justLit ? .impact(weight: .heavy) : .success
@@ -177,7 +190,11 @@ struct LessonView: View {
     private func finish() async {
         guard !finished else { return }
         finished = true
+        // Si hoy no había jugado, esta lección suma un día a la racha.
+        let extendsStreak = !progress.playedToday()
         progress.finishLesson(verseID: model.lesson.verseId, xpEarned: model.xpEarned)
+        SoundPlayer.shared.play(.leccionCompleta)
+        if extendsStreak { SoundPlayer.shared.play(.racha, after: 1.8) }
         // El motor de repaso vive en la API; si no responde, el progreso local
         // ya quedó guardado y la lección no se pierde.
         for (verseID, correct) in model.verseResults {

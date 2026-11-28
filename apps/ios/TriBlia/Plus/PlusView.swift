@@ -205,7 +205,7 @@ struct PaywallView: View {
         defer { buying = false }
         do {
             switch try await purchases.purchase(selected) {
-            case .purchased: break // PlusView pasa a mostrar el plan.
+            case .purchased: SoundPlayer.shared.play(.recompensa) // PlusView pasa a mostrar el plan.
             case .pending: message = Message(text: "Tu compra quedó pendiente de aprobación. Plus se activa en cuanto se confirme.", isError: false)
             case .cancelled: break
             }

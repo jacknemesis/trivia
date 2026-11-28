@@ -25,6 +25,11 @@ targets:
       - path: ../../assets/personajes/leo
         buildPhase: resources
         optional: true
+      # Sonidos (AAC) generados por assets/sonidos/generar.py; provisionales.
+      # SoundPlayer los busca por nombre en la raíz del bundle.
+      - path: ../../assets/sonidos/app
+        buildPhase: resources
+        optional: true
     settings:
       base:
         # App ID registrado en Apple con Push Notifications. La app en

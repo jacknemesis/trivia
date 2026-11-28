@@ -22,6 +22,7 @@ backend/
   internal/httpapi      rutas /v1
 apps/ios/               app SwiftUI (iOS 26+), proyecto con XcodeGen
 assets/personajes/      ilustraciones provisionales del elenco
+assets/sonidos/         sonidos provisionales (generar.py los sintetiza; app/ va en el bundle)
 docs/origen/            material de producto y diseño
 ```
 
