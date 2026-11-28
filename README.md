@@ -64,6 +64,16 @@ El usuario todavía es un id anónimo del dispositivo y la memoria vive en RAM (
 
 Diseño completo en [docs/diseno-compras.md](docs/diseno-compras.md). La API verifica cada transacción contra Apple Root CA - G3, un certificado público que va embebido en el binario (`backend/internal/billing/AppleRootCA-G3.cer`, vence en 2039); al arrancar se comprueba su huella SHA-256. Las transacciones de Sandbox y de Production se aceptan las dos (App Review compra en Sandbox); las del entorno Xcode (archivo `.storekit` local) se rechazan porque no las firma Apple.
 
+### En la app
+
+TriBlia Plus está apagado (`TRIBLIA_PLUS_ENABLED: NO` en `project.yml`). Para verlo en el simulador, con las compras de `apps/ios/TriBlia.storekit`:
+
+```bash
+xcrun simctl launch "TriBlia iPhone" app.triblia.ios -tribliaPaywall settings
+```
+
+`Purchases` (StoreKit 2) desbloquea con lo que dice StoreKit y manda cada transacción a `POST /purchases`. Antes de publicar falta: crear los productos en App Store Connect y publicar una política de privacidad (`TRIBLIA_PRIVACY_URL`).
+
 ## Notificaciones push
 
 La app está en App Store Connect como «Triblia» (Apple ID 6840240204, bundle `app.triblia.ios`; «Trivia Biblia» ya estaba tomado como nombre de tienda). En el iPhone se llama «Trivia Biblia».

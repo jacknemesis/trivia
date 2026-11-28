@@ -53,6 +53,16 @@ struct APIClient: Sendable {
         return try await send(req)
     }
 
+    /// Manda una transacción firmada por Apple para que la API la verifique y
+    /// guarde la suscripción.
+    func reportPurchase(user: String, signedTransaction: String) async throws {
+        var req = URLRequest(url: baseURL.appending(path: "v1/users/\(user)/purchases"))
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONEncoder().encode(["signedTransaction": signedTransaction])
+        let _: Entitlements = try await send(req)
+    }
+
     private func send<T: Decodable>(_ request: URLRequest) async throws -> T {
         var request = request
         request.timeoutInterval = 10
@@ -70,6 +80,12 @@ struct APIClient: Sendable {
         }
         return try JSONDecoder().decode(T.self, from: data)
     }
+}
+
+/// Respuesta de /entitlements y /purchases. La app solo necesita saber si la
+/// API registró el plan; el detalle lo lee de StoreKit.
+struct Entitlements: Decodable, Sendable {
+    let plus: Bool
 }
 
 struct RegisteredDevice: Decodable, Sendable {

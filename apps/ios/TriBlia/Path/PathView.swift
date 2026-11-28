@@ -8,6 +8,7 @@ struct PathView: View {
     @State private var path: PathResponse?
     @State private var error: String?
     @State private var playing: PathVerse?
+    @State private var plusPlacement: PlusPlacement?
 
     private var currentID: String? {
         path?.orderedVerses.first { !progress.completed.contains($0.id) }?.id
@@ -22,12 +23,15 @@ struct PathView: View {
             } else {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            StatsBar(progress: progress)
+            StatsBar(progress: progress, openPlus: PlusFeature.enabled ? { plusPlacement = PlusPlacement(id: "settings") } : nil)
         }
         .background(.white)
         .task { await load() }
         .fullScreenCover(item: $playing) { verse in
             LessonScreen(verse: verse).environment(progress)
+        }
+        .sheet(item: $plusPlacement) { p in
+            PlusView(placement: p.id)
         }
     }
 
@@ -35,6 +39,7 @@ struct PathView: View {
         error = nil
         do { path = try await api.path() } catch { self.error = error.localizedDescription }
         #if DEBUG
+        if let placement = DebugLaunch.paywall { plusPlacement = PlusPlacement(id: placement) }
         if let id = DebugLaunch.openVerse, let verse = path?.orderedVerses.first(where: { $0.id == id }) {
             playing = verse
         }
@@ -87,8 +92,15 @@ struct PathView: View {
     }
 }
 
+private struct PlusPlacement: Identifiable {
+    let id: String
+}
+
 private struct StatsBar: View {
     let progress: PlayerProgress
+    /// Abre TriBlia Plus; nil mientras Plus está apagado.
+    var openPlus: (() -> Void)?
+    @Environment(Purchases.self) private var purchases
 
     var body: some View {
         HStack {
@@ -96,6 +108,17 @@ private struct StatsBar: View {
                 .font(.tb(22, .black))
                 .foregroundStyle(Palette.ink)
             Spacer()
+            if let openPlus {
+                Button(action: openPlus) {
+                    Text("Plus")
+                        .font(.tb(16, .black))
+                        .foregroundStyle(purchases.hasPlus ? .white : Palette.blue)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(purchases.hasPlus ? Palette.blue : .clear, in: .capsule)
+                        .glassEffect(.regular, in: .capsule)
+                }
+                .accessibilityLabel(purchases.hasPlus ? "TriBlia Plus activo" : "TriBlia Plus")
+            }
             HStack(spacing: 14) {
                 let days = progress.currentStreak()
                 Label("\(days)", systemImage: "flame.fill")

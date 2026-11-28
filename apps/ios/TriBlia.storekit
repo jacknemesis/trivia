@@ -1,0 +1,132 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "es_419",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "6A1C2B3D",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6840240204",
+    "_developerTeamID" : "LQY9TMK9KN",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "es_CO",
+    "_storefront" : "COL",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21000001",
+      "localizations" : [
+        {
+          "description" : "Memoriza más con repasos dirigidos, más versiones y audio.",
+          "displayName" : "TriBlia Plus",
+          "locale" : "es_419"
+        }
+      ],
+      "name" : "TriBlia Plus",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "139900",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21000003",
+          "introductoryOffer" : {
+            "internalID" : "21000013",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Un año de TriBlia Plus.",
+              "displayName" : "Plus anual",
+              "locale" : "es_419"
+            }
+          ],
+          "productID" : "app.triblia.ios.plus.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Plus anual",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "209900",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "21000004",
+          "introductoryOffer" : {
+            "internalID" : "21000014",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Un año de TriBlia Plus para hasta 6 personas de tu familia.",
+              "displayName" : "Plus familiar",
+              "locale" : "es_419"
+            }
+          ],
+          "productID" : "app.triblia.ios.plus.family",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Plus familiar",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "19900",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "21000002",
+          "localizations" : [
+            {
+              "description" : "Un mes de TriBlia Plus.",
+              "displayName" : "Plus mensual",
+              "locale" : "es_419"
+            }
+          ],
+          "productID" : "app.triblia.ios.plus.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Plus mensual",
+          "subscriptionGroupID" : "21000001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

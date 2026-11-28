@@ -219,10 +219,10 @@ Apple no permite poner trabas para cancelar, así que es un solo paso extra y se
 
 Siguiendo `DebugLaunch`:
 
-- `-tribliaPaywall lesson_end` abre el muro de ese placement.
-- `-tribliaPlus YES` simula tener el plan.
+- `-tribliaPlus YES` enciende Plus aunque la bandera esté apagada.
+- `-tribliaPaywall settings` abre la pantalla de Plus con ese placement (y enciende Plus).
 
-Para probar compras se usa un archivo de configuración StoreKit (`TriBlia.storekit`) en el esquema.
+Para probar compras se usa el archivo de configuración StoreKit `apps/ios/TriBlia.storekit`, que el esquema usa al correr en el simulador. Esas compras son del entorno Xcode: StoreKit las da por buenas en el teléfono, pero la API las rechaza (422) porque no las firma Apple. Las compras que la API acepta llegan con sandbox o TestFlight.
 
 ## 5. Pruebas
 
@@ -232,6 +232,13 @@ Para probar compras se usa un archivo de configuración StoreKit (`TriBlia.store
 | iOS unitarias | `SKTestSession` con `TriBlia.storekit`: compra, cancelación, renovación acelerada, reembolso, compra pendiente, `appAccountToken` presente |
 | Sandbox | Cuenta de prueba de App Store Connect en un iPhone con TestFlight; renovaciones aceleradas (una "anual" dura una hora) |
 | Notificaciones | URL de sandbox apuntando a la API publicada y "Request a Test Notification" desde la App Store Server API |
+
+Lo aprendido con StoreKit Testing (Xcode, simulador en español):
+
+- `Product.price` llega mal escalado (139.900 queda 139,9; 34,99 queda 34), aunque `displayPrice` sale bien. El App Store real no lo hace. Por eso el precio mensual del anual se prueba con una función aparte (`Product.monthly(fromYearly:…)`) y no con el producto de prueba.
+- Para que una suscripción venza en la prueba hay que apagar antes su renovación automática; si no, StoreKit la renueva al instante.
+- `simctl launch` no usa el archivo `.storekit`, pero el simulador guarda las compras locales de las pruebas: la app las ve al abrirla.
+- Si la app se abrió a mano justo antes, el ejecutor de pruebas puede quedarse esperando: se arregla apagando y encendiendo el simulador.
 
 `make test` corre en el build-runner como hoy. Las pruebas de StoreKit van con `make ios-test` en el Mac.
 
@@ -266,7 +273,7 @@ Métricas:
 | --- | --- | --- |
 | 0 | App Store Connect: grupo, tres productos, precios, prueba, Compartir en Familia en el familiar, clave `.p8`, contrato de apps de pago con datos bancarios e impuestos | Productos listos para sandbox |
 | 1 ✅ | `billing` en Go: JWS, `MemStore`, `/purchases`, `/entitlements`, pruebas (28/11/2026) | La API sabe quién pagó |
-| 2 | iOS: `Store`, `TriBlia.storekit`, muro con placement `settings`, ajustes con administrar y restaurar, detrás de una bandera apagada | Se puede comprar en sandbox |
+| 2 ✅ | iOS: `Purchases`, `TriBlia.storekit`, pantalla de Plus (oferta o plan activo) desde el botón Plus del camino, administrar y restaurar, detrás de `TRIBLIA_PLUS_ENABLED` (28/11/2026) | Se compra en el simulador; sandbox cuando existan los productos en App Store Connect |
 | 3 | API publicada con HTTPS, notificaciones V2, reconciliación diaria | El estado sigue a Apple sin abrir la app |
 | 4 | `/offer` con experimentos y el resto de placements | Se puede medir |
 | 5 | Encuesta de cancelación, ofertas firmadas, win-back, códigos | Retener y recuperar |

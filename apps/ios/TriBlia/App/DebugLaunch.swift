@@ -13,11 +13,17 @@ import Foundation
 ///   la respuesta puesta, sin comprobar).
 /// - tribliaPush: pide el permiso de notificaciones al abrir, sin esperar a
 ///   terminar la primera lección (`-tribliaPush YES`).
+/// - tribliaPlus: enciende TriBlia Plus aunque esté apagado en project.yml
+///   (`-tribliaPlus YES`).
+/// - tribliaPaywall: abre la pantalla de Plus al cargar el camino, con ese
+///   placement (`-tribliaPaywall settings`). Enciende Plus.
 enum DebugLaunch {
     static var askPush: Bool { UserDefaults.standard.bool(forKey: "tribliaPush") }
     static var openVerse: String? { UserDefaults.standard.string(forKey: "tribliaOpen") }
     static var autoplay: Int { UserDefaults.standard.integer(forKey: "tribliaAutoplay") }
     static var show: String? { UserDefaults.standard.string(forKey: "tribliaShow") }
+    static var paywall: String? { UserDefaults.standard.string(forKey: "tribliaPaywall") }
+    static var plus: Bool { UserDefaults.standard.bool(forKey: "tribliaPlus") || paywall != nil }
 }
 
 extension LessonModel {

@@ -27,6 +27,12 @@
 	</dict>
 	<key>TribliaAPIURL</key>
 	<string>$(TRIBLIA_API_URL)</string>
+	<key>TribliaPlusEnabled</key>
+	<string>$(TRIBLIA_PLUS_ENABLED)</string>
+	<key>TribliaPrivacyURL</key>
+	<string>$(TRIBLIA_PRIVACY_URL)</string>
+	<key>TribliaTermsURL</key>
+	<string>$(TRIBLIA_TERMS_URL)</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Nunito-Regular.ttf</string>
