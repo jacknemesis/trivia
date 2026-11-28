@@ -23,3 +23,5 @@ TriBlia_archivos.zip
 *.key
 *.csr
 *.p8
+# Excepción: la raíz pública de Apple que la API embebe para verificar compras
+!backend/internal/billing/AppleRootCA-G3.cer

@@ -13,23 +13,25 @@ import (
 	"crypto/elliptic"
 	"crypto/sha256"
 	"crypto/x509"
+	_ "embed"
 	"encoding/asn1"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
-	"encoding/pem"
 	"errors"
 	"fmt"
 	"math/big"
-	"os"
 	"strings"
 	"time"
 )
 
 // AppleRootG3SHA256 es la huella SHA-256 del certificado Apple Root CA - G3
-// (https://www.apple.com/certificateauthority/AppleRootCA-G3.cer).
-// LoadAppleRoot rechaza cualquier archivo que no la tenga.
+// (https://www.apple.com/certificateauthority/AppleRootCA-G3.cer, descargado
+// el 28/11/2026; vence el 30/04/2039). AppleRoots no acepta otro archivo.
 const AppleRootG3SHA256 = "63343abfb89a6a03ebb57e9b3f5fa7be7c4f5c756f3017b3a8c488c3653e9179"
+
+//go:embed AppleRootCA-G3.cer
+var appleRootG3 []byte
 
 // Extensiones que Apple pone en los certificados que firman compras.
 var (
@@ -49,21 +51,16 @@ type Verifier struct {
 	BundleID string
 }
 
-// LoadAppleRoot lee el certificado raíz de Apple (DER o PEM) y comprueba su
-// huella antes de aceptarlo.
-func LoadAppleRoot(path string) (*x509.CertPool, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	if b, _ := pem.Decode(data); b != nil {
-		data = b.Bytes
-	}
-	sum := sha256.Sum256(data)
+// AppleRoots devuelve la raíz de Apple que va embebida en el binario, después
+// de comprobar su huella.
+func AppleRoots() (*x509.CertPool, error) { return rootPool(appleRootG3) }
+
+func rootPool(der []byte) (*x509.CertPool, error) {
+	sum := sha256.Sum256(der)
 	if got := hex.EncodeToString(sum[:]); got != AppleRootG3SHA256 {
-		return nil, fmt.Errorf("billing: %s no es Apple Root CA - G3 (huella %s)", path, got)
+		return nil, fmt.Errorf("billing: el certificado no es Apple Root CA - G3 (huella %s)", got)
 	}
-	cert, err := x509.ParseCertificate(data)
+	cert, err := x509.ParseCertificate(der)
 	if err != nil {
 		return nil, err
 	}

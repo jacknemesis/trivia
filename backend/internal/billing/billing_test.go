@@ -2,8 +2,6 @@ package billing_test
 
 import (
 	"errors"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -94,14 +92,16 @@ func TestVerifyRejects(t *testing.T) {
 	})
 }
 
-func TestLoadAppleRootChecksFingerprint(t *testing.T) {
-	s := billingtest.NewSigner(t, billingtest.Options{})
-	path := filepath.Join(t.TempDir(), "root.cer")
-	if err := os.WriteFile(path, s.Chain[2], 0o600); err != nil {
-		t.Fatal(err)
+func TestAppleRootsEmbedded(t *testing.T) {
+	if _, err := billing.AppleRoots(); err != nil {
+		t.Fatalf("la raíz embebida debe ser Apple Root CA - G3: %v", err)
 	}
-	if _, err := billing.LoadAppleRoot(path); err == nil || !strings.Contains(err.Error(), "no es Apple Root CA - G3") {
-		t.Fatalf("debía rechazar una raíz que no es la de Apple, dio %v", err)
+	// Una transacción firmada por otra raíz no pasa con la de Apple.
+	s := billingtest.NewSigner(t, billingtest.Options{})
+	roots, _ := billing.AppleRoots()
+	jws := s.Sign(t, billingtest.Transaction(bundle, monthly, "2", "1", t0, t0.AddDate(0, 1, 0)))
+	if _, err := (&billing.Verifier{Roots: roots, BundleID: bundle}).VerifyTransaction(jws); !errors.Is(err, billing.ErrInvalidSignature) {
+		t.Fatalf("debía rechazar una cadena que no es de Apple, dio %v", err)
 	}
 }
 
