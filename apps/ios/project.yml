@@ -40,6 +40,12 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - Nunito-Regular.ttf
+          - Nunito-SemiBold.ttf
+          - Nunito-Bold.ttf
+          - Nunito-ExtraBold.ttf
+          - Nunito-Black.ttf
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         TribliaAPIURL: $(TRIBLIA_API_URL)

@@ -56,7 +56,7 @@ El usuario todavía es un id anónimo del dispositivo y la memoria vive en RAM (
 
 ## Diseño
 
-Dirección aprobada: propuesta 4, «Leo reacciona». UI blanca, azul `#3B82F6` para la acción, verde y rojo para el resultado, naranja fuego `#FF6A1A` cuando la racha llega a 5 y el XP se duplica. Tipografía: Nunito (por ahora SF Rounded, hasta incluir la fuente).
+Dirección aprobada: propuesta 4, «Leo reacciona». UI blanca, azul `#3B82F6` para la acción, verde y rojo para el resultado, naranja fuego `#FF6A1A` cuando la racha llega a 5 y el XP se duplica. Tipografía: Nunito (Regular, SemiBold, Bold, ExtraBold y Black, licencia OFL, en `apps/ios/TriBlia/Resources/Fonts`), usada con `Font.tb(tamaño, peso)`.
 
 ## Personajes y Masko
 
@@ -71,6 +71,5 @@ En la app, todo pasa por `CharacterAvatar` (`apps/ios/TriBlia/Characters`). Los 
 - Animaciones de Masko por emoción, y versiones con transparencia para quitar el truco del fondo blanco.
 - Ejercicio de decirlo en voz alta (reconocimiento de voz) y la voz de Ana.
 - Cuentas, base de datos y repasos mezclados entre unidades.
-- Incluir Nunito.
 - Bundle id definitivo (hoy `app.triblia.ios`) y equipo de firma.
 - Aprobar el banco de versículos (todos están «por revisar») y licencias de RVR1960, NTV y NVI.

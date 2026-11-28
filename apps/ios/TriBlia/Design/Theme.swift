@@ -43,9 +43,23 @@ extension Color {
 }
 
 extension Font {
-    /// Tipografía redondeada del sistema mientras se incorpora Nunito.
+    /// Nunito, la tipografía de la P4. Las variantes van en Resources/Fonts y
+    /// se registran con UIAppFonts (project.yml). El tamaño es fijo, como el
+    /// diseño; `.heavy` es ExtraBold (800).
     static func tb(_ size: CGFloat, _ weight: Font.Weight = .heavy) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+        .custom(Nunito.face(for: weight), fixedSize: size)
+    }
+}
+
+enum Nunito {
+    static func face(for weight: Font.Weight) -> String {
+        switch weight {
+        case .black: "Nunito-Black"
+        case .heavy: "Nunito-ExtraBold"
+        case .bold: "Nunito-Bold"
+        case .semibold, .medium: "Nunito-SemiBold"
+        default: "Nunito-Regular"
+        }
     }
 }
 
