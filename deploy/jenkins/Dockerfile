@@ -1,4 +1,4 @@
-# Jenkins LTS con Docker CLI + compose y la configuración como código (igual que en Anaia).
+# Jenkins LTS con Docker CLI + compose y la configuración como código.
 FROM jenkins/jenkins:lts-jdk21
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
@@ -7,6 +7,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo $VERSION_CODENAME) stable" > /etc/apt/sources.list.d/docker.list \
  && apt-get update && apt-get install -y --no-install-recommends docker-ce-cli docker-compose-plugin \
  && rm -rf /var/lib/apt/lists/*
+# Si GitHub deja una descarga colgada, git la corta al minuto y el siguiente
+# sondeo (cada 2 min) reintenta, en vez de dejar el build esperando para siempre.
+RUN git config --system http.lowSpeedLimit 1000 && git config --system http.lowSpeedTime 60
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
 # Fuera de /var/jenkins_home (es un volumen): así cada rebuild aplica la configuración nueva.
