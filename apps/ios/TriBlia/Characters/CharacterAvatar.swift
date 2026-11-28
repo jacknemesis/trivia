@@ -16,19 +16,20 @@ enum CastMember: String, CaseIterable, Sendable {
     }
 }
 
-/// Emociones de la hoja de Leo (propuesta 4). El Leo 3D final y las
-/// animaciones de Masko traerán una pieza por emoción.
+/// Emociones de la hoja de Leo (propuesta 4). Cada una tiene su clip
+/// animado con Masko en `assets/personajes/leo/`.
 enum Emotion: String, CaseIterable, Sendable {
     case feliz, orgulloso, sorprendido, pensando, triste, enfuego, dormido
 }
 
 /// Muestra a un personaje con una emoción.
 ///
-/// Orden de búsqueda del recurso: `<personaje>-<emoción>` y luego
-/// `<personaje>`. Hoy solo hay imágenes fijas; cuando lleguen las animaciones
-/// generadas con Masko, este es el único lugar que cambia: se reproduce el
-/// clip `<personaje>-<emoción>` y la imagen fija queda como respaldo.
-/// Mientras falte la pieza de una emoción, se sugiere con movimiento.
+/// Orden de búsqueda:
+/// 1. El clip `<personaje>-<emoción>.mov` (HEVC con alfa, en loop), hecho con
+///    Masko desde `assets/personajes/<personaje>/`.
+/// 2. La imagen fija `<personaje>-<emoción>`.
+/// 3. La imagen fija `<personaje>`. Mientras falte la pieza de una emoción,
+///    se sugiere con movimiento.
 struct CharacterAvatar: View {
     let member: CastMember
     var emotion: Emotion = .feliz
@@ -37,14 +38,34 @@ struct CharacterAvatar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var bob = false
 
+    private var specificName: String { "\(member.rawValue)-\(emotion.rawValue)" }
+
+    private var clipURL: URL? { Bundle.main.url(forResource: specificName, withExtension: "mov") }
+
     private var assetName: String {
-        let specific = "\(member.rawValue)-\(emotion.rawValue)"
-        return UIImage(named: specific) != nil ? specific : member.rawValue
+        UIImage(named: specificName) != nil ? specificName : member.rawValue
     }
 
     private var hasOwnArt: Bool { assetName != member.rawValue }
 
     var body: some View {
+        Group {
+            if let clipURL {
+                // El clip trae alfa y su propio movimiento (llamas incluidas).
+                LoopingClip(url: clipURL, playing: !reduceMotion)
+                    .id(clipURL)
+                    .frame(width: size, height: size)
+                    .transition(.opacity)
+            } else {
+                still
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: emotion)
+        .accessibilityElement()
+        .accessibilityLabel("\(member.displayName), \(emotion.rawValue)")
+    }
+
+    private var still: some View {
         Image(assetName)
             .resizable()
             .scaledToFit()
@@ -52,7 +73,7 @@ struct CharacterAvatar: View {
             .saturation(emotion == .triste && !hasOwnArt ? 0.55 : 1)
             // Las ilustraciones vienen con fondo blanco; multiplicar lo vuelve
             // transparente sobre la UI clara. Va después de cualquier filtro de
-            // color, o el fondo blanco reaparece. Con piezas con alfa sobra.
+            // color, o el fondo blanco reaparece. Los clips traen alfa y no lo usan.
             .blendMode(.multiply)
             .rotationEffect(.degrees(tilt), anchor: .bottom)
             .scaleEffect(emotion == .sorprendido && !hasOwnArt ? 1.04 : 1, anchor: .bottom)
@@ -65,7 +86,6 @@ struct CharacterAvatar: View {
                 guard !reduceMotion, emotion != .dormido else { return }
                 withAnimation(.easeInOut(duration: 1.3).repeatForever(autoreverses: true)) { bob = true }
             }
-            .accessibilityLabel("\(member.displayName), \(emotion.rawValue)")
     }
 
     private var tilt: Double {
@@ -104,6 +124,7 @@ private struct FlameCrown: View {
     VStack {
         HStack { ForEach([Emotion.feliz, .orgulloso, .triste], id: \.self) { CharacterAvatar(member: .leo, emotion: $0, size: 110) } }
         HStack { ForEach([Emotion.pensando, .sorprendido, .enfuego], id: \.self) { CharacterAvatar(member: .leo, emotion: $0, size: 110) } }
+        CharacterAvatar(member: .leo, emotion: .dormido, size: 110)
         HStack { ForEach([CastMember.tomas, .sara, .daniel, .elias], id: \.self) { CharacterAvatar(member: $0, size: 80) } }
     }
 }

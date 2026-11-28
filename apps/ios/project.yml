@@ -19,6 +19,12 @@ targets:
     platform: iOS
     sources:
       - path: TriBlia
+      # Clips animados de Leo hechos con Masko (leo-<emoción>.mov, HEVC con
+      # alfa). Se copian sueltos a la raíz del bundle; CharacterAvatar los busca
+      # por nombre y cae a la imagen fija si no están.
+      - path: ../../assets/personajes/leo
+        buildPhase: resources
+        optional: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.triblia.ios
