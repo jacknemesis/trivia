@@ -11,7 +11,7 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "2"
     SWIFT_STRICT_CONCURRENCY: complete
 targets:
   TriBlia:
@@ -37,11 +37,11 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # URL de la API de Go. En el simulador, localhost es este Mac.
         TRIBLIA_API_URL: "http://localhost:8080"
-      # Build de TestFlight para probar en el iPhone: la API corre en el Mac
-      # de Jack y el teléfono la alcanza por la red local (Bonjour).
+      # TestFlight y la tienda: la API en la VM triblia-api de LookerHost
+      # (cuenta Cloud City Colombia), con despliegue continuo por Jenkins.
       configs:
         Release:
-          TRIBLIA_API_URL: "http://Mac-mini-de-Jack.local:8080"
+          TRIBLIA_API_URL: "https://triblia-api-018a6bfd.vps.lookerhost.com"
     # Push: Xcode pone aps-environment en production al exportar para la tienda.
     entitlements:
       path: TriBlia/TriBlia.entitlements
@@ -51,6 +51,7 @@ targets:
       path: TriBlia/Info.plist
       properties:
         CFBundleDisplayName: Trivia Biblia
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDevelopmentRegion: es
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -62,7 +63,6 @@ targets:
           - Nunito-ExtraBold.ttf
           - Nunito-Black.ttf
         ITSAppUsesNonExemptEncryption: false
-        NSLocalNetworkUsageDescription: Trivia Biblia se conecta a su servidor de pruebas en tu red local.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         TribliaAPIURL: $(TRIBLIA_API_URL)
