@@ -1,0 +1,5 @@
+# La imagen de la API solo necesita go.mod, backend/ y content/.
+*
+!go.mod
+!backend/**
+!content/**
