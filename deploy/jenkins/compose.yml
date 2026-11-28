@@ -1,0 +1,17 @@
+# Jenkins de la VM triblia-api: red del host (escucha solo en 127.0.0.1:8090)
+# y Docker del host para construir y desplegar la API.
+#   DOCKER_GID=$(getent group docker | cut -d: -f3) docker compose -f deploy/jenkins/compose.yml up -d --build
+name: triblia-jenkins
+services:
+  jenkins:
+    build: .
+    image: triblia-jenkins:latest
+    restart: unless-stopped
+    network_mode: host
+    group_add: ["${DOCKER_GID:?define DOCKER_GID}"]
+    env_file: /opt/triblia/jenkins.env
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  jenkins_home:

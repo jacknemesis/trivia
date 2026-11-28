@@ -1,0 +1,14 @@
+# API de Triblia en la VM triblia-api (LookerHost, cuenta Cloud City Colombia).
+# El Caddy de LookerHost termina TLS y reenvía al puerto 80 de la VM.
+# El certificado APNs vive solo en el servidor: /opt/triblia/apns.pem.
+name: triblia
+services:
+  api:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    image: triblia-api:latest
+    restart: unless-stopped
+    environment:
+      APNS_CERT_PEM: /run/secrets/apns.pem
+      APNS_TOPIC: app.triblia.ios
+    volumes: ["/opt/triblia/apns.pem:/run/secrets/apns.pem:ro"]
+    ports: ["80:8080"]
