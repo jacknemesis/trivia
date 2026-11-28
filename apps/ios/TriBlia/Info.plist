@@ -20,11 +20,15 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Trivia Biblia se conecta a su servidor de pruebas en tu red local.</string>
 	<key>TribliaAPIURL</key>
 	<string>$(TRIBLIA_API_URL)</string>
 	<key>UIAppFonts</key>
