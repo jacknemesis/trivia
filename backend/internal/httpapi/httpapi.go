@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/jacknemesis/trivia/backend/internal/billing"
 	"github.com/jacknemesis/trivia/backend/internal/lesson"
 	"github.com/jacknemesis/trivia/backend/internal/memory"
 	"github.com/jacknemesis/trivia/backend/internal/push"
@@ -27,8 +28,12 @@ type Server struct {
 	// PushTestRoute habilita POST /v1/users/{user}/push/test, que manda una
 	// notificación de prueba. Solo para desarrollo: no tiene autenticación.
 	PushTestRoute bool
-	Now           func() time.Time
-	Log           *slog.Logger
+	// Purchases guarda las suscripciones; Verifier comprueba la firma de
+	// Apple. Sin Verifier, POST /purchases responde 503.
+	Purchases billing.Store
+	Verifier  *billing.Verifier
+	Now       func() time.Time
+	Log       *slog.Logger
 }
 
 // Sender es lo que la API necesita de push.Client.
@@ -37,7 +42,7 @@ type Sender interface {
 }
 
 func New(bank *content.Bank, store memory.Store, log *slog.Logger) *Server {
-	return &Server{Bank: bank, Lessons: lesson.NewBuilder(bank), Memory: store, Devices: push.NewMemStore(), Now: time.Now, Log: log}
+	return &Server{Bank: bank, Lessons: lesson.NewBuilder(bank), Memory: store, Devices: push.NewMemStore(), Purchases: billing.NewMemStore(), Now: time.Now, Log: log}
 }
 
 func (s *Server) Handler() http.Handler {
@@ -51,6 +56,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/users/{user}/memory", s.userMemory)
 	mux.HandleFunc("POST /v1/users/{user}/reviews", s.review)
 	mux.HandleFunc("PUT /v1/users/{user}/devices/{token}", s.putDevice)
+	mux.HandleFunc("POST /v1/users/{user}/purchases", s.postPurchase)
+	mux.HandleFunc("GET /v1/users/{user}/entitlements", s.entitlements)
 	if s.PushTestRoute {
 		mux.HandleFunc("POST /v1/users/{user}/push/test", s.pushTest)
 	}
@@ -267,6 +274,75 @@ func (s *Server) pushTest(w http.ResponseWriter, r *http.Request) {
 		out = append(out, res)
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"results": out})
+}
+
+// --- Compras ----------------------------------------------------------------
+
+type purchaseRequest struct {
+	SignedTransaction string `json:"signedTransaction"`
+}
+
+type entitlementsResponse struct {
+	// Plus dice si el usuario tiene el plan ahora; Active es la suscripción
+	// que se lo da (la que vence más tarde).
+	Plus          bool                  `json:"plus"`
+	Active        *billing.Entitlement  `json:"active,omitempty"`
+	Subscriptions []billing.Entitlement `json:"subscriptions"`
+}
+
+func (s *Server) entitlementsFor(user string) entitlementsResponse {
+	subs := s.Purchases.ForUser(user)
+	resp := entitlementsResponse{Subscriptions: subs}
+	if best, ok := billing.Best(subs, s.Now()); ok {
+		resp.Plus, resp.Active = true, &best
+	}
+	return resp
+}
+
+// postPurchase recibe una transacción firmada por Apple que la app obtuvo de
+// StoreKit (compra, renovación o restauración), la verifica y la guarda.
+// Sin cuentas, quien tiene el JWS puede asociarlo a su id: el JWS solo existe
+// en los dispositivos del Apple ID que compró.
+func (s *Server) postPurchase(w http.ResponseWriter, r *http.Request) {
+	user := r.PathValue("user")
+	if !userID.MatchString(user) {
+		writeError(w, http.StatusBadRequest, "El id de usuario debe tener de 8 a 64 letras, números o guiones.")
+		return
+	}
+	if s.Verifier == nil {
+		writeError(w, http.StatusServiceUnavailable, "La API corre sin la raíz de Apple (APPSTORE_ROOT_CA): las compras están desactivadas.")
+		return
+	}
+	var req purchaseRequest
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 32<<10))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&req); err != nil || req.SignedTransaction == "" {
+		writeError(w, http.StatusBadRequest, "El cuerpo debe ser JSON con signedTransaction.")
+		return
+	}
+	tx, err := s.Verifier.VerifyTransaction(req.SignedTransaction)
+	if err != nil {
+		if s.Log != nil {
+			s.Log.Warn("compra rechazada", "err", err)
+		}
+		writeError(w, http.StatusUnprocessableEntity, "La transacción no es una suscripción de TriBlia con firma válida de Apple.")
+		return
+	}
+	if s.Log != nil && tx.AppAccountToken != "" && tx.AppAccountToken != billing.AccountToken(user) {
+		// Otro id del mismo Apple ID (reinstalación u otro iPhone): se enlaza igual.
+		s.Log.Info("compra de otro id", "product", tx.ProductID)
+	}
+	billing.Record(s.Purchases, user, tx, s.Now())
+	writeJSON(w, http.StatusOK, s.entitlementsFor(user))
+}
+
+func (s *Server) entitlements(w http.ResponseWriter, r *http.Request) {
+	user := r.PathValue("user")
+	if !userID.MatchString(user) {
+		writeError(w, http.StatusBadRequest, "El id de usuario debe tener de 8 a 64 letras, números o guiones.")
+		return
+	}
+	writeJSON(w, http.StatusOK, s.entitlementsFor(user))
 }
 
 // --- utilidades -----------------------------------------------------------

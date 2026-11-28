@@ -18,6 +18,7 @@ backend/
   internal/lesson       arma la lección de un versículo (ejercicios y distractores)
   internal/memory       motor de repaso: vida media, p = 2^(-Δ/h)
   internal/push         tokens de dispositivos y envío por APNs
+  internal/billing      verifica compras del App Store (JWS) y guarda suscripciones
   internal/httpapi      rutas /v1
 apps/ios/               app SwiftUI (iOS 26+), proyecto con XcodeGen
 assets/personajes/      ilustraciones provisionales del elenco
@@ -54,8 +55,20 @@ xcrun simctl launch "TriBlia iPhone" app.triblia.ios -tribliaOpen juan-3-16 -tri
 | PUT | `/v1/users/{user}/devices/{token}` | `{environment: sandbox\|production}`: registra el token de APNs del dispositivo |
 | POST | `/v1/users/{user}/push/test` | Manda una notificación de prueba a sus dispositivos. Solo con `APNS_TEST_ROUTE=1` |
 | GET | `/v1/users/{user}/memory` | Estado de memoria: vida media, probabilidad de recordar, si toca repaso |
+| POST | `/v1/users/{user}/purchases` | `{signedTransaction}`: verifica la firma de Apple y guarda la suscripción. 503 sin `APPSTORE_ROOT_CA` |
+| GET | `/v1/users/{user}/entitlements` | `{plus, active, subscriptions}`: si tiene TriBlia Plus y cuál suscripción se lo da |
 
 El usuario todavía es un id anónimo del dispositivo y la memoria vive en RAM (`memory.MemStore`). La base de datos implementa la misma interfaz `memory.Store`.
+
+## Compras
+
+Diseño completo en [docs/diseno-compras.md](docs/diseno-compras.md). La API verifica cada transacción contra el certificado raíz de Apple, que no va en el repo:
+
+```bash
+APPSTORE_ROOT_CA=~/Certificados/Apple/AppleRootCA-G3.cer make api
+```
+
+`LoadAppleRoot` comprueba la huella SHA-256 del archivo antes de aceptarlo. Las transacciones de Sandbox y de Production se aceptan las dos (App Review compra en Sandbox); las del entorno Xcode (archivo `.storekit` local) se rechazan porque no las firma Apple.
 
 ## Notificaciones push
 

@@ -8,6 +8,11 @@
 //	                (~/Certificados/Triblia-APNs/triblia-apns.pem).
 //	APNS_TOPIC      bundle ID; por defecto app.triblia.ios.
 //	APNS_TEST_ROUTE=1 habilita POST /v1/users/{user}/push/test (solo desarrollo).
+//
+// Compras (opcional; sin esto POST /purchases responde 503):
+//
+//	APPSTORE_ROOT_CA  certificado Apple Root CA - G3 (.cer); se comprueba su huella.
+//	APPSTORE_BUNDLE_ID bundle de las transacciones; por defecto app.triblia.ios.
 package main
 
 import (
@@ -20,6 +25,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/jacknemesis/trivia/backend/internal/billing"
 	"github.com/jacknemesis/trivia/backend/internal/httpapi"
 	"github.com/jacknemesis/trivia/backend/internal/memory"
 	"github.com/jacknemesis/trivia/backend/internal/push"
@@ -57,6 +63,18 @@ func run(log *slog.Logger) error {
 		log.Info("push activo", "topic", topic)
 	}
 	api.PushTestRoute = os.Getenv("APNS_TEST_ROUTE") == "1"
+	if path := os.Getenv("APPSTORE_ROOT_CA"); path != "" {
+		roots, err := billing.LoadAppleRoot(path)
+		if err != nil {
+			return err
+		}
+		bundle := os.Getenv("APPSTORE_BUNDLE_ID")
+		if bundle == "" {
+			bundle = "app.triblia.ios"
+		}
+		api.Verifier = &billing.Verifier{Roots: roots, BundleID: bundle}
+		log.Info("compras activas", "bundle", bundle)
+	}
 	srv := &http.Server{
 		Addr:              ":" + port,
 		Handler:           api.Handler(),

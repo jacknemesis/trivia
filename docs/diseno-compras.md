@@ -265,7 +265,7 @@ Métricas:
 | Fase | Qué | Resultado |
 | --- | --- | --- |
 | 0 | App Store Connect: grupo, tres productos, precios, prueba, Compartir en Familia en el familiar, clave `.p8`, contrato de apps de pago con datos bancarios e impuestos | Productos listos para sandbox |
-| 1 | `billing` en Go: JWS, `MemStore`, `/purchases`, `/entitlements`, pruebas | La API sabe quién pagó |
+| 1 ✅ | `billing` en Go: JWS, `MemStore`, `/purchases`, `/entitlements`, pruebas (28/11/2026) | La API sabe quién pagó |
 | 2 | iOS: `Store`, `TriBlia.storekit`, muro con placement `settings`, ajustes con administrar y restaurar, detrás de una bandera apagada | Se puede comprar en sandbox |
 | 3 | API publicada con HTTPS, notificaciones V2, reconciliación diaria | El estado sigue a Apple sin abrir la app |
 | 4 | `/offer` con experimentos y el resto de placements | Se puede medir |

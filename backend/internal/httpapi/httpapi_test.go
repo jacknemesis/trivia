@@ -9,6 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jacknemesis/trivia/backend/internal/billing"
+	"github.com/jacknemesis/trivia/backend/internal/billing/billingtest"
 	"github.com/jacknemesis/trivia/backend/internal/memory"
 	"github.com/jacknemesis/trivia/backend/internal/push"
 	"github.com/jacknemesis/trivia/content"
@@ -160,5 +162,57 @@ func TestPushTestRoute(t *testing.T) {
 	do(t, h, "POST", "/v1/users/ios-abcdef12/push/test", "", nil)
 	if got := s.Devices.List("ios-abcdef12"); len(got) != 0 {
 		t.Fatalf("el token no aceptado sigue registrado: %+v", got)
+	}
+}
+
+func TestPurchases(t *testing.T) {
+	s, _, now := server(t)
+	user := "ios-1e3a5b7c-0000-4000-8000-abcdef012345"
+	h := s.Handler()
+	body := func(jws string) string { return `{"signedTransaction":"` + jws + `"}` }
+
+	// Sin raíz de Apple, las compras están apagadas.
+	if code := do(t, h, "POST", "/v1/users/"+user+"/purchases", body("x.y.z"), nil); code != http.StatusServiceUnavailable {
+		t.Fatalf("sin verificador = %d, quiero 503", code)
+	}
+
+	signer := billingtest.NewSigner(t, billingtest.Options{})
+	s.Verifier = &billing.Verifier{Roots: signer.Roots, BundleID: "app.triblia.ios"}
+	h = s.Handler()
+
+	var e entitlementsResponse
+	if code := do(t, h, "GET", "/v1/users/"+user+"/entitlements", "", &e); code != http.StatusOK || e.Plus || len(e.Subscriptions) != 0 {
+		t.Fatalf("antes de comprar = %d %+v", code, e)
+	}
+	jws := signer.Sign(t, billingtest.Transaction("app.triblia.ios", "app.triblia.ios.plus.annual", "7", "7", now.Add(-time.Hour), now.AddDate(1, 0, 0)))
+	if code := do(t, h, "POST", "/v1/users/"+user+"/purchases", body(jws), &e); code != http.StatusOK || !e.Plus || e.Active.Plan != billing.Annual {
+		t.Fatalf("compra = %d %+v", code, e)
+	}
+	do(t, h, "GET", "/v1/users/"+user+"/entitlements", "", &e)
+	if !e.Plus || len(e.Subscriptions) != 1 {
+		t.Fatalf("después de comprar: %+v", e)
+	}
+	// Pasado el vencimiento ya no tiene el plan.
+	*now = now.AddDate(1, 0, 1)
+	e = entitlementsResponse{}
+	do(t, h, "GET", "/v1/users/"+user+"/entitlements", "", &e)
+	if e.Plus || e.Active != nil || len(e.Subscriptions) != 1 {
+		t.Fatalf("vencida: %+v", e)
+	}
+
+	other := billingtest.NewSigner(t, billingtest.Options{})
+	forged := other.Sign(t, billingtest.Transaction("app.triblia.ios", "app.triblia.ios.plus.annual", "8", "8", *now, now.AddDate(1, 0, 0)))
+	for _, c := range []struct {
+		url, body string
+		code      int
+	}{
+		{"/v1/users/" + user + "/purchases", body(forged), http.StatusUnprocessableEntity},
+		{"/v1/users/" + user + "/purchases", `{"signedTransaction":""}`, http.StatusBadRequest},
+		{"/v1/users/" + user + "/purchases", `{"jws":"a"}`, http.StatusBadRequest},
+		{"/v1/users/x/purchases", body(jws), http.StatusBadRequest},
+	} {
+		if code := do(t, h, "POST", c.url, c.body, nil); code != c.code {
+			t.Errorf("POST %s %s = %d, quiero %d", c.url, c.body, code, c.code)
+		}
 	}
 }
