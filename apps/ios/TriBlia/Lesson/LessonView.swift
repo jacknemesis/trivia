@@ -183,6 +183,11 @@ struct LessonView: View {
         for (verseID, correct) in model.verseResults {
             _ = try? await APIClient.shared.review(user: progress.deviceID, verseID: verseID, correct: correct)
         }
+        // Tras la primera lección el aviso tiene sentido: hay un versículo
+        // que repasar y la API puede avisar cuando toque.
+        if progress.completed.count == 1 {
+            await PushNotifications.requestPermission()
+        }
     }
 }
 

@@ -17,6 +17,7 @@ backend/
   cmd/lessondump        imprime lecciones generadas para revisar contenido
   internal/lesson       arma la lección de un versículo (ejercicios y distractores)
   internal/memory       motor de repaso: vida media, p = 2^(-Δ/h)
+  internal/push         tokens de dispositivos y envío por APNs
   internal/httpapi      rutas /v1
 apps/ios/               app SwiftUI (iOS 26+), proyecto con XcodeGen
 assets/personajes/      ilustraciones provisionales del elenco
@@ -50,9 +51,27 @@ xcrun simctl launch "TriBlia iPhone" app.triblia.ios -tribliaOpen juan-3-16 -tri
 | GET | `/v1/verses/{id}` | Un versículo |
 | GET | `/v1/verses/{id}/lesson?seed=` | Lección del versículo: leer, completar, ordenar, ¿dónde está?, primeras letras y de memoria, más repasos de la unidad |
 | POST | `/v1/users/{user}/reviews` | `{verseId, correct}`: actualiza la memoria del versículo |
+| PUT | `/v1/users/{user}/devices/{token}` | `{environment: sandbox\|production}`: registra el token de APNs del dispositivo |
+| POST | `/v1/users/{user}/push/test` | Manda una notificación de prueba a sus dispositivos. Solo con `APNS_TEST_ROUTE=1` |
 | GET | `/v1/users/{user}/memory` | Estado de memoria: vida media, probabilidad de recordar, si toca repaso |
 
 El usuario todavía es un id anónimo del dispositivo y la memoria vive en RAM (`memory.MemStore`). La base de datos implementa la misma interfaz `memory.Store`.
+
+## Notificaciones push
+
+La app está en App Store Connect como «Triblia» (Apple ID 6840240204, bundle `app.triblia.ios`; «Trivia Biblia» ya estaba tomado como nombre de tienda). En el iPhone se llama «Trivia Biblia».
+
+- La app pide permiso al terminar la primera lección y manda su token a la API en cada arranque. Las builds Debug registran tokens de sandbox; TestFlight y la App Store, de producción.
+- La API envía con el certificado APNs (Sandbox & Production, vence el 28/12/2027). El certificado, la clave y el `.p12` están fuera del repo, en `~/Certificados/Triblia-APNs/`; la contraseña del `.p12` está en el llavero (servicio «Triblia APNs p12»).
+- Prueba de punta a punta en el simulador:
+
+```bash
+APNS_CERT_PEM=~/Certificados/Triblia-APNs/triblia-apns.pem APNS_TEST_ROUTE=1 make api
+xcrun simctl launch "TriBlia iPhone" app.triblia.ios -tribliaPush YES   # pide el permiso al abrir
+curl -X POST localhost:8080/v1/users/<deviceID>/push/test
+```
+
+El `deviceID` está en las preferencias de la app (`triblia.progress.v1`). Las capturas del simulador no muestran avisos ni banners del sistema: para ver la notificación, abre el Centro de notificaciones.
 
 ## Diseño
 

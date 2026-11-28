@@ -42,6 +42,17 @@ struct APIClient: Sendable {
         return try await send(req)
     }
 
+    /// Registra el token de APNs del dispositivo para que la API pueda
+    /// mandarle notificaciones.
+    @discardableResult
+    func registerDevice(user: String, token: String, environment: String) async throws -> RegisteredDevice {
+        var req = URLRequest(url: baseURL.appending(path: "v1/users/\(user)/devices/\(token)"))
+        req.httpMethod = "PUT"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONEncoder().encode(["environment": environment])
+        return try await send(req)
+    }
+
     private func send<T: Decodable>(_ request: URLRequest) async throws -> T {
         var request = request
         request.timeoutInterval = 10
@@ -59,6 +70,11 @@ struct APIClient: Sendable {
         }
         return try JSONDecoder().decode(T.self, from: data)
     }
+}
+
+struct RegisteredDevice: Decodable, Sendable {
+    let token: String
+    let environment: String
 }
 
 /// Envoltura mínima para codificar un diccionario con valores mixtos.

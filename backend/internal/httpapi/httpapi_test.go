@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	"github.com/jacknemesis/trivia/backend/internal/memory"
+	"github.com/jacknemesis/trivia/backend/internal/push"
 	"github.com/jacknemesis/trivia/content"
 )
 
@@ -96,5 +98,67 @@ func TestReviewFlow(t *testing.T) {
 		if code := do(t, h, "POST", bad.url, bad.body, nil); code != bad.code {
 			t.Errorf("%s %s: %d, want %d", bad.url, bad.body, code, bad.code)
 		}
+	}
+}
+
+const apnsToken = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90"
+
+type fakeSender struct {
+	sent []push.Device
+	err  error
+}
+
+func (f *fakeSender) Send(_ context.Context, d push.Device, _ push.Alert) (string, error) {
+	f.sent = append(f.sent, d)
+	return "ID-1", f.err
+}
+
+func TestPutDevice(t *testing.T) {
+	s, h, _ := server(t)
+	url := "/v1/users/ios-abcdef12/devices/" + apnsToken
+	var d push.Device
+	if code := do(t, h, "PUT", url, `{"environment":"sandbox"}`, &d); code != http.StatusOK || d.Environment != push.Sandbox {
+		t.Fatalf("PUT = %d %+v", code, d)
+	}
+	if got := s.Devices.List("ios-abcdef12"); len(got) != 1 || got[0].Token != apnsToken {
+		t.Fatalf("Devices = %+v", got)
+	}
+	for _, c := range []struct{ url, body string }{
+		{url, `{"environment":"staging"}`},
+		{url, `{"environment":"sandbox","extra":1}`},
+		{"/v1/users/ios-abcdef12/devices/NOHEX", `{"environment":"sandbox"}`},
+		{"/v1/users/x/devices/" + apnsToken, `{"environment":"sandbox"}`},
+	} {
+		if code := do(t, h, "PUT", c.url, c.body, nil); code != http.StatusBadRequest {
+			t.Errorf("PUT %s %s = %d, quiero 400", c.url, c.body, code)
+		}
+	}
+}
+
+func TestPushTestRoute(t *testing.T) {
+	s, _, _ := server(t)
+	// Sin PushTestRoute la ruta no existe.
+	if code := do(t, s.Handler(), "POST", "/v1/users/ios-abcdef12/push/test", "", nil); code != http.StatusNotFound && code != http.StatusMethodNotAllowed {
+		t.Fatalf("ruta de prueba sin habilitar = %d", code)
+	}
+	s.PushTestRoute = true
+	h := s.Handler()
+	if code := do(t, h, "POST", "/v1/users/ios-abcdef12/push/test", "", nil); code != http.StatusServiceUnavailable {
+		t.Fatalf("sin certificado = %d, quiero 503", code)
+	}
+	f := &fakeSender{}
+	s.Push = f
+	if code := do(t, h, "POST", "/v1/users/ios-abcdef12/push/test", "", nil); code != http.StatusNotFound {
+		t.Fatalf("sin dispositivos = %d, quiero 404", code)
+	}
+	s.Devices.Put("ios-abcdef12", push.Device{Token: apnsToken, Environment: push.Sandbox})
+	if code := do(t, h, "POST", "/v1/users/ios-abcdef12/push/test", "", nil); code != http.StatusOK || len(f.sent) != 1 {
+		t.Fatalf("envío = %d, enviados %d", code, len(f.sent))
+	}
+	// Apple ya no acepta el token: se borra.
+	f.err = push.ErrUnregistered
+	do(t, h, "POST", "/v1/users/ios-abcdef12/push/test", "", nil)
+	if got := s.Devices.List("ios-abcdef12"); len(got) != 0 {
+		t.Fatalf("el token no aceptado sigue registrado: %+v", got)
 	}
 }

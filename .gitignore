@@ -15,3 +15,11 @@ DerivedData/
 
 # El zip original ya está descomprimido en docs/origen
 TriBlia_archivos.zip
+
+# Certificados y claves: viven en ~/Certificados, nunca en el repo
+*.cer
+*.p12
+*.pem
+*.key
+*.csr
+*.p8

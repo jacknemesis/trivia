@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct TriBliaApp: App {
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var progress = PlayerProgress()
 
     var body: some Scene {
@@ -13,6 +14,13 @@ struct TriBliaApp: App {
                 .font(.tb(17, .regular))
                 .fontDesign(.rounded)
                 .tint(Palette.blue)
+                .task {
+                    appDelegate.deviceID = progress.deviceID
+                    #if DEBUG
+                    if DebugLaunch.askPush { await PushNotifications.requestPermission() }
+                    #endif
+                    await PushNotifications.refreshIfAuthorized()
+                }
         }
     }
 }

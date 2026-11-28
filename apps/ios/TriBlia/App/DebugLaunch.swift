@@ -11,7 +11,10 @@ import Foundation
 /// - tribliaAutoplay: responde bien los primeros N ejercicios.
 /// - tribliaShow: deja el siguiente en `correct`, `wrong` o `input` (con
 ///   la respuesta puesta, sin comprobar).
+/// - tribliaPush: pide el permiso de notificaciones al abrir, sin esperar a
+///   terminar la primera lección (`-tribliaPush YES`).
 enum DebugLaunch {
+    static var askPush: Bool { UserDefaults.standard.bool(forKey: "tribliaPush") }
     static var openVerse: String? { UserDefaults.standard.string(forKey: "tribliaOpen") }
     static var autoplay: Int { UserDefaults.standard.integer(forKey: "tribliaAutoplay") }
     static var show: String? { UserDefaults.standard.string(forKey: "tribliaShow") }

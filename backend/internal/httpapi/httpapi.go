@@ -2,7 +2,9 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
 	"regexp"
@@ -11,6 +13,7 @@ import (
 
 	"github.com/jacknemesis/trivia/backend/internal/lesson"
 	"github.com/jacknemesis/trivia/backend/internal/memory"
+	"github.com/jacknemesis/trivia/backend/internal/push"
 	"github.com/jacknemesis/trivia/content"
 )
 
@@ -18,12 +21,23 @@ type Server struct {
 	Bank    *content.Bank
 	Lessons *lesson.Builder
 	Memory  memory.Store
-	Now     func() time.Time
-	Log     *slog.Logger
+	Devices push.Store
+	// Push envía por APNs; nil si la API corre sin certificado.
+	Push Sender
+	// PushTestRoute habilita POST /v1/users/{user}/push/test, que manda una
+	// notificación de prueba. Solo para desarrollo: no tiene autenticación.
+	PushTestRoute bool
+	Now           func() time.Time
+	Log           *slog.Logger
+}
+
+// Sender es lo que la API necesita de push.Client.
+type Sender interface {
+	Send(ctx context.Context, d push.Device, a push.Alert) (string, error)
 }
 
 func New(bank *content.Bank, store memory.Store, log *slog.Logger) *Server {
-	return &Server{Bank: bank, Lessons: lesson.NewBuilder(bank), Memory: store, Now: time.Now, Log: log}
+	return &Server{Bank: bank, Lessons: lesson.NewBuilder(bank), Memory: store, Devices: push.NewMemStore(), Now: time.Now, Log: log}
 }
 
 func (s *Server) Handler() http.Handler {
@@ -36,6 +50,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/verses/{id}/lesson", s.lesson)
 	mux.HandleFunc("GET /v1/users/{user}/memory", s.userMemory)
 	mux.HandleFunc("POST /v1/users/{user}/reviews", s.review)
+	mux.HandleFunc("PUT /v1/users/{user}/devices/{token}", s.putDevice)
+	if s.PushTestRoute {
+		mux.HandleFunc("POST /v1/users/{user}/push/test", s.pushTest)
+	}
 	return s.logRequests(mux)
 }
 
@@ -181,6 +199,76 @@ func (s *Server) review(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, s.view(st))
 }
 
+// --- Notificaciones -------------------------------------------------------
+
+type deviceRequest struct {
+	Environment push.Environment `json:"environment"`
+}
+
+// putDevice registra (o refresca) el token de APNs de un dispositivo. La app
+// lo llama cada vez que abre, porque Apple puede cambiar el token.
+func (s *Server) putDevice(w http.ResponseWriter, r *http.Request) {
+	user, token := r.PathValue("user"), r.PathValue("token")
+	if !userID.MatchString(user) {
+		writeError(w, http.StatusBadRequest, "El id de usuario debe tener de 8 a 64 letras, números o guiones.")
+		return
+	}
+	if !push.ValidToken(token) {
+		writeError(w, http.StatusBadRequest, "El token de APNs debe ser hexadecimal en minúsculas.")
+		return
+	}
+	var req deviceRequest
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<10))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&req); err != nil || !req.Environment.Valid() {
+		writeError(w, http.StatusBadRequest, "El cuerpo debe ser JSON con environment: sandbox o production.")
+		return
+	}
+	d := push.Device{Token: token, Environment: req.Environment, UpdatedAt: s.Now()}
+	s.Devices.Put(user, d)
+	writeJSON(w, http.StatusOK, d)
+}
+
+type pushResult struct {
+	Token       string           `json:"token"`
+	Environment push.Environment `json:"environment"`
+	APNsID      string           `json:"apnsId,omitempty"`
+	Error       string           `json:"error,omitempty"`
+}
+
+// pushTest manda una notificación de prueba a todos los dispositivos del
+// usuario y borra los tokens que Apple ya no acepta.
+func (s *Server) pushTest(w http.ResponseWriter, r *http.Request) {
+	user := r.PathValue("user")
+	if !userID.MatchString(user) {
+		writeError(w, http.StatusBadRequest, "El id de usuario debe tener de 8 a 64 letras, números o guiones.")
+		return
+	}
+	if s.Push == nil {
+		writeError(w, http.StatusServiceUnavailable, "La API corre sin certificado de APNs (APNS_CERT_PEM).")
+		return
+	}
+	devices := s.Devices.List(user)
+	if len(devices) == 0 {
+		writeError(w, http.StatusNotFound, "Ese usuario no tiene dispositivos registrados.")
+		return
+	}
+	alert := push.Alert{Title: "Trivia Biblia", Body: "Notificación de prueba: el push funciona."}
+	out := make([]pushResult, 0, len(devices))
+	for _, d := range devices {
+		id, err := s.Push.Send(r.Context(), d, alert)
+		res := pushResult{Token: d.Token, Environment: d.Environment, APNsID: id}
+		if err != nil {
+			res.Error = err.Error()
+			if errors.Is(err, push.ErrUnregistered) {
+				s.Devices.Remove(user, d.Token)
+			}
+		}
+		out = append(out, res)
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"results": out})
+}
+
 // --- utilidades -----------------------------------------------------------
 
 func writeJSON(w http.ResponseWriter, code int, v any) {
@@ -206,7 +294,13 @@ func (s *Server) logRequests(next http.Handler) http.Handler {
 		rec := &statusRecorder{ResponseWriter: w, code: http.StatusOK}
 		next.ServeHTTP(rec, r)
 		if s.Log != nil {
-			s.Log.Info("http", "method", r.Method, "path", r.URL.Path, "status", rec.code, "ms", time.Since(start).Milliseconds())
+			// El patrón de la ruta y no la ruta: así el log no guarda ids de
+			// usuario ni tokens de APNs.
+			route := r.Pattern
+			if route == "" {
+				route = r.URL.Path
+			}
+			s.Log.Info("http", "method", r.Method, "route", route, "status", rec.code, "ms", time.Since(start).Milliseconds())
 		}
 	})
 }

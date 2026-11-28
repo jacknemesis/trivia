@@ -1,6 +1,13 @@
 // Comando api: servidor HTTP de TriBlia.
 //
 //	PORT=8080 go run ./backend/cmd/api
+//
+// Notificaciones push (opcional):
+//
+//	APNS_CERT_PEM   PEM con el certificado APNs y su clave privada
+//	                (~/Certificados/Triblia-APNs/triblia-apns.pem).
+//	APNS_TOPIC      bundle ID; por defecto app.triblia.ios.
+//	APNS_TEST_ROUTE=1 habilita POST /v1/users/{user}/push/test (solo desarrollo).
 package main
 
 import (
@@ -15,6 +22,7 @@ import (
 
 	"github.com/jacknemesis/trivia/backend/internal/httpapi"
 	"github.com/jacknemesis/trivia/backend/internal/memory"
+	"github.com/jacknemesis/trivia/backend/internal/push"
 	"github.com/jacknemesis/trivia/content"
 )
 
@@ -35,9 +43,23 @@ func run(log *slog.Logger) error {
 	if port == "" {
 		port = "8080"
 	}
+	api := httpapi.New(bank, memory.NewMemStore(), log)
+	if pem := os.Getenv("APNS_CERT_PEM"); pem != "" {
+		topic := os.Getenv("APNS_TOPIC")
+		if topic == "" {
+			topic = "app.triblia.ios"
+		}
+		client, err := push.NewClient(topic, pem, pem)
+		if err != nil {
+			return err
+		}
+		api.Push = client
+		log.Info("push activo", "topic", topic)
+	}
+	api.PushTestRoute = os.Getenv("APNS_TEST_ROUTE") == "1"
 	srv := &http.Server{
 		Addr:              ":" + port,
-		Handler:           httpapi.New(bank, memory.NewMemStore(), log).Handler(),
+		Handler:           api.Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
