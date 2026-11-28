@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Leo v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{size}}px; height: {{size}}px">
+<svg viewBox="0 0 240 240" width="{{size}}" height="{{size}}" role="img" aria-label="{{label}}">
+<defs>
+<radialGradient id="lv2mane" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="#FFC45C"></stop><stop offset="55%" stop-color="#F08A2C"></stop><stop offset="100%" stop-color="#B8481A"></stop></radialGradient>
+<radialGradient id="lv2mane2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFD98A"></stop><stop offset="100%" stop-color="#E9792A"></stop></radialGradient>
+<radialGradient id="lv2face" cx="45%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFE9BF"></stop><stop offset="60%" stop-color="#FBC76E"></stop><stop offset="100%" stop-color="#E9A04A"></stop></radialGradient>
+<radialGradient id="lv2muz" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFFBF1"></stop><stop offset="100%" stop-color="#FFE0AE"></stop></radialGradient>
+<radialGradient id="lv2iris" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#C98A3A"></stop><stop offset="55%" stop-color="#7A4416"></stop><stop offset="100%" stop-color="#3A1C08"></stop></radialGradient>
+<linearGradient id="lv2nose" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8A4A2A"></stop><stop offset="100%" stop-color="#4A220F"></stop></linearGradient>
+<radialGradient id="lv2glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE08A" stop-opacity="0.7"></stop><stop offset="100%" stop-color="#FFE08A" stop-opacity="0"></stop></radialGradient>
+</defs>
+<circle cx="120" cy="122" r="118" fill="url(#lv2glow)" opacity="{{glowOpacity}}"></circle>
+<g transform="{{maneTransform}}">
+<g fill="url(#lv2mane)">
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(0 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(26 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(52 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(78 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(104 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(130 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(156 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(182 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(208 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(234 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(260 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(286 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(312 120 122)"></path>
+<path d="M120 122 Q92 50 120 12 Q148 50 120 122Z" transform="rotate(338 120 122)"></path>
+</g>
+<circle cx="120" cy="124" r="84" fill="url(#lv2mane)"></circle>
+<g fill="url(#lv2mane2)" opacity="0.9">
+<path d="M120 124 Q104 74 120 46 Q136 74 120 124Z" transform="rotate(13 120 124)"></path>
+<path d="M120 124 Q104 74 120 46 Q136 74 120 124Z" transform="rotate(65 120 124)"></path>
+<path d="M120 124 Q104 74 120 46 Q136 74 120 124Z" transform="rotate(117 120 124)"></path>
+<path d="M120 124 Q104 74 120 46 Q136 74 120 124Z" transform="rotate(243 120 124)"></path>
+<path d="M120 124 Q104 74 120 46 Q136 74 120 124Z" transform="rotate(295 120 124)"></path>
+<path d="M120 124 Q104 74 120 46 Q136 74 120 124Z" transform="rotate(347 120 124)"></path>
+</g>
+</g>
+<ellipse cx="78" cy="78" rx="18" ry="17" fill="#F4AE52"></ellipse>
+<ellipse cx="78" cy="80" rx="9" ry="9" fill="#FFD9A0"></ellipse>
+<ellipse cx="162" cy="78" rx="18" ry="17" fill="#F4AE52"></ellipse>
+<ellipse cx="162" cy="80" rx="9" ry="9" fill="#FFD9A0"></ellipse>
+<ellipse cx="120" cy="130" rx="62" ry="58" fill="url(#lv2face)"></ellipse>
+<path d="M104 76 Q112 64 120 74 Q128 62 138 76 Q128 84 120 82 Q112 86 104 76Z" fill="#F08A2C"></path>
+<ellipse cx="84" cy="150" rx="11" ry="7" fill="#FF8C7A" opacity="0.45"></ellipse>
+<ellipse cx="156" cy="150" rx="11" ry="7" fill="#FF8C7A" opacity="0.45"></ellipse>
+<path d="M84 104 Q96 96 108 102" stroke="#9A5A22" stroke-width="4" stroke-linecap="round" fill="none" transform="{{browLeft}}"></path>
+<path d="M132 102 Q144 96 156 104" stroke="#9A5A22" stroke-width="4" stroke-linecap="round" fill="none" transform="{{browRight}}"></path>
+<g opacity="{{openEyes}}">
+<ellipse cx="97" cy="122" rx="15" ry="17" fill="#FFFFFF"></ellipse>
+<circle cx="99" cy="124" r="11" fill="url(#lv2iris)"></circle>
+<circle cx="100" cy="125" r="5.5" fill="#1A0A02"></circle>
+<circle cx="103" cy="119" r="4" fill="#FFFFFF"></circle>
+<circle cx="95" cy="129" r="1.8" fill="#FFFFFF"></circle>
+<ellipse cx="143" cy="122" rx="15" ry="17" fill="#FFFFFF"></ellipse>
+<circle cx="141" cy="124" r="11" fill="url(#lv2iris)"></circle>
+<circle cx="140" cy="125" r="5.5" fill="#1A0A02"></circle>
+<circle cx="144" cy="119" r="4" fill="#FFFFFF"></circle>
+<circle cx="136" cy="129" r="1.8" fill="#FFFFFF"></circle>
+</g>
+<path d="{{lidLeft}}" stroke="#5A2A0A" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="{{closedEyes}}"></path>
+<path d="{{lidRight}}" stroke="#5A2A0A" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="{{closedEyes}}"></path>
+<circle cx="108" cy="154" r="17" fill="url(#lv2muz)"></circle>
+<circle cx="132" cy="154" r="17" fill="url(#lv2muz)"></circle>
+<circle cx="100" cy="152" r="1.6" fill="#B07A45"></circle>
+<circle cx="105" cy="158" r="1.6" fill="#B07A45"></circle>
+<circle cx="140" cy="152" r="1.6" fill="#B07A45"></circle>
+<circle cx="135" cy="158" r="1.6" fill="#B07A45"></circle>
+<path d="M108 140 Q120 134 132 140 Q130 150 120 153 Q110 150 108 140Z" fill="url(#lv2nose)"></path>
+<ellipse cx="116" cy="140" rx="4" ry="2" fill="#FFFFFF" opacity="0.5"></ellipse>
+<path d="M120 153 L120 160 M110 163 Q120 170 120 160 Q120 170 130 163" stroke="#5A2A0A" stroke-width="3" stroke-linecap="round" fill="none" opacity="{{smile}}"></path>
+<g opacity="{{roar}}">
+<path d="M104 160 Q120 192 136 160 Q120 166 104 160Z" fill="#6B1F12"></path>
+<path d="M110 171 Q120 186 130 171 Q120 176 110 171Z" fill="#FF8C7A"></path>
+<path d="M106 161 L110 168 L113 162Z M134 161 L130 168 L127 162Z" fill="#FFFFFF"></path>
+</g>
+<g opacity="{{sleep}}" fill="#C9D2FF" font-family="Lilita One, sans-serif">
+<text x="178" y="58" font-size="26">Z</text>
+<text x="198" y="36" font-size="18">z</text>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["feliz","dormido","rugido"],"default":"feliz"},"stage":{"editor":"enum","options":["cachorro","joven","adulto"],"default":"cachorro"},"size":{"editor":"int","min":40,"max":480,"default":240},"$preview":{"width":240,"height":240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mood = this.props.mood ?? 'feliz';
+    const stage = this.props.stage ?? 'cachorro';
+    const scale = stage === 'adulto' ? 1.12 : stage === 'joven' ? 1.0 : 0.88;
+    const closedLids = mood === 'dormido'
+      ? ['M84 124 Q97 132 110 124', 'M130 124 Q143 132 156 124']
+      : ['M84 126 Q97 112 110 126', 'M130 126 Q143 112 156 126'];
+    return {
+      size: this.props.size ?? 240,
+      label: 'Leo, ' + stage + ', ' + mood,
+      maneTransform: 'translate(120 124) scale(' + scale + ') translate(-120 -124)',
+      openEyes: mood === 'feliz' ? 1 : 0,
+      closedEyes: mood === 'feliz' ? 0 : 1,
+      lidLeft: closedLids[0],
+      lidRight: closedLids[1],
+      browLeft: mood === 'rugido' ? 'rotate(10 96 100)' : 'rotate(0 96 100)',
+      browRight: mood === 'rugido' ? 'rotate(-10 144 100)' : 'rotate(0 144 100)',
+      smile: mood === 'rugido' ? 0 : 1,
+      roar: mood === 'rugido' ? 1 : 0,
+      sleep: mood === 'dormido' ? 1 : 0,
+      glowOpacity: mood === 'rugido' ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Leo — emociones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 44px 56px; background: #FAFBFD; color: #1F2433; font-family: Nunito, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px">
+<h1 style="margin: 0; font-size: 36px; font-weight: 900">Leo · hoja de emociones</h1>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #5A6078">Versión provisional · se reemplaza por el Leo 3D</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="feliz" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">Feliz</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">Al empezar y entre preguntas</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="pensando" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">Pensando</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">Cuando eliges una respuesta</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="orgulloso" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">Orgulloso</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">Respuesta correcta</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="triste" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">Triste</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">Respuesta incorrecta</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="enfuego" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">En llamas</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">5 aciertos seguidos</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="sorprendido" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">Sorprendido</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">Primera pregunta, sorpresas, cofres</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 16px; border-radius: 22px; border: 2px solid #EEF0F5; background: #FFFFFF">
+<dc-import name="Leo4" emocion="dormido" size="{{ 128 }}" hint-size="128px,158px"></dc-import>
+<p style="margin: 0; font-size: 18px; font-weight: 900">Dormido</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; text-align: center">Si hoy no has practicado</p>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px; border-radius: 22px; background: #F5F7FB; border: 2px dashed #D5DAE6">
+<p style="margin: 0; font-size: 16px; font-weight: 900">Para la versión 3D</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5A6078; line-height: 1.45">Cada emoción es un archivo o estado animado intercambiable. En la app se reemplaza este dibujo por el render 3D sin tocar las pantallas.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

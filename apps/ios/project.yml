@@ -1,0 +1,58 @@
+# Proyecto Xcode generado con XcodeGen:  xcodegen generate  (o  make ios-gen)
+# El .xcodeproj no se versiona; este archivo es la fuente de verdad.
+name: TriBlia
+options:
+  bundleIdPrefix: app.triblia
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: es
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  TriBlia:
+    type: application
+    platform: iOS
+    sources:
+      - path: TriBlia
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.triblia.ios
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # URL de la API de Go. En el simulador, localhost es este Mac.
+        TRIBLIA_API_URL: "http://localhost:8080"
+    info:
+      path: TriBlia/Info.plist
+      properties:
+        CFBundleDisplayName: TriBlia
+        CFBundleDevelopmentRegion: es
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        TribliaAPIURL: $(TRIBLIA_API_URL)
+  TriBliaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TriBliaTests
+    dependencies:
+      - target: TriBlia
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  TriBlia:
+    build:
+      targets:
+        TriBlia: all
+        TriBliaTests: [test]
+    test:
+      targets:
+        - TriBliaTests

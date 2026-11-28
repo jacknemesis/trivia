@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TriBlia v4 — Lección jugable</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes leoPop{0%{transform:scale(.82) translateY(14px)}55%{transform:scale(1.07) translateY(-4px)}100%{transform:scale(1) translateY(0)}}
+@keyframes leoIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes pillPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.t4-pop{animation:leoPop .5s cubic-bezier(.3,1.5,.5,1) both}
+.t4-idle{animation:leoIdle 2.6s ease-in-out infinite}
+.t4-sheet{animation:sheetUp .28s cubic-bezier(.2,.9,.3,1) both}
+.t4-fire{animation:pillPulse 1s ease-in-out infinite}
+button:disabled{cursor:default}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FFFFFF; color: #1F2433; font-family: Nunito, sans-serif; display: flex; flex-direction: column; padding: 54px 18px 0">
+<header style="display: flex; align-items: center; gap: 12px; height: 40px">
+<button onClick="{{restart}}" aria-label="Reiniciar lección" style="width: 36px; height: 36px; border: none; background: transparent; color: #8A90A6; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<div role="progressbar" aria-label="Progreso de la lección" aria-valuenow="{{done}}" aria-valuemin="0" aria-valuemax="{{total}}" style="flex-grow: 1; display: flex; gap: 4px">
+<sc-for list="{{segments}}" as="s" hint-placeholder-count="7"><span style="flex: 1; height: 10px; border-radius: 6px; background: {{s.color}}; transition: background .3s"></span></sc-for>
+</div>
+<sc-if value="{{onFire}}" hint-placeholder-val="{{ false }}">
+<span class="t4-fire" style="display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: #FF6A1A; color: #FFFFFF; font-size: 13px; font-weight: 900; box-shadow: 0 4px 14px rgba(255,106,26,0.45)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"></path></svg>{{streak}} seguidos</span>
+</sc-if>
+<sc-if value="{{notFire}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: #FFF1E6; color: #E8590C; font-size: 13px; font-weight: 900"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"></path></svg>{{streak}} seguidos</span>
+</sc-if>
+</header>
+<div style="height: 262px; display: flex; align-items: flex-end; justify-content: center; position: relative">
+<sc-if value="{{fireGlow}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 50%; top: 40px; width: 240px; height: 240px; margin-left: -120px; border-radius: 50%; background: #FFB03A; opacity: 0.28; filter: blur(40px)"></div></sc-if>
+<sc-for list="{{leoKeyed}}" as="k" hint-placeholder-count="1">
+<sc-if value="{{k.feliz}}" hint-placeholder-val="{{ true }}"><div class="t4-pop"><div class="t4-idle"><dc-import name="Leo4" emocion="feliz" size="{{ 200 }}" hint-size="200px,246px"></dc-import></div></div></sc-if>
+<sc-if value="{{k.pensando}}" hint-placeholder-val="{{ false }}"><div class="t4-pop"><div class="t4-idle"><dc-import name="Leo4" emocion="pensando" size="{{ 200 }}" hint-size="200px,246px"></dc-import></div></div></sc-if>
+<sc-if value="{{k.orgulloso}}" hint-placeholder-val="{{ false }}"><div class="t4-pop"><div class="t4-idle"><dc-import name="Leo4" emocion="orgulloso" size="{{ 200 }}" hint-size="200px,246px"></dc-import></div></div></sc-if>
+<sc-if value="{{k.triste}}" hint-placeholder-val="{{ false }}"><div class="t4-pop"><dc-import name="Leo4" emocion="triste" size="{{ 200 }}" hint-size="200px,246px"></dc-import></div></sc-if>
+<sc-if value="{{k.enfuego}}" hint-placeholder-val="{{ false }}"><div class="t4-pop"><div class="t4-idle"><dc-import name="Leo4" emocion="enfuego" size="{{ 200 }}" hint-size="200px,246px"></dc-import></div></div></sc-if>
+<sc-if value="{{k.sorprendido}}" hint-placeholder-val="{{ false }}"><div class="t4-pop"><dc-import name="Leo4" emocion="sorprendido" size="{{ 200 }}" hint-size="200px,246px"></dc-import></div></sc-if>
+</sc-for>
+</div>
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}">
+<section style="margin-top: 12px; padding: 14px 16px; border: 2px solid #E8EAF1; border-radius: 18px; display: flex; align-items: flex-start; gap: 12px">
+<div style="flex-grow: 1; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 800; color: #8A90A6">{{q.kind}}</p>
+<p style="margin: 4px 0 0; font-size: 19px; font-weight: 800; line-height: 1.35">{{q.text}}</p>
+<p style="margin: 6px 0 0; font-size: 13px; font-weight: 800; color: #8A90A6">{{q.ref}}</p>
+</div>
+<button aria-label="Escuchar el versículo" style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; border: 2px solid #E8EAF1; background: #FFFFFF; color: #1F2433; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg>
+</button>
+</section>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" disabled="{{o.locked}}" style="height: 58px; border-radius: 16px; font-family: Nunito, sans-serif; font-size: 16px; font-weight: 800; color: {{o.fg}}; background: {{o.bg}}; border: 2px solid {{o.border}}; box-shadow: 0 3px 0 {{o.border}}; transition: all .15s">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+<h1 style="margin: 0; font-size: 30px; font-weight: 900">¡Lección completa!</h1>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #5A6078">{{score}} de {{total}} correctas · mejor racha {{best}}</p>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%">
+<div style="padding: 14px; border-radius: 16px; border: 2px solid #FFE0C7; background: #FFF6EE"><p style="margin: 0; font-size: 13px; font-weight: 800; color: #E8590C">XP GANADO</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 900">+{{xp}}</p></div>
+<div style="padding: 14px; border-radius: 16px; border: 2px solid #D5F2DF; background: #F1FBF4"><p style="margin: 0; font-size: 13px; font-weight: 800; color: #16A34A">EN TU CORAZÓN</p><p style="margin: 4px 0 0; font-size: 26px; font-weight: 900">+{{score}}</p></div>
+</div>
+</div>
+</sc-if>
+<div style="flex-grow: 1"></div>
+<sc-if value="{{answering}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 0 34px">
+<button onClick="{{check}}" disabled="{{noSel}}" style="width: 100%; height: 54px; border-radius: 16px; border: none; font-family: Nunito, sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.06em; color: {{checkFg}}; background: {{checkBg}}; box-shadow: 0 4px 0 {{checkShadow}}">COMPROBAR</button>
+</div>
+</sc-if>
+<sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 0 34px">
+<button onClick="{{restart}}" style="width: 100%; height: 54px; border-radius: 16px; border: none; font-family: Nunito, sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.06em; color: #FFFFFF; background: #3B82F6; box-shadow: 0 4px 0 #2563C9">OTRA VEZ</button>
+</div>
+</sc-if>
+<sc-if value="{{isOk}}" hint-placeholder-val="{{ false }}">
+<div class="t4-sheet" style="margin: 0 -18px; padding: 18px 18px 34px; background: {{okBg}}; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: {{okAccent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span>
+<div><p style="margin: 0; font-size: 20px; font-weight: 900; color: {{okText}}">{{okTitle}}</p><p style="margin: 2px 0 0; font-size: 14px; font-weight: 700; color: {{okText}}">{{okSub}}</p></div>
+</div>
+<button onClick="{{next}}" style="width: 100%; height: 54px; border-radius: 16px; border: none; font-family: Nunito, sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.06em; color: #FFFFFF; background: {{okAccent}}; box-shadow: 0 4px 0 {{okShadow}}">CONTINUAR</button>
+</div>
+</sc-if>
+<sc-if value="{{isBad}}" hint-placeholder-val="{{ false }}">
+<div class="t4-sheet" style="margin: 0 -18px; padding: 18px 18px 34px; background: #FFECEC; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #EF4444; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+<div><p style="margin: 0; font-size: 20px; font-weight: 900; color: #B91C1C">Casi…</p><p style="margin: 2px 0 0; font-size: 14px; font-weight: 700; color: #B91C1C">Era «{{q.answer}}». Lo repasamos pronto.</p></div>
+</div>
+<button onClick="{{next}}" style="width: 100%; height: 54px; border-radius: 16px; border: none; font-family: Nunito, sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.06em; color: #FFFFFF; background: #EF4444; box-shadow: 0 4px 0 #B91C1C">ENTENDIDO</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const QS = [
+  { kind: 'Completa el versículo', text: 'Todo lo puedo en ____ que me fortalece.', ref: 'Filipenses 4:13', answer: 'Cristo', opts: ['la fe', 'Cristo', 'mí mismo', 'el mundo'] },
+  { kind: 'Completa el versículo', text: 'Jehová es mi ____; nada me faltará.', ref: 'Salmos 23:1', answer: 'pastor', opts: ['pastor', 'rey', 'escudo', 'amigo'] },
+  { kind: '¿Dónde está este versículo?', text: '«Y lloró Jesús.»', ref: 'Elige la cita', answer: 'Juan 11:35', opts: ['Lucas 19:41', 'Mateo 26:38', 'Juan 11:35', 'Marcos 14:34'] },
+  { kind: 'Completa el versículo', text: 'Y conoceréis la verdad, y la verdad os ____.', ref: 'Juan 8:32', answer: 'libertará', opts: ['guiará', 'libertará', 'salvará', 'cambiará'] },
+  { kind: 'Completa el versículo', text: 'Porque ninguna cosa es ____ para Dios.', ref: 'Lucas 1:37', answer: 'imposible', opts: ['difícil', 'oculta', 'pequeña', 'imposible'] },
+  { kind: 'Completa el versículo', text: 'En el principio crió Dios los cielos y la ____.', ref: 'Génesis 1:1', answer: 'tierra', opts: ['luz', 'tierra', 'vida', 'mar'] },
+  { kind: 'Completa el versículo', text: 'Orad sin ____.', ref: '1 Tesalonicenses 5:17', answer: 'cesar', opts: ['dudar', 'temor', 'cesar', 'prisa'] }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, sel: null, phase: 'answer', streak: 0, best: 0, score: 0, tick: 0 };
+  }
+  renderVals() {
+    const s = this.state;
+    const total = QS.length;
+    const q = QS[Math.min(s.i, total - 1)];
+    const onFire = s.streak >= 5;
+    let emo = 'sorprendido';
+    if (s.phase === 'done') emo = 'orgulloso';
+    else if (s.phase === 'bad') emo = 'triste';
+    else if (s.phase === 'ok') emo = onFire ? 'enfuego' : 'orgulloso';
+    else if (onFire) emo = 'enfuego';
+    else if (s.sel !== null) emo = 'pensando';
+    else if (s.i > 0) emo = 'feliz';
+    const keyed = [{ id: s.tick, feliz: emo === 'feliz', pensando: emo === 'pensando', orgulloso: emo === 'orgulloso', triste: emo === 'triste', enfuego: emo === 'enfuego', sorprendido: emo === 'sorprendido' }];
+    const checked = s.phase === 'ok' || s.phase === 'bad';
+    const options = q.opts.map((label) => {
+      let bg = '#FFFFFF', border = '#E8EAF1', fg = '#1F2433';
+      if (checked && label === q.answer) { bg = '#EAF9EF'; border = '#22C55E'; fg = '#15803D'; }
+      else if (checked && label === s.sel) { bg = '#FFECEC'; border = '#EF4444'; fg = '#B91C1C'; }
+      else if (checked) { fg = '#B4B9CA'; }
+      else if (label === s.sel) { bg = '#EEF5FF'; border = '#3B82F6'; fg = '#1D4ED8'; }
+      return { label, bg, border, fg, locked: checked, pick: () => { if (!checked) this.setState({ sel: label, tick: s.tick + (s.sel === null ? 1 : 0) }); } };
+    });
+    const doneCount = s.phase === 'done' ? total : s.i + (checked ? 1 : 0);
+    const segColor = onFire ? '#FF6A1A' : '#3B82F6';
+    const segments = QS.map((_, n) => ({ color: n < doneCount ? segColor : '#EEF0F5' }));
+    const justLit = s.phase === 'ok' && s.streak === 5;
+    return {
+      q, total, done: doneCount, segments,
+      streak: s.streak, best: s.best, score: s.score, xp: s.score * 10 + (s.best >= 5 ? 20 : 0),
+      onFire, notFire: !onFire, fireGlow: emo === 'enfuego',
+      leoKeyed: keyed,
+      playing: s.phase !== 'done', finished: s.phase === 'done',
+      answering: s.phase === 'answer',
+      isOk: s.phase === 'ok', isBad: s.phase === 'bad',
+      options,
+      noSel: s.sel === null,
+      checkBg: s.sel === null ? '#EEF0F5' : '#3B82F6',
+      checkFg: s.sel === null ? '#A3A9BC' : '#FFFFFF',
+      checkShadow: s.sel === null ? '#E2E5EE' : '#2563C9',
+      okBg: onFire ? '#FFF1E6' : '#EAF9EF',
+      okAccent: onFire ? '#FF6A1A' : '#22C55E',
+      okShadow: onFire ? '#C2410C' : '#15803D',
+      okText: onFire ? '#C2410C' : '#15803D',
+      okTitle: justLit ? '¡Leo está en llamas!' : (onFire ? '¡Imparable!' : '¡Correcto!'),
+      okSub: justLit ? '5 seguidos · XP doble desde ahora' : (onFire ? s.streak + ' seguidos · XP doble' : '+10 XP'),
+      check: () => {
+        if (s.sel === null) return;
+        const good = s.sel === q.answer;
+        const streak = good ? s.streak + 1 : 0;
+        this.setState({ phase: good ? 'ok' : 'bad', streak, best: Math.max(s.best, streak), score: s.score + (good ? 1 : 0), tick: s.tick + 1 });
+      },
+      next: () => {
+        if (s.i + 1 >= total) this.setState({ phase: 'done', tick: s.tick + 1 });
+        else this.setState({ i: s.i + 1, sel: null, phase: 'answer', tick: s.tick + 1 });
+      },
+      restart: () => this.setState({ i: 0, sel: null, phase: 'answer', streak: 0, best: 0, score: 0, tick: s.tick + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

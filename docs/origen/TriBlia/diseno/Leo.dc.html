@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Leo, mascota de TriBlia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{size}}px; height: {{size}}px; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 200 200" width="{{size}}" height="{{size}}" role="img" aria-label="{{label}}">
+<g transform="{{maneTransform}}">
+<circle cx="162" cy="105" r="27" fill="{{maneColor}}"></circle>
+<circle cx="153.7" cy="136" r="27" fill="{{maneColor}}"></circle>
+<circle cx="131" cy="158.7" r="27" fill="{{maneColor}}"></circle>
+<circle cx="100" cy="167" r="27" fill="{{maneColor}}"></circle>
+<circle cx="69" cy="158.7" r="27" fill="{{maneColor}}"></circle>
+<circle cx="46.3" cy="136" r="27" fill="{{maneColor}}"></circle>
+<circle cx="38" cy="105" r="27" fill="{{maneColor}}"></circle>
+<circle cx="46.3" cy="74" r="27" fill="{{maneColor}}"></circle>
+<circle cx="69" cy="51.3" r="27" fill="{{maneColor}}"></circle>
+<circle cx="100" cy="43" r="27" fill="{{maneColor}}"></circle>
+<circle cx="131" cy="51.3" r="27" fill="{{maneColor}}"></circle>
+<circle cx="153.7" cy="74" r="27" fill="{{maneColor}}"></circle>
+<circle cx="100" cy="105" r="62" fill="{{maneColor}}"></circle>
+</g>
+<circle cx="64" cy="64" r="15" fill="#F2B451"></circle>
+<circle cx="64" cy="64" r="7" fill="#F7D9A4"></circle>
+<circle cx="136" cy="64" r="15" fill="#F2B451"></circle>
+<circle cx="136" cy="64" r="7" fill="#F7D9A4"></circle>
+<circle cx="100" cy="108" r="52" fill="#F6C66B"></circle>
+<ellipse cx="100" cy="130" rx="27" ry="19" fill="#FFE6B8"></ellipse>
+<circle cx="69" cy="124" r="7" fill="#F28C7A" opacity="0.45"></circle>
+<circle cx="131" cy="124" r="7" fill="#F28C7A" opacity="0.45"></circle>
+<g opacity="{{pupilOpacity}}">
+<circle cx="80" cy="102" r="9" fill="#2B1B12"></circle>
+<circle cx="83" cy="99" r="3" fill="#FFFFFF"></circle>
+<circle cx="120" cy="102" r="9" fill="#2B1B12"></circle>
+<circle cx="123" cy="99" r="3" fill="#FFFFFF"></circle>
+</g>
+<path d="{{lidLeft}}" stroke="#2B1B12" stroke-width="4" stroke-linecap="round" fill="none" opacity="{{lidOpacity}}"></path>
+<path d="{{lidRight}}" stroke="#2B1B12" stroke-width="4" stroke-linecap="round" fill="none" opacity="{{lidOpacity}}"></path>
+<path d="M91 117 Q100 112 109 117 Q105 125 100 126 Q95 125 91 117Z" fill="#6B3A1E"></path>
+<path d="M88 132 Q94 139 100 132 Q106 139 112 132" stroke="#6B3A1E" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="{{smileOpacity}}"></path>
+<g opacity="{{roarOpacity}}">
+<ellipse cx="100" cy="140" rx="14" ry="12" fill="#6B2A1A"></ellipse>
+<ellipse cx="100" cy="146" rx="8" ry="5" fill="#F28C7A"></ellipse>
+</g>
+<g opacity="{{sleepOpacity}}" fill="#8FA0E0" font-family="Fredoka, sans-serif" font-weight="600">
+<text x="150" y="40" font-size="22">z</text>
+<text x="166" y="22" font-size="16">z</text>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["feliz","dormido","rugido"],"default":"feliz"},"stage":{"editor":"enum","options":["cachorro","joven","adulto"],"default":"cachorro"},"size":{"editor":"int","min":40,"max":400,"default":200},"$preview":{"width":200,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mood = this.props.mood ?? 'feliz';
+    const stage = this.props.stage ?? 'cachorro';
+    const size = this.props.size ?? 200;
+    const scale = stage === 'adulto' ? 1.16 : stage === 'joven' ? 0.98 : 0.84;
+    const maneColor = stage === 'adulto' ? '#C8662A' : stage === 'joven' ? '#DD7B32' : '#E8963A';
+    const lids = {
+      dormido: ['M71 103 Q80 109 89 103', 'M111 103 Q120 109 129 103'],
+      rugido: ['M71 104 Q80 95 89 104', 'M111 104 Q120 95 129 104'],
+      feliz: ['M71 103 Q80 109 89 103', 'M111 103 Q120 109 129 103']
+    }[mood] || ['', ''];
+    return {
+      size,
+      label: 'Leo, ' + stage + ', ' + mood,
+      maneColor,
+      maneTransform: 'translate(100 105) scale(' + scale + ') translate(-100 -105)',
+      pupilOpacity: mood === 'feliz' ? 1 : 0,
+      lidOpacity: mood === 'feliz' ? 0 : 1,
+      lidLeft: lids[0],
+      lidRight: lids[1],
+      smileOpacity: mood === 'rugido' ? 0 : 1,
+      roarOpacity: mood === 'rugido' ? 1 : 0,
+      sleepOpacity: mood === 'dormido' ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>

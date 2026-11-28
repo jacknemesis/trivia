@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TriBlia v3 — Lección</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: radial-gradient(110% 60% at 50% 0%, #1E2752 0%, #0B1020 60%); color: #F4EEDF; font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 18px; padding: 56px 20px 32px">
+<div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #D9B36A; opacity: 0.12; filter: blur(90px); top: 220px; left: 45px"></div>
+<header style="position: relative; display: flex; align-items: center; gap: 14px">
+<button aria-label="Salir de la lección" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(244,238,223,0.2); background: rgba(244,238,223,0.06); color: #F4EEDF; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<div role="progressbar" aria-label="Progreso de la lección" aria-valuenow="6" aria-valuemin="0" aria-valuemax="10" style="flex-grow: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+<span style="height: 5px; border-radius: 3px; background: #D9B36A"></span><span style="height: 5px; border-radius: 3px; background: #D9B36A"></span><span style="height: 5px; border-radius: 3px; background: #D9B36A"></span><span style="height: 5px; border-radius: 3px; background: #D9B36A"></span><span style="height: 5px; border-radius: 3px; background: #D9B36A"></span><span style="height: 5px; border-radius: 3px; background: #F1DCA7; box-shadow: 0 0 8px #F1DCA7"></span><span style="height: 5px; border-radius: 3px; background: rgba(244,238,223,0.16)"></span><span style="height: 5px; border-radius: 3px; background: rgba(244,238,223,0.16)"></span><span style="height: 5px; border-radius: 3px; background: rgba(244,238,223,0.16)"></span><span style="height: 5px; border-radius: 3px; background: rgba(244,238,223,0.16)"></span>
+</div>
+<span style="font-size: 13px; font-weight: 800; color: #E0804A">×3</span>
+</header>
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: 10px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #D9B36A">Recuerda · Paso 3 de 4</p>
+<dc-import name="Leo3" estado="activo" size="{{ 40 }}" hint-size="40px,40px"></dc-import>
+</div>
+<p style="position: relative; margin: 0; font-size: 15px; color: rgba(244,238,223,0.75)">Escribe la palabra que sigue. Solo ves la primera letra.</p>
+<section style="position: relative; margin-top: 6px; padding: 28px 22px; border-radius: 28px; background: rgba(244,238,223,0.06); border: 1px solid rgba(241,220,167,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 30px 60px rgba(0,0,0,0.45); backdrop-filter: blur(30px) saturate(150%); display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: Fraunces, serif; font-size: 31px; font-weight: 500; line-height: 1.45">Jehová es mi <span style="color: #F1DCA7; border-bottom: 2px solid #F1DCA7">p</span><span style="color: rgba(244,238,223,0.25)">astor</span>; <span style="color: rgba(244,238,223,0.45)">n</span><span style="color: rgba(244,238,223,0.12)">ada</span> <span style="color: rgba(244,238,223,0.45)">m</span><span style="color: rgba(244,238,223,0.12)">e</span> <span style="color: rgba(244,238,223,0.45)">f</span><span style="color: rgba(244,238,223,0.12)">altará</span>.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: rgba(244,238,223,0.7)">SALMOS 23:1 · RV1909</p>
+</section>
+<div style="position: relative; flex-grow: 1"></div>
+<label for="l3input" style="position: relative; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244,238,223,0.7)">Tu respuesta</label>
+<div style="position: relative; display: flex; gap: 10px; margin-top: -10px">
+<input id="l3input" value="pastor" style="flex-grow: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 18px; border-radius: 16px; font-family: Fraunces, serif; font-size: 22px; color: #F4EEDF; background: rgba(244,238,223,0.07); border: 1.5px solid #D9B36A; box-shadow: 0 0 0 4px rgba(217,179,106,0.14); outline: none">
+<button aria-label="Decirlo en voz alta" style="width: 56px; height: 56px; border-radius: 16px; border: 1px solid rgba(244,238,223,0.2); background: rgba(244,238,223,0.07); color: #F4EEDF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</button>
+</div>
+<div style="position: relative; display: flex; gap: 10px">
+<button style="height: 54px; padding: 0 20px; border-radius: 16px; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; color: #F4EEDF; background: transparent; border: 1px solid rgba(244,238,223,0.25)">Pista</button>
+<a href="Logro3.dc.html" style="flex-grow: 1; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 800; letter-spacing: 0.02em; color: #1A1408; background: linear-gradient(180deg, #F1DCA7 0%, #D9B36A 100%); box-shadow: 0 10px 24px rgba(217,179,106,0.3)">Comprobar</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

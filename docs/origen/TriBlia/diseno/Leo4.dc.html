@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Leo provisional</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{w}}px; height: {{h}}px">
+<svg viewBox="0 0 260 320" width="{{w}}" height="{{h}}" role="img" aria-label="{{label}}">
+<defs>
+<radialGradient id="l4mane" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="{{mane1}}"></stop><stop offset="60%" stop-color="{{mane2}}"></stop><stop offset="100%" stop-color="{{mane3}}"></stop></radialGradient>
+<radialGradient id="l4fur" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFEBC4"></stop><stop offset="55%" stop-color="#FBC56E"></stop><stop offset="100%" stop-color="#DE9440"></stop></radialGradient>
+<radialGradient id="l4belly" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF8EA"></stop><stop offset="100%" stop-color="#FCD9A2"></stop></radialGradient>
+<radialGradient id="l4iris" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#D49A4A"></stop><stop offset="55%" stop-color="#7A4416"></stop><stop offset="100%" stop-color="#341806"></stop></radialGradient>
+<linearGradient id="l4nose" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9A5434"></stop><stop offset="100%" stop-color="#4A220F"></stop></linearGradient>
+<linearGradient id="l4fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FF5A1A"></stop><stop offset="60%" stop-color="#FFA21A"></stop><stop offset="100%" stop-color="#FFE45A"></stop></linearGradient>
+<radialGradient id="l4glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFB03A" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#FFB03A" stop-opacity="0"></stop></radialGradient>
+</defs>
+<ellipse cx="130" cy="306" rx="62" ry="9" fill="#1F2433" opacity="0.12"></ellipse>
+<circle cx="130" cy="150" r="128" fill="url(#l4glow)" opacity="{{fire}}"></circle>
+<g opacity="{{fire}}">
+<path d="M130 70 Q112 40 130 4 Q148 40 130 70Z" transform="rotate(-60 130 136)" fill="url(#l4fire)"></path>
+<path d="M130 70 Q112 40 130 4 Q148 40 130 70Z" transform="rotate(-30 130 136)" fill="url(#l4fire)"></path>
+<path d="M130 70 Q112 40 130 4 Q148 40 130 70Z" transform="rotate(0 130 136)" fill="url(#l4fire)"></path>
+<path d="M130 70 Q112 40 130 4 Q148 40 130 70Z" transform="rotate(30 130 136)" fill="url(#l4fire)"></path>
+<path d="M130 70 Q112 40 130 4 Q148 40 130 70Z" transform="rotate(60 130 136)" fill="url(#l4fire)"></path>
+</g>
+<path d="M176 268 Q214 262 214 228 Q214 210 226 204" stroke="#E7A24E" stroke-width="9" stroke-linecap="round" fill="none"></path>
+<circle cx="228" cy="200" r="11" fill="url(#l4mane)"></circle>
+<g transform="{{armL}}"><ellipse cx="80" cy="236" rx="17" ry="30" fill="url(#l4fur)"></ellipse></g>
+<g transform="{{armR}}"><ellipse cx="180" cy="236" rx="17" ry="30" fill="url(#l4fur)"></ellipse></g>
+<ellipse cx="130" cy="246" rx="54" ry="52" fill="url(#l4fur)"></ellipse>
+<ellipse cx="130" cy="256" rx="34" ry="36" fill="url(#l4belly)"></ellipse>
+<ellipse cx="104" cy="298" rx="22" ry="12" fill="url(#l4fur)"></ellipse>
+<ellipse cx="156" cy="298" rx="22" ry="12" fill="url(#l4fur)"></ellipse>
+<g>
+<circle cx="130.0" cy="68.0" r="27" fill="url(#l4mane)"></circle>
+<circle cx="154.6" cy="72.1" r="27" fill="url(#l4mane)"></circle>
+<circle cx="176.3" cy="83.9" r="27" fill="url(#l4mane)"></circle>
+<circle cx="192.4" cy="102.0" r="27" fill="url(#l4mane)"></circle>
+<circle cx="200.9" cy="124.2" r="27" fill="url(#l4mane)"></circle>
+<circle cx="200.9" cy="147.8" r="27" fill="url(#l4mane)"></circle>
+<circle cx="192.4" cy="170.0" r="27" fill="url(#l4mane)"></circle>
+<circle cx="176.3" cy="188.1" r="27" fill="url(#l4mane)"></circle>
+<circle cx="154.6" cy="199.9" r="27" fill="url(#l4mane)"></circle>
+<circle cx="130.0" cy="204.0" r="27" fill="url(#l4mane)"></circle>
+<circle cx="105.4" cy="199.9" r="27" fill="url(#l4mane)"></circle>
+<circle cx="83.7" cy="188.1" r="27" fill="url(#l4mane)"></circle>
+<circle cx="67.6" cy="170.0" r="27" fill="url(#l4mane)"></circle>
+<circle cx="59.1" cy="147.8" r="27" fill="url(#l4mane)"></circle>
+<circle cx="59.1" cy="124.2" r="27" fill="url(#l4mane)"></circle>
+<circle cx="67.6" cy="102.0" r="27" fill="url(#l4mane)"></circle>
+<circle cx="83.7" cy="83.9" r="27" fill="url(#l4mane)"></circle>
+<circle cx="105.4" cy="72.1" r="27" fill="url(#l4mane)"></circle>
+<circle cx="130" cy="136" r="74" fill="url(#l4mane)"></circle>
+</g>
+<circle cx="82" cy="84" r="17" fill="url(#l4fur)"></circle><circle cx="82" cy="86" r="8" fill="#FFD9A6"></circle>
+<circle cx="178" cy="84" r="17" fill="url(#l4fur)"></circle><circle cx="178" cy="86" r="8" fill="#FFD9A6"></circle>
+<ellipse cx="130" cy="144" rx="60" ry="56" fill="url(#l4fur)"></ellipse>
+<path d="M90 110 Q130 84 170 110" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35"></path>
+<ellipse cx="94" cy="162" rx="10" ry="6" fill="#FF8C7A" opacity="0.45"></ellipse>
+<ellipse cx="166" cy="162" rx="10" ry="6" fill="#FF8C7A" opacity="0.45"></ellipse>
+<g opacity="{{openEyes}}">
+<g transform="{{eyeScaleL}}"><ellipse cx="108" cy="134" rx="15" ry="17" fill="#FFFFFF"></ellipse><circle cx="110" cy="136" r="10.5" fill="url(#l4iris)"></circle><circle cx="111" cy="137" r="5.5" fill="#160800"></circle><circle cx="114" cy="131" r="4" fill="#FFFFFF"></circle><circle cx="106" cy="141" r="1.8" fill="#FFFFFF"></circle></g>
+<g transform="{{eyeScaleR}}"><ellipse cx="152" cy="134" rx="15" ry="17" fill="#FFFFFF"></ellipse><circle cx="150" cy="136" r="10.5" fill="url(#l4iris)"></circle><circle cx="149" cy="137" r="5.5" fill="#160800"></circle><circle cx="153" cy="131" r="4" fill="#FFFFFF"></circle><circle cx="145" cy="141" r="1.8" fill="#FFFFFF"></circle></g>
+</g>
+<path d="{{lidL}}" stroke="#4A220F" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="{{closedEyes}}"></path>
+<path d="{{lidR}}" stroke="#4A220F" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="{{closedEyes}}"></path>
+<path d="{{browL}}" stroke="#9A5422" stroke-width="5.5" stroke-linecap="round" fill="none"></path>
+<path d="{{browR}}" stroke="#9A5422" stroke-width="5.5" stroke-linecap="round" fill="none"></path>
+<circle cx="119" cy="168" r="17" fill="url(#l4belly)"></circle>
+<circle cx="141" cy="168" r="17" fill="url(#l4belly)"></circle>
+<path d="M118 154 Q130 148 142 154 Q140 164 130 167 Q120 164 118 154Z" fill="url(#l4nose)"></path>
+<ellipse cx="125" cy="154" rx="4" ry="2" fill="#FFFFFF" opacity="0.55"></ellipse>
+<path d="{{mouth}}" stroke="#4A220F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="{{mouthLine}}"></path>
+<ellipse cx="130" cy="186" rx="8" ry="10" fill="#5A1A10" opacity="{{mouthO}}"></ellipse>
+<g opacity="{{roar}}"><path d="M112 176 Q130 214 148 176 Q130 182 112 176Z" fill="#5A1A10"></path><path d="M118 188 Q130 206 142 188 Q130 194 118 188Z" fill="#FF8C7A"></path><path d="M114 177 L118 186 L121 178Z M146 177 L142 186 L139 178Z" fill="#FFFFFF"></path></g>
+<path d="M98 150 Q94 160 98 166 Q103 160 98 150Z" fill="#7CC6FF" opacity="{{tear}}"></path>
+<g opacity="{{sleep}}" fill="#8A93B8" font-family="Nunito, sans-serif" font-weight="900"><text x="196" y="74" font-size="26">Z</text><text x="216" y="50" font-size="18">z</text></g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"emocion":{"editor":"enum","options":["feliz","orgulloso","sorprendido","pensando","triste","enfuego","dormido"],"default":"feliz"},"size":{"editor":"int","min":60,"max":520,"default":260},"$preview":{"width":260,"height":320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const e = this.props.emocion ?? 'feliz';
+    const size = this.props.size ?? 260;
+    const fire = e === 'enfuego';
+    const brows = {
+      feliz: ['M92 112 Q108 102 124 110', 'M136 110 Q152 102 168 112'],
+      orgulloso: ['M92 112 Q108 104 124 112', 'M136 106 Q152 96 168 106'],
+      sorprendido: ['M92 102 Q108 88 124 98', 'M136 98 Q152 88 168 102'],
+      pensando: ['M92 110 Q108 106 124 112', 'M136 104 Q152 96 168 104'],
+      triste: ['M94 110 Q108 112 124 100', 'M136 100 Q152 112 166 110'],
+      enfuego: ['M94 106 Q110 112 126 120', 'M134 120 Q150 112 166 106'],
+      dormido: ['M94 118 Q108 114 124 118', 'M136 118 Q152 114 166 118']
+    }[e];
+    const closed = e === 'orgulloso' || e === 'dormido';
+    const lids = e === 'orgulloso'
+      ? ['M94 138 Q108 124 122 138', 'M138 138 Q152 124 166 138']
+      : ['M94 134 Q108 144 122 134', 'M138 134 Q152 144 166 134'];
+    const mouths = {
+      feliz: 'M116 180 Q123 190 130 180 Q137 190 144 180',
+      orgulloso: 'M116 182 Q132 190 146 176',
+      pensando: 'M120 184 Q130 182 140 184',
+      triste: 'M116 188 Q130 178 144 188',
+      dormido: 'M124 184 Q130 187 136 184'
+    };
+    const up = e === 'feliz' || e === 'enfuego';
+    const big = e === 'sorprendido' ? 1.15 : 1;
+    return {
+      w: size, h: Math.round(size * 320 / 260),
+      label: 'Leo provisional, ' + e,
+      mane1: fire ? '#FFE45A' : '#FFC45C', mane2: fire ? '#FF8A1A' : '#EE8630', mane3: fire ? '#D8361A' : '#B8481A',
+      fire: fire ? 1 : 0,
+      armL: up ? 'rotate(130 80 214)' : (e === 'orgulloso' ? 'rotate(40 80 214)' : 'rotate(12 80 214)'),
+      armR: up ? 'rotate(-130 180 214)' : 'rotate(-12 180 214)',
+      openEyes: closed ? 0 : 1, closedEyes: closed ? 1 : 0, lidL: lids[0], lidR: lids[1],
+      eyeScaleL: 'translate(108 134) scale(' + big + ') translate(-108 -134)',
+      eyeScaleR: 'translate(152 134) scale(' + big + ') translate(-152 -134)',
+      browL: brows[0], browR: brows[1],
+      mouth: mouths[e] || '', mouthLine: mouths[e] ? 1 : 0,
+      mouthO: e === 'sorprendido' ? 1 : 0, roar: fire ? 1 : 0,
+      tear: e === 'triste' ? 1 : 0, sleep: e === 'dormido' ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>

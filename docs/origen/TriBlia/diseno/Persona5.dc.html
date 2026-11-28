@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Persona provisional</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{size}}px; height: {{h}}px">
+<svg viewBox="0 0 200 220" width="{{size}}" height="{{h}}" role="img" aria-label="{{label}}">
+<defs>
+<radialGradient id="p5skin" cx="40%" cy="32%" r="75%"><stop offset="0%" stop-color="{{skin1}}"></stop><stop offset="100%" stop-color="{{skin2}}"></stop></radialGradient>
+<linearGradient id="p5shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="{{shirt1}}"></stop><stop offset="100%" stop-color="{{shirt2}}"></stop></linearGradient>
+<linearGradient id="p5hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="{{hair1}}"></stop><stop offset="100%" stop-color="{{hair2}}"></stop></linearGradient>
+</defs>
+<g fill="url(#p5hair)" opacity="{{hLong}}"><path d="M48 96 Q44 34 100 32 Q156 34 152 96 L158 176 Q132 160 138 104 Q100 74 62 104 Q68 160 42 176Z"></path></g>
+<g fill="url(#p5hair)" opacity="{{hBraids}}"><path d="M50 96 Q46 36 100 34 Q154 36 150 96 L150 120 L50 120Z"></path><rect x="40" y="96" width="16" height="96" rx="8"></rect><rect x="144" y="96" width="16" height="96" rx="8"></rect><circle cx="48" cy="196" r="7"></circle><circle cx="152" cy="196" r="7"></circle></g>
+<path d="M18 220 Q26 162 100 156 Q174 162 182 220Z" fill="url(#p5shirt)"></path>
+<path d="M78 158 Q100 182 122 158" stroke="{{shirt2}}" stroke-width="5" fill="none" opacity="0.6"></path>
+<rect x="85" y="126" width="30" height="38" rx="12" fill="{{skin2}}"></rect>
+<ellipse cx="54" cy="102" rx="9" ry="11" fill="{{skin2}}"></ellipse>
+<ellipse cx="146" cy="102" rx="9" ry="11" fill="{{skin2}}"></ellipse>
+<ellipse cx="100" cy="96" rx="46" ry="52" fill="url(#p5skin)"></ellipse>
+<g fill="url(#p5hair)" opacity="{{hShort}}"><path d="M53 94 Q48 42 100 38 Q152 42 147 94 Q142 64 100 62 Q60 64 53 94Z"></path></g>
+<g fill="url(#p5hair)" opacity="{{hCurly}}"><circle cx="56" cy="92" r="17"></circle><circle cx="58" cy="70" r="17"></circle><circle cx="72" cy="52" r="17"></circle><circle cx="92" cy="42" r="17"></circle><circle cx="112" cy="42" r="17"></circle><circle cx="130" cy="50" r="17"></circle><circle cx="144" cy="68" r="17"></circle><circle cx="146" cy="90" r="17"></circle><circle cx="100" cy="46" r="17"></circle><circle cx="80" cy="46" r="17"></circle><circle cx="120" cy="46" r="17"></circle></g>
+<g fill="url(#p5hair)" opacity="{{hFringe}}"><path d="M54 92 Q56 42 100 40 Q144 42 146 92 Q128 62 98 68 Q72 72 54 92Z"></path></g>
+<g fill="url(#p5hair)" opacity="{{hBun}}"><circle cx="100" cy="34" r="17"></circle></g>
+<g fill="url(#p5hair)" opacity="{{hBuzz}}"><path d="M55 84 Q58 46 100 44 Q142 46 145 84 Q130 64 100 62 Q70 64 55 84Z"></path></g>
+<g fill="url(#p5hair)" opacity="{{beard}}"><path d="M58 104 Q62 160 100 162 Q138 160 142 104 Q130 136 100 138 Q70 136 58 104Z"></path><path d="M82 124 Q100 116 118 124 Q100 128 82 124Z"></path></g>
+<g opacity="{{stubble}}" fill="{{hair1}}"><path d="M60 110 Q66 152 100 156 Q134 152 140 110 Q128 138 100 140 Q72 138 60 110Z" opacity="0.35"></path></g>
+<path d="M76 84 Q86 78 96 83" stroke="{{brow}}" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
+<path d="M104 83 Q114 78 124 84" stroke="{{brow}}" stroke-width="4.5" stroke-linecap="round" fill="none"></path>
+<ellipse cx="85" cy="98" rx="5.5" ry="6.5" fill="#1E1410"></ellipse><circle cx="87" cy="96" r="2" fill="#FFFFFF"></circle>
+<ellipse cx="115" cy="98" rx="5.5" ry="6.5" fill="#1E1410"></ellipse><circle cx="117" cy="96" r="2" fill="#FFFFFF"></circle>
+<g opacity="{{glasses}}" stroke="#3A2A20" stroke-width="3" fill="none"><circle cx="85" cy="98" r="13"></circle><circle cx="115" cy="98" r="13"></circle><path d="M98 98 L102 98"></path></g>
+<path d="M97 104 Q100 112 103 108" stroke="{{skin3}}" stroke-width="3" stroke-linecap="round" fill="none"></path>
+<path d="M86 120 Q100 {{smileY}} 114 120" stroke="#7A2E22" stroke-width="3.5" stroke-linecap="round" fill="{{smileFill}}"></path>
+<ellipse cx="70" cy="114" rx="8" ry="5" fill="#FF8C7A" opacity="0.3"></ellipse>
+<ellipse cx="130" cy="114" rx="8" ry="5" fill="#FF8C7A" opacity="0.3"></ellipse>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"persona":{"editor":"enum","options":["tomas","sara","elias","rut","daniel","noe","ana","abraham"],"default":"tomas"},"size":{"editor":"int","min":32,"max":400,"default":200},"$preview":{"width":200,"height":220}}'>
+const P = {
+  tomas: { n: 'Tomás', skin: ['#E2B48A', '#B9835A', '#8A5A3A'], hair: ['#2A1C14', '#140C08'], shirt: ['#3FBF8F', '#24966C'], h: 'short', stubble: 1 },
+  sara: { n: 'Sara', skin: ['#FBDCC4', '#E8B596', '#B98468'], hair: ['#8A5530', '#5E3519'], shirt: ['#FF8A70', '#E0604A'], h: 'curly', glasses: 1, open: 1 },
+  elias: { n: 'Elías', skin: ['#9A6440', '#6E4026', '#4A2A16'], hair: ['#1A100A', '#0C0604'], shirt: ['#FF8A2A', '#E2640F'], h: 'buzz', open: 1 },
+  rut: { n: 'Rut', skin: ['#F6D6B4', '#DDB08A', '#AE805C'], hair: ['#1E1A1C', '#0E0A0C'], shirt: ['#5B8CFF', '#3A66D6'], h: 'bun' },
+  daniel: { n: 'Daniel', skin: ['#D9A57A', '#B07A50', '#83552F'], hair: ['#3A2618', '#22140A'], shirt: ['#8A94AE', '#626C86'], h: 'short' },
+  noe: { n: 'Don Noé', skin: ['#F0C9A8', '#D39E7A', '#A9725A'], hair: ['#F2F2F2', '#C9CCD4'], shirt: ['#A9744A', '#7E5230'], h: 'buzz', beard: 1, open: 1 },
+  abraham: { n: 'Abraham', skin: ['#E9B98E', '#C48D62', '#94603E'], hair: ['#6E6A68', '#4A4644'], shirt: ['#2FB5B0', '#1E8A86'], h: 'short', beard: 1, open: 1 },
+  ana: { n: 'Ana', skin: ['#7A4A2E', '#55301B', '#3A1E10'], hair: ['#1A100A', '#0A0604'], shirt: ['#9B6BFF', '#7445E0'], h: 'braids' }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const p = P[this.props.persona ?? 'tomas'] || P.tomas;
+    const size = this.props.size ?? 200;
+    const h = p.h;
+    return {
+      size, h: Math.round(size * 1.1), label: p.n,
+      skin1: p.skin[0], skin2: p.skin[1], skin3: p.skin[2],
+      hair1: p.hair[0], hair2: p.hair[1], brow: p.hair[1] === '#C9CCD4' ? '#A8ACB6' : p.hair[1],
+      shirt1: p.shirt[0], shirt2: p.shirt[1],
+      hLong: 0, hBraids: h === 'braids' ? 1 : 0, hShort: h === 'short' ? 1 : 0, hCurly: h === 'curly' ? 1 : 0,
+      hFringe: h === 'bun' || h === 'braids' ? 1 : 0, hBun: h === 'bun' ? 1 : 0, hBuzz: h === 'buzz' ? 1 : 0,
+      beard: p.beard ? 1 : 0, stubble: p.stubble ? 1 : 0, glasses: p.glasses ? 1 : 0,
+      smileY: p.open ? 136 : 130, smileFill: p.open ? '#FFFFFF' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

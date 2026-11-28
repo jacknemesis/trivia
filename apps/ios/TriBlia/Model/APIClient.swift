@@ -1,0 +1,69 @@
+import Foundation
+
+enum APIError: LocalizedError {
+    case unreachable(URL)
+    case status(Int, String?)
+
+    var errorDescription: String? {
+        switch self {
+        case .unreachable(let url):
+            "No hay conexión con la API en \(url.host() ?? url.absoluteString). Revisa que esté corriendo (make api) y vuelve a intentar."
+        case .status(_, let message?):
+            message
+        case .status(let code, nil):
+            "La API respondió con un error \(code)."
+        }
+    }
+}
+
+struct APIClient: Sendable {
+    let baseURL: URL
+    var session: URLSession = .shared
+
+    static let shared = APIClient(
+        baseURL: URL(string: Bundle.main.object(forInfoDictionaryKey: "TribliaAPIURL") as? String ?? "")
+            ?? URL(string: "http://localhost:8080")!
+    )
+
+    func path() async throws -> PathResponse {
+        try await send(URLRequest(url: baseURL.appending(path: "v1/path")))
+    }
+
+    func lesson(verseID: String) async throws -> Lesson {
+        try await send(URLRequest(url: baseURL.appending(path: "v1/verses/\(verseID)/lesson")))
+    }
+
+    @discardableResult
+    func review(user: String, verseID: String, correct: Bool) async throws -> MemoryView {
+        var req = URLRequest(url: baseURL.appending(path: "v1/users/\(user)/reviews"))
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONEncoder().encode(["verseId": AnyEncodable(verseID), "correct": AnyEncodable(correct)])
+        return try await send(req)
+    }
+
+    private func send<T: Decodable>(_ request: URLRequest) async throws -> T {
+        var request = request
+        request.timeoutInterval = 10
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await session.data(for: request)
+        } catch {
+            throw APIError.unreachable(baseURL)
+        }
+        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(code) else {
+            let message = try? JSONDecoder().decode([String: String].self, from: data)["error"]
+            throw APIError.status(code, message)
+        }
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+}
+
+/// Envoltura mínima para codificar un diccionario con valores mixtos.
+private struct AnyEncodable: Encodable {
+    let encodeValue: @Sendable (Encoder) throws -> Void
+    init<T: Encodable & Sendable>(_ value: T) { encodeValue = { try value.encode(to: $0) } }
+    func encode(to encoder: Encoder) throws { try encodeValue(encoder) }
+}

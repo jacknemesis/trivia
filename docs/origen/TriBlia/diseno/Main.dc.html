@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Leo — hoja de personaje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 760px; box-sizing: border-box; padding: 56px 64px; background: #121833; color: #FFFFFF; font-family: Nunito, sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 32px">
+<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #F5B73B; opacity: 0.18; filter: blur(120px); top: -160px; right: -80px"></div>
+<div aria-hidden="true" style="position: absolute; width: 460px; height: 460px; border-radius: 50%; background: #5B6CFF; opacity: 0.22; filter: blur(120px); bottom: -180px; left: -120px"></div>
+<div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F5B73B">TriBlia · Mascota</p>
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 56px; font-weight: 700; line-height: 1">Leo</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,0.78); max-width: 640px">Un leoncito que crece contigo. Su melena se llena con cada versículo que dominas, se duerme si dejas de practicar y ruge cuando celebras.</p>
+</div>
+<p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.72); max-width: 280px; text-align: right">Inspirado en «el León de la tribu de Judá» (Apocalipsis 5:5). Personaje original.</p>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; flex-grow: 1">
+<section style="border-radius: 28px; padding: 24px 28px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); backdrop-filter: blur(24px) saturate(160%); display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 600">Crece con tu progreso</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Leo" stage="cachorro" mood="feliz" size="{{ 126 }}" hint-size="126px,126px"></dc-import>
+<p style="margin: 0; font-weight: 800; font-size: 16px">Cachorro</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); text-align: center">0 a 20 versículos</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Leo" stage="joven" mood="feliz" size="{{ 142 }}" hint-size="142px,142px"></dc-import>
+<p style="margin: 0; font-weight: 800; font-size: 16px">Joven</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); text-align: center">21 a 80 versículos</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Leo" stage="adulto" mood="feliz" size="{{ 156 }}" hint-size="156px,156px"></dc-import>
+<p style="margin: 0; font-weight: 800; font-size: 16px">Adulto</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); text-align: center">Más de 80</p>
+</div>
+</div>
+</section>
+<section style="border-radius: 28px; padding: 24px 28px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); backdrop-filter: blur(24px) saturate(160%); display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 600">Sus estados</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Leo" stage="cachorro" mood="feliz" size="{{ 150 }}" hint-size="150px,150px"></dc-import>
+<p style="margin: 0; font-weight: 800; font-size: 16px">Feliz</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); text-align: center">Racha activa</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Leo" stage="cachorro" mood="dormido" size="{{ 150 }}" hint-size="150px,150px"></dc-import>
+<p style="margin: 0; font-weight: 800; font-size: 16px">Dormido</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); text-align: center">Hoy no has practicado</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<dc-import name="Leo" stage="cachorro" mood="rugido" size="{{ 150 }}" hint-size="150px,150px"></dc-import>
+<p style="margin: 0; font-weight: 800; font-size: 16px">Rugido</p>
+<p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); text-align: center">Lección o versículo dominado</p>
+</div>
+</div>
+</section>
+</div>
+<div style="position: relative; display: flex; gap: 12px; align-items: center">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #E8963A"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #F6C66B"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #F5B73B"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #5B6CFF"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #121833; border: 1px solid rgba(255,255,255,0.3)"></span>
+<p style="margin: 0 0 0 8px; font-size: 14px; color: rgba(255,255,255,0.72)">Melena ámbar, oro de la racha, índigo de fondo con vidrio líquido. Tipografías: Fredoka y Nunito.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

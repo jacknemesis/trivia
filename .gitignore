@@ -7,3 +7,11 @@ build/
 .env.*
 !.env.example
 *.log
+
+# iOS (el proyecto se genera con XcodeGen desde apps/ios/project.yml)
+*.xcodeproj
+xcuserdata/
+DerivedData/
+
+# El zip original ya está descomprimido en docs/origen
+TriBlia_archivos.zip
