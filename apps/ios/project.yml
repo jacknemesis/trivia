@@ -11,7 +11,7 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_STRICT_CONCURRENCY: complete
 targets:
   TriBlia:
@@ -50,6 +50,11 @@ targets:
         # a revisión).
         TRIBLIA_TERMS_URL: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
         TRIBLIA_PRIVACY_URL: ""
+      # TestFlight y la tienda: la API en la VM triblia-api de LookerHost
+      # (cuenta Cloud City Colombia), con despliegue continuo por Jenkins.
+      configs:
+        Release:
+          TRIBLIA_API_URL: "https://triblia-api-018a6bfd.vps.lookerhost.com"
     # Push: Xcode pone aps-environment en production al exportar para la tienda.
     entitlements:
       path: TriBlia/TriBlia.entitlements
@@ -59,6 +64,7 @@ targets:
       path: TriBlia/Info.plist
       properties:
         CFBundleDisplayName: Trivia Biblia
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDevelopmentRegion: es
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -69,6 +75,7 @@ targets:
           - Nunito-Bold.ttf
           - Nunito-ExtraBold.ttf
           - Nunito-Black.ttf
+        ITSAppUsesNonExemptEncryption: false
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         TribliaAPIURL: $(TRIBLIA_API_URL)
