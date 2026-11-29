@@ -1,5 +1,5 @@
 // Comando lessondump imprime las lecciones generadas para revisar el
-// contenido a ojo:  go run ./backend/cmd/lessondump juan-3-16 salmos-23-1
+// contenido a ojo:  go run ./backend/cmd/lessondump juan-3-16 salmos-23-1-6
 package main
 
 import (

@@ -4,6 +4,7 @@
 package lesson
 
 import (
+	"errors"
 	"fmt"
 	"math/rand/v2"
 	"sort"
@@ -62,43 +63,75 @@ type Lesson struct {
 // Builder genera lecciones; es seguro para uso concurrente.
 type Builder struct {
 	bank *content.Bank
-	// keywords: núcleos de palabra candidatos a hueco, de todo el banco,
-	// para sacar distractores con forma parecida.
-	keywords []string
+	// keywords: por versión, los núcleos de palabra candidatos a hueco de
+	// todo el banco, para sacar distractores con forma parecida.
+	keywords map[string][]string
 }
 
 func NewBuilder(bank *content.Bank) *Builder {
-	seen := map[string]bool{}
-	var kw []string
+	seen := map[string]map[string]bool{}
+	kw := map[string][]string{}
 	for _, v := range bank.Verses {
-		for _, w := range keywordsOf(v.Text) {
-			if k := strings.ToLower(w); !seen[k] {
-				seen[k] = true
-				kw = append(kw, w)
+		for version, text := range v.Texts {
+			if seen[version] == nil {
+				seen[version] = map[string]bool{}
+			}
+			for _, w := range keywordsOf(text) {
+				if k := strings.ToLower(w); !seen[version][k] {
+					seen[version][k] = true
+					kw[version] = append(kw[version], w)
+				}
 			}
 		}
 	}
-	sort.Strings(kw)
+	for _, words := range kw {
+		sort.Strings(words)
+	}
 	return &Builder{bank: bank, keywords: kw}
 }
+
+// ErrNoText: el versículo no tiene texto en esa versión.
+var ErrNoText = errors.New("lesson: el versículo no está en esa versión")
 
 // maxRecallWords es el tope de palabras para pedir el texto entero de memoria;
 // los pasajes largos se practican por partes.
 const maxRecallWords = 40
 
-// Build arma la lección del versículo id. Con la misma semilla devuelve
-// siempre la misma lección.
+// Build arma la lección del versículo id en la versión por defecto.
 func (b *Builder) Build(id string, seed uint64) (Lesson, error) {
+	return b.BuildIn(id, content.DefaultVersion, seed)
+}
+
+// ErrNotFound: el versículo no está en el banco.
+var ErrNotFound = errors.New("lesson: el versículo no existe")
+
+// verse busca el versículo con el texto de la versión pedida.
+func (b *Builder) verse(id, version string) (content.Verse, error) {
 	v, ok := b.bank.Verse(id)
 	if !ok {
-		return Lesson{}, fmt.Errorf("lesson: versículo %q no existe", id)
+		return content.Verse{}, fmt.Errorf("%w: %q", ErrNotFound, id)
+	}
+	if v, ok = v.In(version); !ok {
+		return content.Verse{}, fmt.Errorf("%w: %s en %s", ErrNoText, id, version)
+	}
+	return v, nil
+}
+
+// BuildIn arma la lección del versículo id con el texto de version. Con la
+// misma semilla devuelve siempre la misma lección.
+func (b *Builder) BuildIn(id, version string, seed uint64) (Lesson, error) {
+	v, err := b.verse(id, version)
+	if err != nil {
+		return Lesson{}, err
 	}
 	r := rand.New(rand.NewPCG(seed, 0x7269626c6961)) // "riblia"
 
 	var reviews []content.Verse
 	for _, u := range b.bank.UnitVerses(v.Unit) {
 		if u.Order < v.Order {
-			reviews = append(reviews, u)
+			if u, ok := u.In(version); ok {
+				reviews = append(reviews, u)
+			}
 		}
 	}
 	r.Shuffle(len(reviews), func(i, j int) { reviews[i], reviews[j] = reviews[j], reviews[i] })
@@ -118,20 +151,20 @@ func (b *Builder) Build(id string, seed uint64) (Lesson, error) {
 
 	add(Exercise{Kind: Read, VerseID: v.ID, Ref: v.Ref, Prompt: v.Text, Answer: v.Text}, true)
 	if len(keys) > 0 {
-		add(b.fillChoice(r, v, keys[0]))
+		add(b.fillChoice(r, version, v, keys[0]))
 	}
 	add(b.order(r, v))
 	add(b.where(r, v))
 	if len(reviews) > 0 {
 		rv := reviews[0]
 		if rk := keywordsOf(rv.Text); len(rk) > 0 {
-			e, ok := b.fillChoice(r, rv, rk[r.IntN(len(rk))])
+			e, ok := b.fillChoice(r, version, rv, rk[r.IntN(len(rk))])
 			e.Review = true
 			add(e, ok)
 		}
 	}
 	if len(keys) > 1 {
-		add(b.fillChoice(r, v, keys[1]))
+		add(b.fillChoice(r, version, v, keys[1]))
 	}
 	add(Exercise{Kind: FirstLetters, VerseID: v.ID, Ref: v.Ref, Prompt: v.Ref, Hint: FirstLettersHint(v.Text), Answer: v.Text}, true)
 	if len(reviews) > 1 {
@@ -146,12 +179,12 @@ func (b *Builder) Build(id string, seed uint64) (Lesson, error) {
 	return Lesson{VerseID: v.ID, Ref: v.Ref, Text: v.Text, Seed: seed, Exercises: ex}, nil
 }
 
-func (b *Builder) fillChoice(r *rand.Rand, v content.Verse, key string) (Exercise, bool) {
+func (b *Builder) fillChoice(r *rand.Rand, version string, v content.Verse, key string) (Exercise, bool) {
 	prompt, ok := blankOut(v.Text, key)
 	if !ok {
 		return Exercise{}, false
 	}
-	opts := b.distractors(r, key, v.Text, 3)
+	opts := b.distractors(r, version, key, v.Text, 3)
 	if len(opts) < 3 {
 		return Exercise{}, false
 	}
@@ -162,7 +195,7 @@ func (b *Builder) fillChoice(r *rand.Rand, v content.Verse, key string) (Exercis
 
 // distractors elige palabras del banco con forma parecida a key: largo
 // similar, misma mayúscula inicial y, si se puede, la misma terminación.
-func (b *Builder) distractors(r *rand.Rand, key, text string, n int) []string {
+func (b *Builder) distractors(r *rand.Rand, version, key, text string, n int) []string {
 	inText := map[string]bool{}
 	for _, w := range strings.Fields(text) {
 		inText[strings.ToLower(core(w))] = true
@@ -173,7 +206,7 @@ func (b *Builder) distractors(r *rand.Rand, key, text string, n int) []string {
 		score int
 	}
 	var cs []cand
-	for _, w := range b.keywords {
+	for _, w := range b.keywords[version] {
 		lw := strings.ToLower(w)
 		if inText[lw] || startsUpper(w) != upper || abs(letterLen(w)-letterLen(key)) > 3 {
 			continue
@@ -223,7 +256,8 @@ func (b *Builder) where(r *rand.Rand, v content.Verse) (Exercise, bool) {
 
 func (b *Builder) order(r *rand.Rand, v content.Verse) (Exercise, bool) {
 	words := strings.Fields(v.Text)
-	if len(words) < 4 {
+	// Con menos de 6 palabras no salen 3 trozos: los bonus cortos no ordenan.
+	if len(words) < 6 {
 		return Exercise{}, false
 	}
 	frags := Fragments(words)

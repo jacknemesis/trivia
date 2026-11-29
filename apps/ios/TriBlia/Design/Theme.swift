@@ -93,9 +93,72 @@ struct ChunkyButtonStyle: ButtonStyle {
     }
 }
 
+/// Baldosa con relieve para elegir una opción (plan, versión, nivel): la
+/// elegida se pinta de azul.
+struct TileStyle: ButtonStyle {
+    let selected: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        let pressed = configuration.isPressed
+        let edge = selected ? Palette.blueDeep : Palette.trackShadow
+        configuration.label
+            .background(selected ? Palette.blueTint : .white, in: .rect(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(selected ? Palette.blue : Palette.line, lineWidth: 2))
+            .background(edge, in: RoundedRectangle(cornerRadius: 16).offset(y: pressed ? 0 : 4))
+            .offset(y: pressed ? 4 : 0)
+            .animation(.spring(duration: 0.15), value: pressed)
+    }
+}
+
 extension ButtonStyle where Self == ChunkyButtonStyle {
     static var primary: ChunkyButtonStyle { ChunkyButtonStyle(fill: Palette.blue, edge: Palette.blueDeep) }
     static var disabledChunky: ChunkyButtonStyle {
         ChunkyButtonStyle(fill: Palette.track, edge: Palette.trackShadow, text: Palette.disabledText)
+    }
+}
+
+/// Cada nivel tiene su color, tomado de la planta que crece: ámbar de
+/// semilla, tierra de raíz, verde musgo de tronco y granada de fruto.
+/// Todos dejan el texto blanco legible en los títulos grandes.
+enum LevelStyle {
+    static func fill(_ level: String) -> Color {
+        switch level {
+        case "raiz": Color(hex: 0x7A5634)
+        case "tronco": Color(hex: 0x4E8A3A)
+        case "fruto": Color(hex: 0xB52B57)
+        default: Color(hex: 0xB8761A)
+        }
+    }
+
+    static func edge(_ level: String) -> Color {
+        switch level {
+        case "raiz": Color(hex: 0x553A22)
+        case "tronco": Color(hex: 0x376428)
+        case "fruto": Color(hex: 0x861D3E)
+        default: Color(hex: 0x8C5810)
+        }
+    }
+
+    static func tint(_ level: String) -> Color { fill(level).opacity(0.12) }
+}
+
+/// Ícono de cada categoría (SF Symbols).
+enum CategoryIcon {
+    static func name(_ category: String) -> String {
+        switch category {
+        case "animo": "sun.max.fill"
+        case "fortaleza": "mountain.2.fill"
+        case "paz": "moon.stars.fill"
+        case "refugio": "tent.fill"
+        case "confianza": "signpost.right.fill"
+        case "evangelio": "cross.fill"
+        case "amor": "heart.fill"
+        case "creador": "globe.americas.fill"
+        case "vivir": "figure.walk"
+        case "palabra": "text.book.closed.fill"
+        case "alabanza": "music.note"
+        case "esperanza": "sunrise.fill"
+        default: "book.fill"
+        }
     }
 }

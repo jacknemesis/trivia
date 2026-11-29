@@ -301,21 +301,6 @@ private struct PlanRow: View {
     }
 }
 
-private struct TileStyle: ButtonStyle {
-    let selected: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-        let edge = selected ? Palette.blueDeep : Palette.trackShadow
-        configuration.label
-            .background(selected ? Palette.blueTint : .white, in: .rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(selected ? Palette.blue : Palette.line, lineWidth: 2))
-            .background(edge, in: RoundedRectangle(cornerRadius: 16).offset(y: pressed ? 0 : 4))
-            .offset(y: pressed ? 4 : 0)
-            .animation(.spring(duration: 0.15), value: pressed)
-    }
-}
-
 // MARK: - Plan activo
 
 struct PlusStatusView: View {

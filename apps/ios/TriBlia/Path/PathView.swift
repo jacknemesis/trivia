@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// El camino: secciones → unidades → un nodo por versículo. Siempre hay un
-/// único nodo encendido, el siguiente paso (ficha 2).
+/// El camino: niveles → categorías → un nodo por versículo. Siempre hay un
+/// único nodo encendido, el siguiente paso (ficha 2). Los bonus cierran cada
+/// unidad con un nodo más chico.
 struct PathView: View {
     var api: APIClient = .shared
     @Environment(PlayerProgress.self) private var progress
@@ -10,8 +11,10 @@ struct PathView: View {
     @State private var playing: PathVerse?
     @State private var plusPlacement: PlusPlacement?
 
+    private var startLevel: String { progress.startLevel ?? Levels.order[0] }
+
     private var currentID: String? {
-        path?.orderedVerses.first { !progress.completed.contains($0.id) }?.id
+        path.flatMap { PathPlan.currentID($0.orderedVerses, completed: progress.completed, startLevel: startLevel) }
     }
 
     var body: some View {
@@ -37,7 +40,7 @@ struct PathView: View {
 
     private func load() async {
         error = nil
-        do { path = try await api.path() } catch { self.error = error.localizedDescription }
+        do { path = try await api.path(version: progress.activeVersion) } catch { self.error = error.localizedDescription }
         #if DEBUG
         if let placement = DebugLaunch.paywall { plusPlacement = PlusPlacement(id: placement) }
         if let id = DebugLaunch.openVerse, let verse = path?.orderedVerses.first(where: { $0.id == id }) {
@@ -52,12 +55,11 @@ struct PathView: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     ForEach(path.sections) { section in
-                        SectionBanner(section: section)
+                        SectionBanner(section: section, isStart: section.level == startLevel && Levels.rank(startLevel) > 0)
                             .padding(.top, 28)
+                            .id(section.level)
                         ForEach(section.units) { unit in
-                            Text("Unidad \(unit.id)")
-                                .font(.tb(14, .heavy))
-                                .foregroundStyle(Palette.faded)
+                            UnitHeader(unit: unit, level: section.level, learned: unit.verses.count { progress.completed.contains($0.id) })
                                 .padding(.top, 26)
                                 .padding(.bottom, 6)
                             ForEach(unit.verses) { verse in
@@ -86,9 +88,8 @@ struct PathView: View {
         }
     }
 
-    private func state(of verse: PathVerse) -> PathNode.State {
-        if progress.completed.contains(verse.id) { return .done }
-        return verse.id == currentID ? .current : .locked
+    private func state(of verse: PathVerse) -> PathPlan.NodeState {
+        PathPlan.state(of: verse, currentID: currentID, completed: progress.completed, startLevel: startLevel)
     }
 }
 
@@ -142,24 +143,63 @@ private struct StatsBar: View {
     }
 }
 
+/// El título de cada nivel, con su color y la planta en su etapa.
 private struct SectionBanner: View {
     let section: PathSection
+    /// Aquí te dejó la prueba de ubicación.
+    var isStart = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("Sección \(section.id)").font(.tb(14, .heavy)).opacity(0.8)
-            Text(section.title).font(.tb(21, .black))
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(isStart ? "Nivel \(section.id), aquí empiezas" : "Nivel \(section.id)")
+                    .font(.tb(14, .heavy)).opacity(0.85)
+                Text(section.title).font(.tb(24, .black))
+                Text(section.blurb).font(.tb(14, .bold)).opacity(0.9)
+            }
+            Spacer(minLength: 0)
+            GrowthGlyph(level: section.level)
+                .frame(width: 64, height: 64)
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 18).padding(.vertical, 14)
-        .background(Palette.blue, in: .rect(cornerRadius: 18))
-        .background(Palette.blueDeep, in: RoundedRectangle(cornerRadius: 18).offset(y: 4))
+        .padding(.leading, 18).padding(.trailing, 12).padding(.vertical, 14)
+        .background(LevelStyle.fill(section.level), in: .rect(cornerRadius: 18))
+        .background(LevelStyle.edge(section.level), in: RoundedRectangle(cornerRadius: 18).offset(y: 4))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Cabecera de una unidad: la categoría y cuántos de sus versículos llevas.
+private struct UnitHeader: View {
+    let unit: PathUnit
+    let level: String
+    let learned: Int
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: CategoryIcon.name(unit.category))
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(LevelStyle.fill(level))
+                .frame(width: 34, height: 34)
+                .background(LevelStyle.tint(level), in: .circle)
+            Text(unit.title)
+                .font(.tb(17, .black))
+                .foregroundStyle(Palette.ink)
+            Spacer(minLength: 8)
+            Text("\(learned) de \(unit.verses.count)")
+                .font(.tb(14, .heavy))
+                .foregroundStyle(learned == unit.verses.count ? Palette.greenInk : Palette.muted)
+                .monospacedDigit()
+        }
+        .padding(.horizontal, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(unit.title): \(learned) de \(unit.verses.count) aprendidos")
     }
 }
 
 struct PathNode: View {
-    enum State { case done, current, locked }
+    typealias State = PathPlan.NodeState
 
     let verse: PathVerse
     let state: State
@@ -173,9 +213,12 @@ struct PathNode: View {
         switch state {
         case .done: (Palette.green, Palette.greenInk, .white)
         case .current: (Palette.fire, Palette.fireDeep, .white)
-        case .locked: (Palette.track, Palette.trackShadow, Palette.faded)
+        case .open: verse.bonus ? (Palette.fireTint, Palette.glow, Palette.fireInk) : (Palette.blueTint, Palette.blue, Palette.blue)
+        case .locked: verse.bonus ? (Palette.fireTint, Color(hex: 0xF6D9BF), Color(hex: 0xE8B48A)) : (Palette.track, Palette.trackShadow, Palette.faded)
         }
     }
+
+    private var size: CGFloat { verse.bonus ? 56 : 72 }
 
     var body: some View {
         let c = colors
@@ -191,23 +234,23 @@ struct PathNode: View {
             }
             Button(action: play) {
                 Image(systemName: icon)
-                    .font(.system(size: 28, weight: .black))
+                    .font(.system(size: verse.bonus ? 22 : 28, weight: .black))
                     .foregroundStyle(c.icon)
             }
-            .buttonStyle(NodeButtonStyle(fill: c.fill, edge: c.edge))
+            .buttonStyle(NodeButtonStyle(fill: c.fill, edge: c.edge, size: size))
             .disabled(state == .locked)
             .padding(.bottom, 6)
             .overlay {
                 if state == .current {
                     Circle().strokeBorder(Palette.fire.opacity(0.35), lineWidth: 6)
-                        .frame(width: 92, height: 92)
+                        .frame(width: size + 20, height: size + 20)
                         .scaleEffect(pulse ? 1.08 : 1)
                         .allowsHitTesting(false)
                 }
             }
-            Text(verse.ref)
+            Text(verse.bonus ? "Bonus: \(verse.ref)" : verse.ref)
                 .font(.tb(13, .heavy))
-                .foregroundStyle(state == .locked ? Palette.faded : Palette.inkSoft)
+                .foregroundStyle(state == .locked ? Palette.faded : verse.bonus ? Palette.fireInk : Palette.inkSoft)
         }
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
@@ -230,16 +273,18 @@ struct PathNode: View {
     private var icon: String {
         switch state {
         case .done: "checkmark"
-        case .current: "book.fill"
-        case .locked: "lock.fill"
+        case .current, .open: verse.bonus ? "sparkle" : "book.fill"
+        case .locked: verse.bonus ? "sparkle" : "lock.fill"
         }
     }
 
     private var accessibility: String {
-        switch state {
-        case .done: "\(verse.ref), aprendido. Toca para repasar."
-        case .current: "\(verse.ref), siguiente lección."
-        case .locked: "\(verse.ref), bloqueado."
+        let name = verse.bonus ? "Bonus, \(verse.ref)" : verse.ref
+        return switch state {
+        case .done: "\(name), aprendido. Toca para repasar."
+        case .current: "\(name), siguiente lección."
+        case .open: "\(name), disponible."
+        case .locked: "\(name), bloqueado."
         }
     }
 }
@@ -247,11 +292,12 @@ struct PathNode: View {
 private struct NodeButtonStyle: ButtonStyle {
     let fill: Color
     let edge: Color
+    var size: CGFloat = 72
 
     func makeBody(configuration: Configuration) -> some View {
         let pressed = configuration.isPressed
         configuration.label
-            .frame(width: 72, height: 72)
+            .frame(width: size, height: size)
             .background(fill, in: .circle)
             .background(edge, in: Circle().offset(y: pressed ? 0 : 6))
             .offset(y: pressed ? 6 : 0)

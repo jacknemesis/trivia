@@ -8,22 +8,46 @@ struct Translation: Decodable, Sendable, Hashable {
     let license: String
 }
 
+/// Una versión de la Biblia. `available` es false mientras la licencia
+/// está en trámite.
+struct BibleVersion: Decodable, Sendable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let short: String
+    let license: String
+    let available: Bool
+}
+
+struct Category: Decodable, Sendable, Identifiable, Hashable {
+    let id: String
+    let title: String
+}
+
 struct PathResponse: Decodable, Sendable {
     let translation: Translation
+    let version: String
+    let versions: [BibleVersion]
+    let categories: [Category]
     let sections: [PathSection]
 
     /// Todos los versículos en el orden del camino.
     var orderedVerses: [PathVerse] { sections.flatMap { $0.units.flatMap(\.verses) } }
 }
 
+/// Un nivel del camino (Semilla, Raíz, Tronco, Fruto).
 struct PathSection: Decodable, Sendable, Identifiable {
     let id: Int
+    let level: String
     let title: String
+    let blurb: String
     let units: [PathUnit]
 }
 
+/// Una categoría dentro de un nivel.
 struct PathUnit: Decodable, Sendable, Identifiable {
     let id: String
+    let title: String
+    let category: String
     let verses: [PathVerse]
 }
 
@@ -33,6 +57,32 @@ struct PathVerse: Decodable, Sendable, Identifiable, Hashable {
     let theme: String
     let words: Int
     let difficulty: String
+    let category: String
+    let level: String
+    /// Versículo corto que se juega como ronda rápida al final de la unidad.
+    let bonus: Bool
+}
+
+/// La prueba de ubicación: seis versículos con dos huecos cada uno.
+struct Placement: Decodable, Sendable {
+    let version: String
+    let items: [PlacementItem]
+}
+
+struct PlacementItem: Decodable, Sendable, Identifiable, Hashable {
+    let verseId: String
+    let ref: String
+    let level: String
+    /// Trae un "____" por cada hueco, en el orden de `blanks`.
+    let prompt: String
+    let blanks: [PlacementBlank]
+
+    var id: String { verseId }
+}
+
+struct PlacementBlank: Decodable, Sendable, Hashable {
+    let answer: String
+    let options: [String]
 }
 
 enum ExerciseKind: String, Decodable, Sendable {

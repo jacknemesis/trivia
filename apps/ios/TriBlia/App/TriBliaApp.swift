@@ -8,6 +8,9 @@ struct TriBliaApp: App {
 
     init() {
         let progress = PlayerProgress()
+        #if DEBUG
+        DebugLaunch.apply(to: progress)
+        #endif
         let user = progress.deviceID
         _progress = State(initialValue: progress)
         _purchases = State(initialValue: Purchases(deviceID: user) { jws in
@@ -17,24 +20,31 @@ struct TriBliaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PathView()
-                .environment(progress)
-                .environment(purchases)
-                // Nunito para el texto sin fuente propia; los símbolos
-                // conservan el diseño redondeado del sistema.
-                .font(.tb(17, .regular))
-                .fontDesign(.rounded)
-                .tint(Palette.blue)
-                .task {
-                    appDelegate.deviceID = progress.deviceID
-                    #if DEBUG
-                    if DebugLaunch.askPush { await PushNotifications.requestPermission() }
-                    #endif
-                    await PushNotifications.refreshIfAuthorized()
+            Group {
+                if progress.needsOnboarding {
+                    OnboardingView().transition(.opacity)
+                } else {
+                    PathView().transition(.opacity)
                 }
-                .task {
-                    if PlusFeature.enabled { await purchases.start() }
-                }
+            }
+            .animation(.easeInOut(duration: 0.3), value: progress.needsOnboarding)
+            .environment(progress)
+            .environment(purchases)
+            // Nunito para el texto sin fuente propia; los símbolos
+            // conservan el diseño redondeado del sistema.
+            .font(.tb(17, .regular))
+            .fontDesign(.rounded)
+            .tint(Palette.blue)
+            .task {
+                appDelegate.deviceID = progress.deviceID
+                #if DEBUG
+                if DebugLaunch.askPush { await PushNotifications.requestPermission() }
+                #endif
+                await PushNotifications.refreshIfAuthorized()
+            }
+            .task {
+                if PlusFeature.enabled { await purchases.start() }
+            }
         }
     }
 }

@@ -54,6 +54,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/path", s.path)
 	mux.HandleFunc("GET /v1/verses/{id}", s.verse)
 	mux.HandleFunc("GET /v1/verses/{id}/lesson", s.lesson)
+	mux.HandleFunc("GET /v1/placement", s.placement)
 	mux.HandleFunc("GET /v1/users/{user}/memory", s.userMemory)
 	mux.HandleFunc("POST /v1/users/{user}/reviews", s.review)
 	mux.HandleFunc("PUT /v1/users/{user}/devices/{token}", s.putDevice)
@@ -67,38 +68,85 @@ func (s *Server) Handler() http.Handler {
 
 // --- Camino ---------------------------------------------------------------
 
+// El camino conserva la forma de la v1 (secciones → unidades → versículos)
+// para que las versiones de la app ya instaladas sigan funcionando; los
+// campos nuevos se agregan.
+
 type pathVerse struct {
 	ID         string             `json:"id"`
 	Ref        string             `json:"ref"`
 	Theme      string             `json:"theme"`
 	Words      int                `json:"words"`
 	Difficulty content.Difficulty `json:"difficulty"`
+	Category   string             `json:"category"`
+	Level      string             `json:"level"`
+	Bonus      bool               `json:"bonus"`
 }
 
 type pathUnit struct {
-	ID     string      `json:"id"`
-	Verses []pathVerse `json:"verses"`
+	ID       string      `json:"id"`
+	Title    string      `json:"title"`
+	Category string      `json:"category"`
+	Verses   []pathVerse `json:"verses"`
 }
 
 type pathSection struct {
 	ID    int        `json:"id"`
+	Level string     `json:"level"`
 	Title string     `json:"title"`
+	Blurb string     `json:"blurb"`
 	Units []pathUnit `json:"units"`
 }
 
 type pathResponse struct {
 	Translation content.Translation `json:"translation"`
+	Version     string              `json:"version"`
+	Versions    []content.Version   `json:"versions"`
+	Categories  []content.Category  `json:"categories"`
 	Sections    []pathSection       `json:"sections"`
 }
 
-func (s *Server) path(w http.ResponseWriter, _ *http.Request) {
-	resp := pathResponse{Translation: s.Bank.Translation}
+// versionOf lee ?version= (RV1909 si no viene) y responde el error si no
+// se puede usar.
+func (s *Server) versionOf(w http.ResponseWriter, r *http.Request) (content.Version, bool) {
+	id := r.URL.Query().Get("version")
+	if id == "" {
+		id = content.DefaultVersion
+	}
+	v, ok := s.Bank.Version(id)
+	if !ok {
+		writeError(w, http.StatusNotFound, "Esa versión de la Biblia no existe.")
+		return v, false
+	}
+	if !v.Available {
+		writeError(w, http.StatusConflict, v.Name+" todavía no está disponible.")
+		return v, false
+	}
+	return v, true
+}
+
+func (s *Server) path(w http.ResponseWriter, r *http.Request) {
+	version, ok := s.versionOf(w, r)
+	if !ok {
+		return
+	}
+	resp := pathResponse{
+		Translation: content.Translation{ID: version.ID, Name: version.Name, License: version.License},
+		Version:     version.ID,
+		Versions:    s.Bank.Versions,
+		Categories:  s.Bank.Categories,
+	}
 	for _, sec := range s.Bank.Sections {
-		ps := pathSection{ID: sec.ID, Title: sec.Title}
-		for _, u := range sec.Units {
-			pu := pathUnit{ID: u}
-			for _, v := range s.Bank.UnitVerses(u) {
-				pu.Verses = append(pu.Verses, pathVerse{v.ID, v.Ref, v.Theme, v.Words, v.Difficulty})
+		ps := pathSection{ID: sec.ID, Level: sec.Level, Title: sec.Title, Blurb: sec.Blurb}
+		for _, id := range sec.Units {
+			u, _ := s.Bank.Unit(id)
+			pu := pathUnit{ID: id, Title: u.Title, Category: u.Category}
+			for _, v := range s.Bank.UnitVerses(id) {
+				v, ok := v.In(version.ID)
+				if !ok {
+					continue
+				}
+				pu.Verses = append(pu.Verses, pathVerse{v.ID, v.Ref, v.Theme, v.Words, v.Difficulty, v.Category, v.Level, v.Bonus})
 			}
 			ps.Units = append(ps.Units, pu)
 		}
@@ -118,22 +166,53 @@ func (s *Server) verse(w http.ResponseWriter, r *http.Request) {
 
 // --- Lecciones ------------------------------------------------------------
 
-func (s *Server) lesson(w http.ResponseWriter, r *http.Request) {
-	seed := uint64(s.Now().UnixNano())
-	if q := r.URL.Query().Get("seed"); q != "" {
-		n, err := strconv.ParseUint(q, 10, 64)
-		if err != nil {
-			writeError(w, http.StatusBadRequest, "seed debe ser un número entero positivo.")
-			return
-		}
-		seed = n
+// seedOf lee ?seed=; sin semilla usa la hora, para que cada vez cambie.
+func (s *Server) seedOf(w http.ResponseWriter, r *http.Request) (uint64, bool) {
+	q := r.URL.Query().Get("seed")
+	if q == "" {
+		return uint64(s.Now().UnixNano()), true
 	}
-	l, err := s.Lessons.Build(r.PathValue("id"), seed)
+	n, err := strconv.ParseUint(q, 10, 64)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "seed debe ser un número entero positivo.")
+		return 0, false
+	}
+	return n, true
+}
+
+func (s *Server) lesson(w http.ResponseWriter, r *http.Request) {
+	seed, ok := s.seedOf(w, r)
+	if !ok {
+		return
+	}
+	version, ok := s.versionOf(w, r)
+	if !ok {
+		return
+	}
+	l, err := s.Lessons.BuildIn(r.PathValue("id"), version.ID, seed)
 	if err != nil {
 		writeError(w, http.StatusNotFound, "Ese versículo no está en el banco.")
 		return
 	}
 	writeJSON(w, http.StatusOK, l)
+}
+
+// placement devuelve la prueba de ubicación en la versión pedida.
+func (s *Server) placement(w http.ResponseWriter, r *http.Request) {
+	seed, ok := s.seedOf(w, r)
+	if !ok {
+		return
+	}
+	version, ok := s.versionOf(w, r)
+	if !ok {
+		return
+	}
+	p, err := s.Lessons.Placement(version.ID, seed)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "No se pudo armar la prueba de ubicación.")
+		return
+	}
+	writeJSON(w, http.StatusOK, p)
 }
 
 // --- Memoria --------------------------------------------------------------

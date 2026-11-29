@@ -2,6 +2,8 @@
 
 Estado: propuesta para revisar antes de construir (28/11/2026). Lo que es decisión tuya va marcado **[decidir]**.
 
+**Avance (28/11/2026):** la fase A está construida para revisar. Decidido: se sale solo con la RV1909 mientras se tramitan las licencias (RVR1960, NTV y NVI aparecen en la app como "muy pronto"); los 4 niveles y las 12 categorías se construyeron tal como están aquí para verlos en la app. El banco se arma con `content/tools/build_bank.py` desde `content/tools/curriculo.py`. Los niveles no se asignan solo por largo: cada categoría se reparte en tercios entre Semilla, Raíz y Tronco (la fama adelanta), y los pasajes de más de 50 palabras van a Fruto. Así cada categoría tiene unidad en cada nivel.
+
 Base de esta propuesta:
 - [El estudio REA de Duolingo](laboratorio/duolingo-compras-retencion.md).
 - Un estudio de los juegos con más retención (Candy Crush, Clash Royale, Preguntados, Wordle, Royal Match, Monopoly Go, Pokémon GO, Kahoot, Subway Surfers), hecho con análisis publicados porque los juegos no están instalados para hacerles REA. Las fuentes están en la sección 11.

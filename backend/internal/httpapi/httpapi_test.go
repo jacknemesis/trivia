@@ -47,8 +47,14 @@ func TestPathAndLesson(t *testing.T) {
 	if code := do(t, h, "GET", "/v1/path", "", &p); code != 200 {
 		t.Fatalf("path: %d", code)
 	}
-	if len(p.Sections) != 9 || p.Sections[0].Units[0].Verses[0].ID != "juan-11-35" {
+	if len(p.Sections) != 4 || p.Sections[0].Title != "Semilla" || p.Sections[0].Units[0].Verses[0].ID != "josue-1-9" {
 		t.Fatalf("camino inesperado: %+v", p.Sections[0])
+	}
+	if u := p.Sections[0].Units[0]; u.Title != "Ánimo y valentía" || u.Category != "animo" {
+		t.Fatalf("unidad sin categoría: %+v", u)
+	}
+	if p.Version != "RV1909" || len(p.Versions) != 4 || len(p.Categories) != 12 {
+		t.Fatalf("versiones o categorías: %q %d %d", p.Version, len(p.Versions), len(p.Categories))
 	}
 	var l struct {
 		VerseID   string `json:"verseId"`
@@ -71,7 +77,7 @@ func TestReviewFlow(t *testing.T) {
 	_, h, now := server(t)
 	user := "dev-0000-aaaa"
 	var v memoryView
-	if code := do(t, h, "POST", "/v1/users/"+user+"/reviews", `{"verseId":"juan-11-35","correct":true}`, &v); code != 200 {
+	if code := do(t, h, "POST", "/v1/users/"+user+"/reviews", `{"verseId":"juan-3-16","correct":true}`, &v); code != 200 {
 		t.Fatalf("review: %d", code)
 	}
 	if v.HalfLifeDays != 1 || v.Due {
@@ -85,7 +91,7 @@ func TestReviewFlow(t *testing.T) {
 	if len(list.Verses) != 1 || !list.Verses[0].Due {
 		t.Fatalf("debería tocar repaso: %+v", list)
 	}
-	do(t, h, "POST", "/v1/users/"+user+"/reviews", `{"verseId":"juan-11-35","correct":true}`, &v)
+	do(t, h, "POST", "/v1/users/"+user+"/reviews", `{"verseId":"juan-3-16","correct":true}`, &v)
 	if v.HalfLifeDays != 2 {
 		t.Fatalf("tras acertar a tiempo: %+v", v)
 	}
@@ -93,9 +99,9 @@ func TestReviewFlow(t *testing.T) {
 		url, body string
 		code      int
 	}{
-		{"/v1/users/x/reviews", `{"verseId":"juan-11-35","correct":true}`, 400},
+		{"/v1/users/x/reviews", `{"verseId":"juan-3-16","correct":true}`, 400},
 		{"/v1/users/" + user + "/reviews", `{"verseId":"nope","correct":true}`, 404},
-		{"/v1/users/" + user + "/reviews", `{"verse":"juan-11-35"}`, 400},
+		{"/v1/users/" + user + "/reviews", `{"verse":"juan-3-16"}`, 400},
 	} {
 		if code := do(t, h, "POST", bad.url, bad.body, nil); code != bad.code {
 			t.Errorf("%s %s: %d, want %d", bad.url, bad.body, code, bad.code)
@@ -214,5 +220,41 @@ func TestPurchases(t *testing.T) {
 		if code := do(t, h, "POST", c.url, c.body, nil); code != c.code {
 			t.Errorf("POST %s %s = %d, quiero %d", c.url, c.body, code, c.code)
 		}
+	}
+}
+
+func TestVersionsAndPlacement(t *testing.T) {
+	_, h, _ := server(t)
+	cases := []struct {
+		url  string
+		code int
+	}{
+		{"/v1/path?version=RV1909", 200},
+		{"/v1/path?version=NTV", 409},
+		{"/v1/path?version=XYZ", 404},
+		{"/v1/verses/juan-3-16/lesson?version=NVI", 409},
+		{"/v1/placement?seed=1", 200},
+		{"/v1/placement?version=RVR1960", 409},
+		{"/v1/placement?seed=-1", 400},
+	}
+	for _, c := range cases {
+		if code := do(t, h, "GET", c.url, "", nil); code != c.code {
+			t.Errorf("%s: %d, want %d", c.url, code, c.code)
+		}
+	}
+	var p struct {
+		Version string `json:"version"`
+		Items   []struct {
+			VerseID string `json:"verseId"`
+			Prompt  string `json:"prompt"`
+			Blanks  []struct {
+				Answer  string   `json:"answer"`
+				Options []string `json:"options"`
+			} `json:"blanks"`
+		} `json:"items"`
+	}
+	do(t, h, "GET", "/v1/placement?seed=4", "", &p)
+	if p.Version != "RV1909" || len(p.Items) != 6 || p.Items[0].VerseID != "juan-3-16" || len(p.Items[0].Blanks) != 2 {
+		t.Fatalf("placement = %+v", p)
 	}
 }

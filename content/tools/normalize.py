@@ -1,5 +1,5 @@
 """Convierte el banco de la fase 1 (docs/origen/TriBlia/datos/bank.json) al
-formato canónico que leen el backend y las apps: content/verses/rv1909_fase1.json.
+formato canónico que leen el backend y las apps: content/fuentes/rv1909_fase1.json.
 
 Uso:  python3 -I content/tools/normalize.py
 """
@@ -10,7 +10,7 @@ import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "docs/origen/TriBlia/datos/bank.json"
-DST = ROOT / "content/verses/rv1909_fase1.json"
+DST = ROOT / "content/fuentes/rv1909_fase1.json"
 
 DIFFICULTY = {"Fácil": "easy", "Media": "medium", "Difícil": "hard", "Pasaje": "passage"}
 

@@ -1,0 +1,3102 @@
+{
+ "translation": {
+  "id": "RV1909",
+  "name": "Reina-Valera 1909",
+  "license": "Dominio público"
+ },
+ "versions": [
+  {
+   "id": "RV1909",
+   "name": "Reina-Valera 1909",
+   "short": "RV1909",
+   "license": "Dominio público",
+   "available": true
+  },
+  {
+   "id": "RVR1960",
+   "name": "Reina-Valera 1960",
+   "short": "RVR1960",
+   "license": "Licencia en trámite",
+   "available": false
+  },
+  {
+   "id": "NTV",
+   "name": "Nueva Traducción Viviente",
+   "short": "NTV",
+   "license": "Licencia en trámite",
+   "available": false
+  },
+  {
+   "id": "NVI",
+   "name": "Nueva Versión Internacional",
+   "short": "NVI",
+   "license": "Licencia en trámite",
+   "available": false
+  }
+ ],
+ "levels": [
+  {
+   "id": "semilla",
+   "title": "Semilla",
+   "blurb": "Los más conocidos, una sola idea"
+  },
+  {
+   "id": "raiz",
+   "title": "Raíz",
+   "blurb": "Conocidos, con dos partes"
+  },
+  {
+   "id": "tronco",
+   "title": "Tronco",
+   "blurb": "Promesas con condición, de 2 a 3 versículos"
+  },
+  {
+   "id": "fruto",
+   "title": "Fruto",
+   "blurb": "Pasajes completos"
+  }
+ ],
+ "categories": [
+  {
+   "id": "animo",
+   "title": "Ánimo y valentía"
+  },
+  {
+   "id": "fortaleza",
+   "title": "Fortaleza"
+  },
+  {
+   "id": "paz",
+   "title": "Paz y ansiedad"
+  },
+  {
+   "id": "refugio",
+   "title": "Refugio y protección"
+  },
+  {
+   "id": "confianza",
+   "title": "Confianza y dirección"
+  },
+  {
+   "id": "evangelio",
+   "title": "El evangelio"
+  },
+  {
+   "id": "amor",
+   "title": "Amor y fidelidad de Dios"
+  },
+  {
+   "id": "creador",
+   "title": "Creador e identidad"
+  },
+  {
+   "id": "vivir",
+   "title": "Cómo vivir"
+  },
+  {
+   "id": "palabra",
+   "title": "La Palabra y la oración"
+  },
+  {
+   "id": "alabanza",
+   "title": "Alabanza y gratitud"
+  },
+  {
+   "id": "esperanza",
+   "title": "Esperanza y vida eterna"
+  }
+ ],
+ "placement": [
+  "juan-3-16",
+  "jeremias-29-11",
+  "isaias-41-10",
+  "romanos-8-28",
+  "filipenses-4-6-7",
+  "salmos-23-1-6"
+ ],
+ "sections": [
+  {
+   "id": 1,
+   "level": "semilla",
+   "title": "Semilla",
+   "blurb": "Los más conocidos, una sola idea",
+   "units": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.12"
+   ]
+  },
+  {
+   "id": 2,
+   "level": "raiz",
+   "title": "Raíz",
+   "blurb": "Conocidos, con dos partes",
+   "units": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12"
+   ]
+  },
+  {
+   "id": 3,
+   "level": "tronco",
+   "title": "Tronco",
+   "blurb": "Promesas con condición, de 2 a 3 versículos",
+   "units": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12"
+   ]
+  },
+  {
+   "id": 4,
+   "level": "fruto",
+   "title": "Fruto",
+   "blurb": "Pasajes completos",
+   "units": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "1.1",
+   "level": "semilla",
+   "category": "animo",
+   "title": "Ánimo y valentía"
+  },
+  {
+   "id": "1.2",
+   "level": "semilla",
+   "category": "fortaleza",
+   "title": "Fortaleza"
+  },
+  {
+   "id": "1.3",
+   "level": "semilla",
+   "category": "paz",
+   "title": "Paz y ansiedad"
+  },
+  {
+   "id": "1.4",
+   "level": "semilla",
+   "category": "refugio",
+   "title": "Refugio y protección"
+  },
+  {
+   "id": "1.5",
+   "level": "semilla",
+   "category": "confianza",
+   "title": "Confianza y dirección"
+  },
+  {
+   "id": "1.6",
+   "level": "semilla",
+   "category": "evangelio",
+   "title": "El evangelio"
+  },
+  {
+   "id": "1.7",
+   "level": "semilla",
+   "category": "amor",
+   "title": "Amor y fidelidad de Dios"
+  },
+  {
+   "id": "1.8",
+   "level": "semilla",
+   "category": "creador",
+   "title": "Creador e identidad"
+  },
+  {
+   "id": "1.9",
+   "level": "semilla",
+   "category": "vivir",
+   "title": "Cómo vivir"
+  },
+  {
+   "id": "1.10",
+   "level": "semilla",
+   "category": "palabra",
+   "title": "La Palabra y la oración"
+  },
+  {
+   "id": "1.11",
+   "level": "semilla",
+   "category": "alabanza",
+   "title": "Alabanza y gratitud"
+  },
+  {
+   "id": "1.12",
+   "level": "semilla",
+   "category": "esperanza",
+   "title": "Esperanza y vida eterna"
+  },
+  {
+   "id": "2.1",
+   "level": "raiz",
+   "category": "animo",
+   "title": "Ánimo y valentía"
+  },
+  {
+   "id": "2.2",
+   "level": "raiz",
+   "category": "fortaleza",
+   "title": "Fortaleza"
+  },
+  {
+   "id": "2.3",
+   "level": "raiz",
+   "category": "paz",
+   "title": "Paz y ansiedad"
+  },
+  {
+   "id": "2.4",
+   "level": "raiz",
+   "category": "refugio",
+   "title": "Refugio y protección"
+  },
+  {
+   "id": "2.5",
+   "level": "raiz",
+   "category": "confianza",
+   "title": "Confianza y dirección"
+  },
+  {
+   "id": "2.6",
+   "level": "raiz",
+   "category": "evangelio",
+   "title": "El evangelio"
+  },
+  {
+   "id": "2.7",
+   "level": "raiz",
+   "category": "amor",
+   "title": "Amor y fidelidad de Dios"
+  },
+  {
+   "id": "2.8",
+   "level": "raiz",
+   "category": "creador",
+   "title": "Creador e identidad"
+  },
+  {
+   "id": "2.9",
+   "level": "raiz",
+   "category": "vivir",
+   "title": "Cómo vivir"
+  },
+  {
+   "id": "2.10",
+   "level": "raiz",
+   "category": "palabra",
+   "title": "La Palabra y la oración"
+  },
+  {
+   "id": "2.11",
+   "level": "raiz",
+   "category": "alabanza",
+   "title": "Alabanza y gratitud"
+  },
+  {
+   "id": "2.12",
+   "level": "raiz",
+   "category": "esperanza",
+   "title": "Esperanza y vida eterna"
+  },
+  {
+   "id": "3.1",
+   "level": "tronco",
+   "category": "animo",
+   "title": "Ánimo y valentía"
+  },
+  {
+   "id": "3.2",
+   "level": "tronco",
+   "category": "fortaleza",
+   "title": "Fortaleza"
+  },
+  {
+   "id": "3.3",
+   "level": "tronco",
+   "category": "paz",
+   "title": "Paz y ansiedad"
+  },
+  {
+   "id": "3.4",
+   "level": "tronco",
+   "category": "refugio",
+   "title": "Refugio y protección"
+  },
+  {
+   "id": "3.5",
+   "level": "tronco",
+   "category": "confianza",
+   "title": "Confianza y dirección"
+  },
+  {
+   "id": "3.6",
+   "level": "tronco",
+   "category": "evangelio",
+   "title": "El evangelio"
+  },
+  {
+   "id": "3.7",
+   "level": "tronco",
+   "category": "amor",
+   "title": "Amor y fidelidad de Dios"
+  },
+  {
+   "id": "3.8",
+   "level": "tronco",
+   "category": "creador",
+   "title": "Creador e identidad"
+  },
+  {
+   "id": "3.9",
+   "level": "tronco",
+   "category": "vivir",
+   "title": "Cómo vivir"
+  },
+  {
+   "id": "3.10",
+   "level": "tronco",
+   "category": "palabra",
+   "title": "La Palabra y la oración"
+  },
+  {
+   "id": "3.11",
+   "level": "tronco",
+   "category": "alabanza",
+   "title": "Alabanza y gratitud"
+  },
+  {
+   "id": "3.12",
+   "level": "tronco",
+   "category": "esperanza",
+   "title": "Esperanza y vida eterna"
+  },
+  {
+   "id": "4.1",
+   "level": "fruto",
+   "category": "refugio",
+   "title": "Refugio y protección"
+  },
+  {
+   "id": "4.2",
+   "level": "fruto",
+   "category": "evangelio",
+   "title": "El evangelio"
+  },
+  {
+   "id": "4.3",
+   "level": "fruto",
+   "category": "amor",
+   "title": "Amor y fidelidad de Dios"
+  },
+  {
+   "id": "4.4",
+   "level": "fruto",
+   "category": "vivir",
+   "title": "Cómo vivir"
+  },
+  {
+   "id": "4.5",
+   "level": "fruto",
+   "category": "palabra",
+   "title": "La Palabra y la oración"
+  },
+  {
+   "id": "4.6",
+   "level": "fruto",
+   "category": "alabanza",
+   "title": "Alabanza y gratitud"
+  },
+  {
+   "id": "4.7",
+   "level": "fruto",
+   "category": "esperanza",
+   "title": "Esperanza y vida eterna"
+  }
+ ],
+ "verses": [
+  {
+   "id": "josue-1-9",
+   "ref": "Josué 1:9",
+   "book": "Josué",
+   "location": "1:9",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Mira que te mando que te esfuerces y seas valiente: no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres.",
+   "words": 25,
+   "texts": {
+    "RV1909": "Mira que te mando que te esfuerces y seas valiente: no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.1",
+   "order": 1,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-27-14",
+   "ref": "Salmos 27:14",
+   "book": "Salmos",
+   "location": "27:14",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Aguarda á Jehová; esfuérzate, y aliéntese tu corazón: Sí, espera á Jehová.",
+   "words": 12,
+   "texts": {
+    "RV1909": "Aguarda á Jehová; esfuérzate, y aliéntese tu corazón: Sí, espera á Jehová."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.1",
+   "order": 2,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-27-1",
+   "ref": "Salmos 27:1",
+   "book": "Salmos",
+   "location": "27:1",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Jehová es mi luz y mi salvación: ¿de quién temeré? Jehová es la fortaleza de mi vida: ¿de quién he de atemorizarme?",
+   "words": 22,
+   "texts": {
+    "RV1909": "Jehová es mi luz y mi salvación: ¿de quién temeré? Jehová es la fortaleza de mi vida: ¿de quién he de atemorizarme?"
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.1",
+   "order": 3,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-56-3",
+   "ref": "Salmos 56:3",
+   "book": "Salmos",
+   "location": "56:3",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "semilla",
+   "bonus": true,
+   "text": "En el día que temo, yo en ti confío.",
+   "words": 9,
+   "texts": {
+    "RV1909": "En el día que temo, yo en ti confío."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.1",
+   "order": 4,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "isaias-40-31",
+   "ref": "Isaías 40:31",
+   "book": "Isaías",
+   "location": "40:31",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.",
+   "words": 24,
+   "texts": {
+    "RV1909": "Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.2",
+   "order": 5,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-46-1",
+   "ref": "Salmos 46:1",
+   "book": "Salmos",
+   "location": "46:1",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.",
+   "words": 12,
+   "texts": {
+    "RV1909": "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.2",
+   "order": 6,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "isaias-40-29",
+   "ref": "Isaías 40:29",
+   "book": "Isaías",
+   "location": "40:29",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "semilla",
+   "bonus": false,
+   "text": "El da esfuerzo al cansado, y multiplica las fuerzas al que no tiene ningunas.",
+   "words": 14,
+   "texts": {
+    "RV1909": "El da esfuerzo al cansado, y multiplica las fuerzas al que no tiene ningunas."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.2",
+   "order": 7,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "filipenses-4-13",
+   "ref": "Filipenses 4:13",
+   "book": "Filipenses",
+   "location": "4:13",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Todo lo puedo en Cristo que me fortalece.",
+   "words": 8,
+   "texts": {
+    "RV1909": "Todo lo puedo en Cristo que me fortalece."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "1.2",
+   "order": 8,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "isaias-26-3",
+   "ref": "Isaías 26:3",
+   "book": "Isaías",
+   "location": "26:3",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado.",
+   "words": 17,
+   "texts": {
+    "RV1909": "Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "1.3",
+   "order": 9,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "1-pedro-5-7",
+   "ref": "1 Pedro 5:7",
+   "book": "1 Pedro",
+   "location": "5:7",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.",
+   "words": 12,
+   "texts": {
+    "RV1909": "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "1.3",
+   "order": 10,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-4-8",
+   "ref": "Salmos 4:8",
+   "book": "Salmos",
+   "location": "4:8",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "semilla",
+   "bonus": false,
+   "text": "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.",
+   "words": 15,
+   "texts": {
+    "RV1909": "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.3",
+   "order": 11,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "mateo-5-5",
+   "ref": "Mateo 5:5",
+   "book": "Mateo",
+   "location": "5:5",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Bienaventurados los mansos: porque ellos recibirán la tierra por heredad.",
+   "words": 10,
+   "texts": {
+    "RV1909": "Bienaventurados los mansos: porque ellos recibirán la tierra por heredad."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.3",
+   "order": 12,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-46-10",
+   "ref": "Salmos 46:10",
+   "book": "Salmos",
+   "location": "46:10",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Estad quietos, y conoced que yo soy Dios: ensalzado he de ser entre las gentes, ensalzado seré en la tierra.",
+   "words": 20,
+   "texts": {
+    "RV1909": "Estad quietos, y conoced que yo soy Dios: ensalzado he de ser entre las gentes, ensalzado seré en la tierra."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.4",
+   "order": 13,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "proverbios-18-10",
+   "ref": "Proverbios 18:10",
+   "book": "Proverbios",
+   "location": "18:10",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Torre fuerte es el nombre de Jehová: á él correrá el justo, y será levantado.",
+   "words": 15,
+   "texts": {
+    "RV1909": "Torre fuerte es el nombre de Jehová: á él correrá el justo, y será levantado."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.4",
+   "order": 14,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "exodo-14-14",
+   "ref": "Éxodo 14:14",
+   "book": "Éxodo",
+   "location": "14:14",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Jehová peleará por vosotros, y vosotros estaréis quedos.",
+   "words": 8,
+   "texts": {
+    "RV1909": "Jehová peleará por vosotros, y vosotros estaréis quedos."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.4",
+   "order": 15,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "jeremias-29-11",
+   "ref": "Jeremías 29:11",
+   "book": "Jeremías",
+   "location": "29:11",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.",
+   "words": 25,
+   "texts": {
+    "RV1909": "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.5",
+   "order": 16,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-37-5",
+   "ref": "Salmos 37:5",
+   "book": "Salmos",
+   "location": "37:5",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Encomienda á Jehová tu camino, y espera en él; y él hará.",
+   "words": 12,
+   "texts": {
+    "RV1909": "Encomienda á Jehová tu camino, y espera en él; y él hará."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.5",
+   "order": 17,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "proverbios-3-5-6",
+   "ref": "Proverbios 3:5-6",
+   "book": "Proverbios",
+   "location": "3:5-6",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas."
+   },
+   "source": "TMS Navegantes (Comenzando con Cristo)",
+   "status": "review",
+   "unit": "1.5",
+   "order": 18,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "proverbios-16-3",
+   "ref": "Proverbios 16:3",
+   "book": "Proverbios",
+   "location": "16:3",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Encomienda á Jehová tus obras, y tus pensamientos serán afirmados.",
+   "words": 10,
+   "texts": {
+    "RV1909": "Encomienda á Jehová tus obras, y tus pensamientos serán afirmados."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.5",
+   "order": 19,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "juan-3-16",
+   "ref": "Juan 3:16",
+   "book": "Juan",
+   "location": "3:16",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+   "words": 30,
+   "texts": {
+    "RV1909": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.6",
+   "order": 20,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "romanos-3-23",
+   "ref": "Romanos 3:23",
+   "book": "Romanos",
+   "location": "3:23",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Por cuanto todos pecaron, y están destituídos de la gloria de Dios;",
+   "words": 12,
+   "texts": {
+    "RV1909": "Por cuanto todos pecaron, y están destituídos de la gloria de Dios;"
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "1.6",
+   "order": 21,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "juan-14-6",
+   "ref": "Juan 14:6",
+   "book": "Juan",
+   "location": "14:6",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.",
+   "words": 20,
+   "texts": {
+    "RV1909": "Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.6",
+   "order": 22,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "juan-10-30",
+   "ref": "Juan 10:30",
+   "book": "Juan",
+   "location": "10:30",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Yo y el Padre una cosa somos.",
+   "words": 7,
+   "texts": {
+    "RV1909": "Yo y el Padre una cosa somos."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.6",
+   "order": 23,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "lamentaciones-3-22-23",
+   "ref": "Lamentaciones 3:22-23",
+   "book": "Lamentaciones",
+   "location": "3:22-23",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "1.7",
+   "order": 24,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-103-8",
+   "ref": "Salmos 103:8",
+   "book": "Salmos",
+   "location": "103:8",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Misericordioso y clemente es Jehová; lento para la ira, y grande en misericordia.",
+   "words": 13,
+   "texts": {
+    "RV1909": "Misericordioso y clemente es Jehová; lento para la ira, y grande en misericordia."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.7",
+   "order": 25,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "sofonias-3-17",
+   "ref": "Sofonías 3:17",
+   "book": "Sofonías",
+   "location": "3:17",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Jehová en medio de ti, poderoso, él salvará; gozaráse sobre ti con alegría, callará de amor, se regocijará sobre ti con cantar.",
+   "words": 22,
+   "texts": {
+    "RV1909": "Jehová en medio de ti, poderoso, él salvará; gozaráse sobre ti con alegría, callará de amor, se regocijará sobre ti con cantar."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.7",
+   "order": 26,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "juan-11-35",
+   "ref": "Juan 11:35",
+   "book": "Juan",
+   "location": "11:35",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Y lloró Jesús.",
+   "words": 3,
+   "texts": {
+    "RV1909": "Y lloró Jesús."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.7",
+   "order": 27,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "genesis-1-27",
+   "ref": "Génesis 1:27",
+   "book": "Génesis",
+   "location": "1:27",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Y crió Dios al hombre á su imagen, á imagen de Dios lo crió; varón y hembra los crió.",
+   "words": 19,
+   "texts": {
+    "RV1909": "Y crió Dios al hombre á su imagen, á imagen de Dios lo crió; varón y hembra los crió."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.8",
+   "order": 28,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-19-1",
+   "ref": "Salmos 19:1",
+   "book": "Salmos",
+   "location": "19:1",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Los cielos cuentan la gloria de Dios, y la expansión denuncia la obra de sus manos.",
+   "words": 16,
+   "texts": {
+    "RV1909": "Los cielos cuentan la gloria de Dios, y la expansión denuncia la obra de sus manos."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.8",
+   "order": 29,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "efesios-2-10",
+   "ref": "Efesios 2:10",
+   "book": "Efesios",
+   "location": "2:10",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Porque somos hechura suya, criados en Cristo Jesús para buenas obras, las cuales Dios preparó para que anduviésemos en ellas.",
+   "words": 20,
+   "texts": {
+    "RV1909": "Porque somos hechura suya, criados en Cristo Jesús para buenas obras, las cuales Dios preparó para que anduviésemos en ellas."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.8",
+   "order": 30,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "genesis-1-1",
+   "ref": "Génesis 1:1",
+   "book": "Génesis",
+   "location": "1:1",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "semilla",
+   "bonus": true,
+   "text": "En el principio crió Dios los cielos y la tierra.",
+   "words": 10,
+   "texts": {
+    "RV1909": "En el principio crió Dios los cielos y la tierra."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.8",
+   "order": 31,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "galatas-5-22-23",
+   "ref": "Gálatas 5:22-23",
+   "book": "Gálatas",
+   "location": "5:22-23",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe, Mansedumbre, templanza: contra tales cosas no hay ley.",
+   "words": 21,
+   "texts": {
+    "RV1909": "Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe, Mansedumbre, templanza: contra tales cosas no hay ley."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.9",
+   "order": 32,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "proverbios-4-23",
+   "ref": "Proverbios 4:23",
+   "book": "Proverbios",
+   "location": "4:23",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Sobre toda cosa guardada guarda tu corazón; porque de él mana la vida.",
+   "words": 13,
+   "texts": {
+    "RV1909": "Sobre toda cosa guardada guarda tu corazón; porque de él mana la vida."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.9",
+   "order": 33,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-51-10",
+   "ref": "Salmos 51:10",
+   "book": "Salmos",
+   "location": "51:10",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Crea en mí, oh Dios, un corazón limpio; y renueva un espíritu recto dentro de mí.",
+   "words": 16,
+   "texts": {
+    "RV1909": "Crea en mí, oh Dios, un corazón limpio; y renueva un espíritu recto dentro de mí."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.9",
+   "order": 34,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "1-tesalonicenses-5-19",
+   "ref": "1 Tesalonicenses 5:19",
+   "book": "1 Tesalonicenses",
+   "location": "5:19",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "semilla",
+   "bonus": true,
+   "text": "No apaguéis el Espíritu.",
+   "words": 4,
+   "texts": {
+    "RV1909": "No apaguéis el Espíritu."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.9",
+   "order": 35,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "exodo-20-14",
+   "ref": "Éxodo 20:14",
+   "book": "Éxodo",
+   "location": "20:14",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "semilla",
+   "bonus": true,
+   "text": "No cometerás adulterio.",
+   "words": 3,
+   "texts": {
+    "RV1909": "No cometerás adulterio."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.9",
+   "order": 36,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "mateo-5-8",
+   "ref": "Mateo 5:8",
+   "book": "Mateo",
+   "location": "5:8",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Bienaventurados los de limpio corazón: porque ellos verán á Dios.",
+   "words": 10,
+   "texts": {
+    "RV1909": "Bienaventurados los de limpio corazón: porque ellos verán á Dios."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.9",
+   "order": 37,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-119-105",
+   "ref": "Salmos 119:105",
+   "book": "Salmos",
+   "location": "119:105",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Lámpara es á mis pies tu palabra, y lumbrera á mi camino.",
+   "words": 12,
+   "texts": {
+    "RV1909": "Lámpara es á mis pies tu palabra, y lumbrera á mi camino."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.10",
+   "order": 38,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-119-11",
+   "ref": "Salmos 119:11",
+   "book": "Salmos",
+   "location": "119:11",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "semilla",
+   "bonus": false,
+   "text": "En mi corazón he guardado tus dichos, para no pecar contra ti.",
+   "words": 12,
+   "texts": {
+    "RV1909": "En mi corazón he guardado tus dichos, para no pecar contra ti."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "1.10",
+   "order": 39,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "isaias-40-8",
+   "ref": "Isaías 40:8",
+   "book": "Isaías",
+   "location": "40:8",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Sécase la hierba, cáese la flor: mas la palabra del Dios nuestro permanece para siempre.",
+   "words": 15,
+   "texts": {
+    "RV1909": "Sécase la hierba, cáese la flor: mas la palabra del Dios nuestro permanece para siempre."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.10",
+   "order": 40,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "1-tesalonicenses-5-17",
+   "ref": "1 Tesalonicenses 5:17",
+   "book": "1 Tesalonicenses",
+   "location": "5:17",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Orad sin cesar.",
+   "words": 3,
+   "texts": {
+    "RV1909": "Orad sin cesar."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.10",
+   "order": 41,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-118-24",
+   "ref": "Salmos 118:24",
+   "book": "Salmos",
+   "location": "118:24",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.",
+   "words": 13,
+   "texts": {
+    "RV1909": "Este es el día que hizo Jehová: nos gozaremos y alegraremos en él."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.11",
+   "order": 42,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-136-1",
+   "ref": "Salmos 136:1",
+   "book": "Salmos",
+   "location": "136:1",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Alabad á Jehová, porque es bueno; porque para siempre es su misericordia.",
+   "words": 12,
+   "texts": {
+    "RV1909": "Alabad á Jehová, porque es bueno; porque para siempre es su misericordia."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.11",
+   "order": 43,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-34-8",
+   "ref": "Salmos 34:8",
+   "book": "Salmos",
+   "location": "34:8",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Gustad, y ved que es bueno Jehová: dichoso el hombre que confiará en él.",
+   "words": 14,
+   "texts": {
+    "RV1909": "Gustad, y ved que es bueno Jehová: dichoso el hombre que confiará en él."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.11",
+   "order": 44,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "salmos-150-6",
+   "ref": "Salmos 150:6",
+   "book": "Salmos",
+   "location": "150:6",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Todo lo que respira alabe á JAH. Aleluya.",
+   "words": 8,
+   "texts": {
+    "RV1909": "Todo lo que respira alabe á JAH. Aleluya."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.11",
+   "order": 45,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "isaias-9-6",
+   "ref": "Isaías 9:6",
+   "book": "Isaías",
+   "location": "9:6",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Porque un niño nos es nacido, hijo nos es dado; y el principado sobre su hombro: y llamaráse su nombre Admirable, Consejero, Dios fuerte, Padre eterno, Príncipe de paz.",
+   "words": 29,
+   "texts": {
+    "RV1909": "Porque un niño nos es nacido, hijo nos es dado; y el principado sobre su hombro: y llamaráse su nombre Admirable, Consejero, Dios fuerte, Padre eterno, Príncipe de paz."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.12",
+   "order": 46,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "job-19-25",
+   "ref": "Job 19:25",
+   "book": "Job",
+   "location": "19:25",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Yo sé que mi Redentor vive, y al fin se levantará sobre el polvo.",
+   "words": 14,
+   "texts": {
+    "RV1909": "Yo sé que mi Redentor vive, y al fin se levantará sobre el polvo."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.12",
+   "order": 47,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "romanos-15-13",
+   "ref": "Romanos 15:13",
+   "book": "Romanos",
+   "location": "15:13",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "semilla",
+   "bonus": false,
+   "text": "Y el Dios de esperanza os llene de todo gozo y paz creyendo, para que abundéis en esperanza por la virtud del Espíritu Santo.",
+   "words": 24,
+   "texts": {
+    "RV1909": "Y el Dios de esperanza os llene de todo gozo y paz creyendo, para que abundéis en esperanza por la virtud del Espíritu Santo."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "1.12",
+   "order": 48,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "hebreos-13-8",
+   "ref": "Hebreos 13:8",
+   "book": "Hebreos",
+   "location": "13:8",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "semilla",
+   "bonus": true,
+   "text": "Jesucristo es el mismo ayer, y hoy, y por los siglos.",
+   "words": 11,
+   "texts": {
+    "RV1909": "Jesucristo es el mismo ayer, y hoy, y por los siglos."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "1.12",
+   "order": 49,
+   "section": 1,
+   "difficulty": "easy"
+  },
+  {
+   "id": "isaias-41-10",
+   "ref": "Isaías 41:10",
+   "book": "Isaías",
+   "location": "41:10",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "raiz",
+   "bonus": false,
+   "text": "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.",
+   "words": 28,
+   "texts": {
+    "RV1909": "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.1",
+   "order": 50,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "2-timoteo-1-7",
+   "ref": "2 Timoteo 1:7",
+   "book": "2 Timoteo",
+   "location": "1:7",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Porque no nos ha dado Dios el espíritu de temor, sino el de fortaleza, y de amor, y de templanza.",
+   "words": 20,
+   "texts": {
+    "RV1909": "Porque no nos ha dado Dios el espíritu de temor, sino el de fortaleza, y de amor, y de templanza."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.1",
+   "order": 51,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "deuteronomio-31-6",
+   "ref": "Deuteronomio 31:6",
+   "book": "Deuteronomio",
+   "location": "31:6",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos: que Jehová tu Dios es el que va contigo: no te dejará ni te desamparará.",
+   "words": 26,
+   "texts": {
+    "RV1909": "Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos: que Jehová tu Dios es el que va contigo: no te dejará ni te desamparará."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.1",
+   "order": 52,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-73-26",
+   "ref": "Salmos 73:26",
+   "book": "Salmos",
+   "location": "73:26",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Mi carne y mi corazón desfallecen: Mas la roca de mi corazón y mi porción es Dios para siempre.",
+   "words": 19,
+   "texts": {
+    "RV1909": "Mi carne y mi corazón desfallecen: Mas la roca de mi corazón y mi porción es Dios para siempre."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.2",
+   "order": 53,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "efesios-6-10",
+   "ref": "Efesios 6:10",
+   "book": "Efesios",
+   "location": "6:10",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Por lo demás, hermanos míos, confortaos en el Señor, y en la potencia de su fortaleza.",
+   "words": 16,
+   "texts": {
+    "RV1909": "Por lo demás, hermanos míos, confortaos en el Señor, y en la potencia de su fortaleza."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.2",
+   "order": 54,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "lucas-1-37",
+   "ref": "Lucas 1:37",
+   "book": "Lucas",
+   "location": "1:37",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Porque ninguna cosa es imposible para Dios.",
+   "words": 7,
+   "texts": {
+    "RV1909": "Porque ninguna cosa es imposible para Dios."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.2",
+   "order": 55,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "juan-14-27",
+   "ref": "Juan 14:27",
+   "book": "Juan",
+   "location": "14:27",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "raiz",
+   "bonus": false,
+   "text": "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo.",
+   "words": 26,
+   "texts": {
+    "RV1909": "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.3",
+   "order": 56,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-55-22",
+   "ref": "Salmos 55:22",
+   "book": "Salmos",
+   "location": "55:22",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo.",
+   "words": 16,
+   "texts": {
+    "RV1909": "Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.3",
+   "order": 57,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "mateo-6-34",
+   "ref": "Mateo 6:34",
+   "book": "Mateo",
+   "location": "6:34",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.3",
+   "order": 58,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "mateo-5-9",
+   "ref": "Mateo 5:9",
+   "book": "Mateo",
+   "location": "5:9",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios.",
+   "words": 10,
+   "texts": {
+    "RV1909": "Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.3",
+   "order": 59,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-91-1-2",
+   "ref": "Salmos 91:1-2",
+   "book": "Salmos",
+   "location": "91:1-2",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "raiz",
+   "bonus": false,
+   "text": "El que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente. Diré yo á Jehová: Esperanza mía, y castillo mío; mi Dios, en él confiaré.",
+   "words": 27,
+   "texts": {
+    "RV1909": "El que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente. Diré yo á Jehová: Esperanza mía, y castillo mío; mi Dios, en él confiaré."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.4",
+   "order": 60,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-34-18",
+   "ref": "Salmos 34:18",
+   "book": "Salmos",
+   "location": "34:18",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu.",
+   "words": 15,
+   "texts": {
+    "RV1909": "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.4",
+   "order": 61,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "romanos-8-28",
+   "ref": "Romanos 8:28",
+   "book": "Romanos",
+   "location": "8:28",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Y sabemos que á los que á Dios aman, todas las cosas les ayudan á bien, es á saber, á los que conforme al propósito son llamados.",
+   "words": 27,
+   "texts": {
+    "RV1909": "Y sabemos que á los que á Dios aman, todas las cosas les ayudan á bien, es á saber, á los que conforme al propósito son llamados."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.5",
+   "order": 62,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "proverbios-16-9",
+   "ref": "Proverbios 16:9",
+   "book": "Proverbios",
+   "location": "16:9",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "raiz",
+   "bonus": false,
+   "text": "El corazón del hombre piensa su camino: Mas Jehová endereza sus pasos.",
+   "words": 12,
+   "texts": {
+    "RV1909": "El corazón del hombre piensa su camino: Mas Jehová endereza sus pasos."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.5",
+   "order": 63,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "mateo-6-33",
+   "ref": "Mateo 6:33",
+   "book": "Mateo",
+   "location": "6:33",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.",
+   "words": 17,
+   "texts": {
+    "RV1909": "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.5",
+   "order": 64,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "romanos-6-23",
+   "ref": "Romanos 6:23",
+   "book": "Romanos",
+   "location": "6:23",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro.",
+   "words": 20,
+   "texts": {
+    "RV1909": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.6",
+   "order": 65,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "romanos-5-8",
+   "ref": "Romanos 5:8",
+   "book": "Romanos",
+   "location": "5:8",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros.",
+   "words": 16,
+   "texts": {
+    "RV1909": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.6",
+   "order": 66,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "efesios-2-8-9",
+   "ref": "Efesios 2:8-9",
+   "book": "Efesios",
+   "location": "2:8-9",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios: No por obras, para que nadie se gloríe.",
+   "words": 26,
+   "texts": {
+    "RV1909": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios: No por obras, para que nadie se gloríe."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.6",
+   "order": 67,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "jeremias-31-3",
+   "ref": "Jeremías 31:3",
+   "book": "Jeremías",
+   "location": "31:3",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Jehová se manifestó á mí ya mucho tiempo há, diciendo: Con amor eterno te he amado; por tanto te soporté con misericordia.",
+   "words": 22,
+   "texts": {
+    "RV1909": "Jehová se manifestó á mí ya mucho tiempo há, diciendo: Con amor eterno te he amado; por tanto te soporté con misericordia."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.7",
+   "order": 68,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "numeros-23-19",
+   "ref": "Números 23:19",
+   "book": "Números",
+   "location": "23:19",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Dios no es hombre, para que mienta; ni hijo de hombre para que se arrepienta: el dijo, ¿y no hará?; habló, ¿y no lo ejecutará?",
+   "words": 25,
+   "texts": {
+    "RV1909": "Dios no es hombre, para que mienta; ni hijo de hombre para que se arrepienta: el dijo, ¿y no hará?; habló, ¿y no lo ejecutará?"
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.7",
+   "order": 69,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "1-juan-4-19",
+   "ref": "1 Juan 4:19",
+   "book": "1 Juan",
+   "location": "4:19",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Nosotros le amamos á él, porque él nos amó primero.",
+   "words": 10,
+   "texts": {
+    "RV1909": "Nosotros le amamos á él, porque él nos amó primero."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.7",
+   "order": 70,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-139-13-14",
+   "ref": "Salmos 139:13-14",
+   "book": "Salmos",
+   "location": "139:13-14",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Porque tú poseiste mis riñones; cubrísteme en el vientre de mi madre. Te alabaré; porque formidables, maravillosas son tus obras: Estoy maravillado, y mi alma lo conoce mucho.",
+   "words": 28,
+   "texts": {
+    "RV1909": "Porque tú poseiste mis riñones; cubrísteme en el vientre de mi madre. Te alabaré; porque formidables, maravillosas son tus obras: Estoy maravillado, y mi alma lo conoce mucho."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.8",
+   "order": 71,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "isaias-43-1",
+   "ref": "Isaías 43:1",
+   "book": "Isaías",
+   "location": "43:1",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Y ahora, así dice Jehová Criador tuyo, oh Jacob, y Formador tuyo, oh Israel: No temas, porque yo te redimí; te puse nombre, mío eres tú.",
+   "words": 26,
+   "texts": {
+    "RV1909": "Y ahora, así dice Jehová Criador tuyo, oh Jacob, y Formador tuyo, oh Israel: No temas, porque yo te redimí; te puse nombre, mío eres tú."
+   },
+   "source": "corrección manual",
+   "status": "review",
+   "unit": "2.8",
+   "order": 72,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "genesis-1-3",
+   "ref": "Génesis 1:3",
+   "book": "Génesis",
+   "location": "1:3",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Y dijo Dios: Sea la luz: y fué la luz.",
+   "words": 10,
+   "texts": {
+    "RV1909": "Y dijo Dios: Sea la luz: y fué la luz."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.8",
+   "order": 73,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "miqueas-6-8",
+   "ref": "Miqueas 6:8",
+   "book": "Miqueas",
+   "location": "6:8",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Oh hombre, él te ha declarado qué sea lo bueno, y qué pida de ti Jehová: solamente hacer juicio, y amar misericordia, y humillarte para andar con tu Dios.",
+   "words": 29,
+   "texts": {
+    "RV1909": "Oh hombre, él te ha declarado qué sea lo bueno, y qué pida de ti Jehová: solamente hacer juicio, y amar misericordia, y humillarte para andar con tu Dios."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.9",
+   "order": 74,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "romanos-12-2",
+   "ref": "Romanos 12:2",
+   "book": "Romanos",
+   "location": "12:2",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta.",
+   "words": 28,
+   "texts": {
+    "RV1909": "Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.9",
+   "order": 75,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "deuteronomio-6-4-5",
+   "ref": "Deuteronomio 6:4-5",
+   "book": "Deuteronomio",
+   "location": "6:4-5",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Oye, Israel: Jehová nuestro Dios, Jehová uno es: y Amarás á Jehová tu Dios de todo tu corazón, y de toda tu alma, y con todo tu poder.",
+   "words": 28,
+   "texts": {
+    "RV1909": "Oye, Israel: Jehová nuestro Dios, Jehová uno es: y Amarás á Jehová tu Dios de todo tu corazón, y de toda tu alma, y con todo tu poder."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.9",
+   "order": 76,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "lucas-17-32",
+   "ref": "Lucas 17:32",
+   "book": "Lucas",
+   "location": "17:32",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Acordaos de la mujer de Lot.",
+   "words": 6,
+   "texts": {
+    "RV1909": "Acordaos de la mujer de Lot."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.9",
+   "order": 77,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "exodo-20-15",
+   "ref": "Éxodo 20:15",
+   "book": "Éxodo",
+   "location": "20:15",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "raiz",
+   "bonus": true,
+   "text": "No hurtarás.",
+   "words": 2,
+   "texts": {
+    "RV1909": "No hurtarás."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.9",
+   "order": 78,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "2-timoteo-3-16-17",
+   "ref": "2 Timoteo 3:16-17",
+   "book": "2 Timoteo",
+   "location": "3:16-17",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia, para que el hombre de Dios sea perfecto, enteramente instruído para toda buena obra.",
+   "words": 31,
+   "texts": {
+    "RV1909": "Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia, para que el hombre de Dios sea perfecto, enteramente instruído para toda buena obra."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.10",
+   "order": 79,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "jeremias-33-3",
+   "ref": "Jeremías 33:3",
+   "book": "Jeremías",
+   "location": "33:3",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Clama á mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes.",
+   "words": 17,
+   "texts": {
+    "RV1909": "Clama á mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.10",
+   "order": 80,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "josue-1-8",
+   "ref": "Josué 1:8",
+   "book": "Josué",
+   "location": "1:8",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "raiz",
+   "bonus": false,
+   "text": "El libro de aquesta ley nunca se apartará de tu boca: antes de día y de noche meditarás en él, para que guardes y hagas conforme á todo lo que en él está escrito: porque entonces harás prosperar tu camino, y todo te saldrá bien.",
+   "words": 45,
+   "texts": {
+    "RV1909": "El libro de aquesta ley nunca se apartará de tu boca: antes de día y de noche meditarás en él, para que guardes y hagas conforme á todo lo que en él está escrito: porque entonces harás prosperar tu camino, y todo te saldrá bien."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "2.10",
+   "order": 81,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "juan-8-32",
+   "ref": "Juan 8:32",
+   "book": "Juan",
+   "location": "8:32",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Y conoceréis la verdad, y la verdad os libertará.",
+   "words": 9,
+   "texts": {
+    "RV1909": "Y conoceréis la verdad, y la verdad os libertará."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.10",
+   "order": 82,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-103-1-2",
+   "ref": "Salmos 103:1-2",
+   "book": "Salmos",
+   "location": "103:1-2",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Bendice, alma mía, á Jehová; y bendigan todas mis entrañas su santo nombre. Bendice, alma mía á Jehová, y no olvides ninguno de sus beneficios.",
+   "words": 25,
+   "texts": {
+    "RV1909": "Bendice, alma mía, á Jehová; y bendigan todas mis entrañas su santo nombre. Bendice, alma mía á Jehová, y no olvides ninguno de sus beneficios."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.11",
+   "order": 83,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "1-tesalonicenses-5-16-18",
+   "ref": "1 Tesalonicenses 5:16-18",
+   "book": "1 Tesalonicenses",
+   "location": "5:16-18",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Estad siempre gozosos. Orad sin cesar. Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Estad siempre gozosos. Orad sin cesar. Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "2.11",
+   "order": 84,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "filipenses-4-4",
+   "ref": "Filipenses 4:4",
+   "book": "Filipenses",
+   "location": "4:4",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "raiz",
+   "bonus": true,
+   "text": "Gozaos en el Señor siempre: otra vez digo: Que os gocéis.",
+   "words": 11,
+   "texts": {
+    "RV1909": "Gozaos en el Señor siempre: otra vez digo: Que os gocéis."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.11",
+   "order": 85,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "juan-11-25-26",
+   "ref": "Juan 11:25-26",
+   "book": "Juan",
+   "location": "11:25-26",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Dícele Jesús: Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá. Y todo aquel que vive y cree en mí, no morirá eternamente. ¿Crees esto?",
+   "words": 32,
+   "texts": {
+    "RV1909": "Dícele Jesús: Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá. Y todo aquel que vive y cree en mí, no morirá eternamente. ¿Crees esto?"
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.12",
+   "order": 86,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "salmos-16-11",
+   "ref": "Salmos 16:11",
+   "book": "Salmos",
+   "location": "16:11",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "raiz",
+   "bonus": false,
+   "text": "Me mostrarás la senda de la vida: Hartura de alegrías hay con tu rostro; deleites en tu diestra para siempre.",
+   "words": 20,
+   "texts": {
+    "RV1909": "Me mostrarás la senda de la vida: Hartura de alegrías hay con tu rostro; deleites en tu diestra para siempre."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "2.12",
+   "order": 87,
+   "section": 2,
+   "difficulty": "medium"
+  },
+  {
+   "id": "isaias-43-2",
+   "ref": "Isaías 43:2",
+   "book": "Isaías",
+   "location": "43:2",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Cuando pasares por las aguas, yo seré contigo; y por los ríos, no te anegarán. Cuando pasares por el fuego, no te quemarás, ni la llama arderá en ti.",
+   "words": 29,
+   "texts": {
+    "RV1909": "Cuando pasares por las aguas, yo seré contigo; y por los ríos, no te anegarán. Cuando pasares por el fuego, no te quemarás, ni la llama arderá en ti."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.1",
+   "order": 88,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "juan-16-33",
+   "ref": "Juan 16:33",
+   "book": "Juan",
+   "location": "16:33",
+   "category": "animo",
+   "theme": "Ánimo y valentía",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Estas cosas os he hablado, para que en mí tengáis paz. En el mundo tendréis aflicción: mas confiad, yo he vencido al mundo.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Estas cosas os he hablado, para que en mí tengáis paz. En el mundo tendréis aflicción: mas confiad, yo he vencido al mundo."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.1",
+   "order": 89,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "habacuc-3-19",
+   "ref": "Habacuc 3:19",
+   "book": "Habacuc",
+   "location": "3:19",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Jehová el Señor es mi fortaleza, el cual pondrá mis pies como de ciervas, y me hará andar sobre mis alturas.",
+   "words": 21,
+   "texts": {
+    "RV1909": "Jehová el Señor es mi fortaleza, el cual pondrá mis pies como de ciervas, y me hará andar sobre mis alturas."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.2",
+   "order": 90,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "2-corintios-12-9",
+   "ref": "2 Corintios 12:9",
+   "book": "2 Corintios",
+   "location": "12:9",
+   "category": "fortaleza",
+   "theme": "Fortaleza",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Y me ha dicho: Bástate mi gracia; porque mi potencia en la flaqueza se perfecciona. Por tanto, de buena gana me gloriaré más bien en mis flaquezas, porque habite en mí la potencia de Cristo.",
+   "words": 35,
+   "texts": {
+    "RV1909": "Y me ha dicho: Bástate mi gracia; porque mi potencia en la flaqueza se perfecciona. Por tanto, de buena gana me gloriaré más bien en mis flaquezas, porque habite en mí la potencia de Cristo."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.2",
+   "order": 91,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "filipenses-4-6-7",
+   "ref": "Filipenses 4:6-7",
+   "book": "Filipenses",
+   "location": "4:6-7",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.",
+   "words": 39,
+   "texts": {
+    "RV1909": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "3.3",
+   "order": 92,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "mateo-11-28-30",
+   "ref": "Mateo 11:28-30",
+   "book": "Mateo",
+   "location": "11:28-30",
+   "category": "paz",
+   "theme": "Paz y ansiedad",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar. Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas. Porque mi yugo es fácil, y ligera mi carga.",
+   "words": 46,
+   "texts": {
+    "RV1909": "Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar. Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas. Porque mi yugo es fácil, y ligera mi carga."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.3",
+   "order": 93,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "nahum-1-7",
+   "ref": "Nahúm 1:7",
+   "book": "Nahúm",
+   "location": "1:7",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Bueno es Jehová para fortaleza en el día de la angustia; y conoce á los que en él confían.",
+   "words": 19,
+   "texts": {
+    "RV1909": "Bueno es Jehová para fortaleza en el día de la angustia; y conoce á los que en él confían."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.4",
+   "order": 94,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "salmos-91-11",
+   "ref": "Salmos 91:11",
+   "book": "Salmos",
+   "location": "91:11",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Pues que á sus ángeles mandará acerca de ti, que te guarden en todos tus caminos.",
+   "words": 16,
+   "texts": {
+    "RV1909": "Pues que á sus ángeles mandará acerca de ti, que te guarden en todos tus caminos."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.4",
+   "order": 95,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "isaias-55-8-9",
+   "ref": "Isaías 55:8-9",
+   "book": "Isaías",
+   "location": "55:8-9",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Porque mis pensamientos no son vuestros pensamientos, ni vuestros caminos mis caminos, dijo Jehová. Como son más altos los cielos que la tierra, así son mis caminos más altos que vuestros caminos, y mis pensamientos más que vuestros pensamientos.",
+   "words": 39,
+   "texts": {
+    "RV1909": "Porque mis pensamientos no son vuestros pensamientos, ni vuestros caminos mis caminos, dijo Jehová. Como son más altos los cielos que la tierra, así son mis caminos más altos que vuestros caminos, y mis pensamientos más que vuestros pensamientos."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.5",
+   "order": 96,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "salmos-32-8",
+   "ref": "Salmos 32:8",
+   "book": "Salmos",
+   "location": "32:8",
+   "category": "confianza",
+   "theme": "Confianza y dirección",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Te haré entender, y te enseñaré el camino en que debes andar: Sobre ti fijaré mis ojos.",
+   "words": 17,
+   "texts": {
+    "RV1909": "Te haré entender, y te enseñaré el camino en que debes andar: Sobre ti fijaré mis ojos."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.5",
+   "order": 97,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "isaias-53-5",
+   "ref": "Isaías 53:5",
+   "book": "Isaías",
+   "location": "53:5",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados.",
+   "words": 25,
+   "texts": {
+    "RV1909": "Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.6",
+   "order": 98,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "isaias-53-6",
+   "ref": "Isaías 53:6",
+   "book": "Isaías",
+   "location": "53:6",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Todos nosotros nos descarriamos como ovejas, cada cual se apartó por su camino: mas Jehová cargó en él el pecado de todos nosotros.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Todos nosotros nos descarriamos como ovejas, cada cual se apartó por su camino: mas Jehová cargó en él el pecado de todos nosotros."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "3.6",
+   "order": 99,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "romanos-10-9-10",
+   "ref": "Romanos 10:9-10",
+   "book": "Romanos",
+   "location": "10:9-10",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo. Porque con el corazón se cree para justicia; mas con la boca se hace confesión para salud.",
+   "words": 40,
+   "texts": {
+    "RV1909": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo. Porque con el corazón se cree para justicia; mas con la boca se hace confesión para salud."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.6",
+   "order": 100,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "romanos-8-38-39",
+   "ref": "Romanos 8:38-39",
+   "book": "Romanos",
+   "location": "8:38-39",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Por lo cual estoy cierto que ni la muerte, ni la vida, ni ángeles, ni principados, ni potestades, ni lo presente, ni lo por venir, Ni lo alto, ni lo bajo, ni ninguna criatura nos podrá apartar del amor de Dios, que es en Cristo Jesús Señor nuestro.",
+   "words": 48,
+   "texts": {
+    "RV1909": "Por lo cual estoy cierto que ni la muerte, ni la vida, ni ángeles, ni principados, ni potestades, ni lo presente, ni lo por venir, Ni lo alto, ni lo bajo, ni ninguna criatura nos podrá apartar del amor de Dios, que es en Cristo Jesús Señor nuestro."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.7",
+   "order": 101,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "isaias-54-10",
+   "ref": "Isaías 54:10",
+   "book": "Isaías",
+   "location": "54:10",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Porque los montes se moverán, y los collados temblarán; mas no se apartará de ti mi misericordia, ni el pacto de mi paz vacilará, dijo Jehová, el que tiene misericordia de ti.",
+   "words": 32,
+   "texts": {
+    "RV1909": "Porque los montes se moverán, y los collados temblarán; mas no se apartará de ti mi misericordia, ni el pacto de mi paz vacilará, dijo Jehová, el que tiene misericordia de ti."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.7",
+   "order": 102,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "salmos-8-3-4",
+   "ref": "Salmos 8:3-4",
+   "book": "Salmos",
+   "location": "8:3-4",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Cuando veo tus cielos, obra de tus dedos, la luna y las estrellas que tú formaste: digo: ¿Qué es el hombre, para que tengas de él memoria, y el hijo del hombre, que lo visites?",
+   "words": 35,
+   "texts": {
+    "RV1909": "Cuando veo tus cielos, obra de tus dedos, la luna y las estrellas que tú formaste: digo: ¿Qué es el hombre, para que tengas de él memoria, y el hijo del hombre, que lo visites?"
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.8",
+   "order": 103,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "1-pedro-2-9",
+   "ref": "1 Pedro 2:9",
+   "book": "1 Pedro",
+   "location": "2:9",
+   "category": "creador",
+   "theme": "Creador e identidad",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Mas vosotros sois linaje escogido, real sacerdocio, gente santa, pueblo adquirido, para que anunciéis las virtudes de aquel que os ha llamado de las tinieblas á su luz admirable.",
+   "words": 29,
+   "texts": {
+    "RV1909": "Mas vosotros sois linaje escogido, real sacerdocio, gente santa, pueblo adquirido, para que anunciéis las virtudes de aquel que os ha llamado de las tinieblas á su luz admirable."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.8",
+   "order": 104,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "mateo-22-37-39",
+   "ref": "Mateo 22:37-39",
+   "book": "Mateo",
+   "location": "22:37-39",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Y Jesús le dijo: Amarás al Señor tu Dios de todo tu corazón, y de toda tu alma, y de toda tu mente. Este es el primero y el grande mandamiento. Y el segundo es semejante á éste: Amarás á tu prójimo como á ti mismo.",
+   "words": 46,
+   "texts": {
+    "RV1909": "Y Jesús le dijo: Amarás al Señor tu Dios de todo tu corazón, y de toda tu alma, y de toda tu mente. Este es el primero y el grande mandamiento. Y el segundo es semejante á éste: Amarás á tu prójimo como á ti mismo."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.9",
+   "order": 105,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "juan-13-34-35",
+   "ref": "Juan 13:34-35",
+   "book": "Juan",
+   "location": "13:34-35",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Un mandamiento nuevo os doy: Que os améis unos á otros: como os he amado, que también os améis los unos á los otros. En esto conocerán todos que sois mis discípulos, si tuviereis amor los unos con los otros.",
+   "words": 40,
+   "texts": {
+    "RV1909": "Un mandamiento nuevo os doy: Que os améis unos á otros: como os he amado, que también os améis los unos á los otros. En esto conocerán todos que sois mis discípulos, si tuviereis amor los unos con los otros."
+   },
+   "source": "TMS Navegantes",
+   "status": "review",
+   "unit": "3.9",
+   "order": 106,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "exodo-20-3",
+   "ref": "Éxodo 20:3",
+   "book": "Éxodo",
+   "location": "20:3",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "tronco",
+   "bonus": true,
+   "text": "No tendrás dioses ajenos delante de mí.",
+   "words": 7,
+   "texts": {
+    "RV1909": "No tendrás dioses ajenos delante de mí."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.9",
+   "order": 107,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "juan-3-30",
+   "ref": "Juan 3:30",
+   "book": "Juan",
+   "location": "3:30",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "tronco",
+   "bonus": true,
+   "text": "A él conviene crecer, mas á mí menguar.",
+   "words": 8,
+   "texts": {
+    "RV1909": "A él conviene crecer, mas á mí menguar."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.9",
+   "order": 108,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "hebreos-4-12",
+   "ref": "Hebreos 4:12",
+   "book": "Hebreos",
+   "location": "4:12",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Porque la palabra de Dios es viva y eficaz, y más penetrante que toda espada de dos filos: y que alcanza hasta partir el alma, y aun el espíritu, y las coyunturas y tuétanos, y discierne los pensamientos y las intenciones del corazón.",
+   "words": 43,
+   "texts": {
+    "RV1909": "Porque la palabra de Dios es viva y eficaz, y más penetrante que toda espada de dos filos: y que alcanza hasta partir el alma, y aun el espíritu, y las coyunturas y tuétanos, y discierne los pensamientos y las intenciones del corazón."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.10",
+   "order": 109,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "2-cronicas-7-14",
+   "ref": "2 Crónicas 7:14",
+   "book": "2 Crónicas",
+   "location": "7:14",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Si se humillare mi pueblo, sobre los cuales ni nombre es invocado, y oraren, y buscaren mi rostro, y se convirtieren de sus malos caminos; entonces yo oiré desde los cielos, y perdonaré sus pecados, y sanaré su tierra.",
+   "words": 39,
+   "texts": {
+    "RV1909": "Si se humillare mi pueblo, sobre los cuales ni nombre es invocado, y oraren, y buscaren mi rostro, y se convirtieren de sus malos caminos; entonces yo oiré desde los cielos, y perdonaré sus pecados, y sanaré su tierra."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.10",
+   "order": 110,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "isaias-6-3",
+   "ref": "Isaías 6:3",
+   "book": "Isaías",
+   "location": "6:3",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Y el uno al otro daba voces, diciendo: Santo, santo, santo, Jehová de los ejércitos: toda la tierra está llena de su gloria.",
+   "words": 23,
+   "texts": {
+    "RV1909": "Y el uno al otro daba voces, diciendo: Santo, santo, santo, Jehová de los ejércitos: toda la tierra está llena de su gloria."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.11",
+   "order": 111,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "apocalipsis-4-11",
+   "ref": "Apocalipsis 4:11",
+   "book": "Apocalipsis",
+   "location": "4:11",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Señor, digno eres de recibir gloria y honra y virtud: porque tú criaste todas las cosas, y por tu voluntad tienen ser y fueron criadas.",
+   "words": 25,
+   "texts": {
+    "RV1909": "Señor, digno eres de recibir gloria y honra y virtud: porque tú criaste todas las cosas, y por tu voluntad tienen ser y fueron criadas."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.11",
+   "order": 112,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "apocalipsis-21-4",
+   "ref": "Apocalipsis 21:4",
+   "book": "Apocalipsis",
+   "location": "21:4",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "tronco",
+   "bonus": false,
+   "text": "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas.",
+   "words": 31,
+   "texts": {
+    "RV1909": "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "3.12",
+   "order": 113,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "isaias-43-19",
+   "ref": "Isaías 43:19",
+   "book": "Isaías",
+   "location": "43:19",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "tronco",
+   "bonus": false,
+   "text": "He aquí que yo hago cosa nueva: presto saldrá á luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad.",
+   "words": 26,
+   "texts": {
+    "RV1909": "He aquí que yo hago cosa nueva: presto saldrá á luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "3.12",
+   "order": 114,
+   "section": 3,
+   "difficulty": "hard"
+  },
+  {
+   "id": "salmos-23-1-6",
+   "ref": "Salmos 23:1-6",
+   "book": "Salmos",
+   "location": "23:1-6",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Jehová es mi pastor; nada me faltará. En lugares de delicados pastos me hará yacer: junto á aguas de reposo me pastoreará. Confortará mi alma; guiaráme por sendas de justicia por amor de su nombre. Aunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento. Aderezarás mesa delante de mí, en presencia de mis angustiadores: ungiste mi cabeza con aceite: mi copa está rebosando. Ciertamente el bien y la misericordia me seguirán todos los días de mi vida: y en la casa de Jehová moraré por largos días.",
+   "words": 102,
+   "texts": {
+    "RV1909": "Jehová es mi pastor; nada me faltará. En lugares de delicados pastos me hará yacer: junto á aguas de reposo me pastoreará. Confortará mi alma; guiaráme por sendas de justicia por amor de su nombre. Aunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento. Aderezarás mesa delante de mí, en presencia de mis angustiadores: ungiste mi cabeza con aceite: mi copa está rebosando. Ciertamente el bien y la misericordia me seguirán todos los días de mi vida: y en la casa de Jehová moraré por largos días."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.1",
+   "order": 115,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "salmos-121-1-8",
+   "ref": "Salmos 121:1-8",
+   "book": "Salmos",
+   "location": "121:1-8",
+   "category": "refugio",
+   "theme": "Refugio y protección",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Alzaré mis ojos á los montes, de donde vendrá mi socorro. Mi socorro viene de Jehová, que hizo los cielos y la tierra. No dará tu pie al resbaladero; ni se dormirá el que te guarda. He aquí, no se adormecerá ni dormirá el que guarda á Israel. Jehová es tu guardador: Jehová es tu sombra á tu mano derecha. El sol no te fatigará de día, ni la luna de noche. Jehová te guardará de todo mal: él guardará tu alma. Jehová guardará tu salida y tu entrada, desde ahora y para siempre.",
+   "words": 94,
+   "texts": {
+    "RV1909": "Alzaré mis ojos á los montes, de donde vendrá mi socorro. Mi socorro viene de Jehová, que hizo los cielos y la tierra. No dará tu pie al resbaladero; ni se dormirá el que te guarda. He aquí, no se adormecerá ni dormirá el que guarda á Israel. Jehová es tu guardador: Jehová es tu sombra á tu mano derecha. El sol no te fatigará de día, ni la luna de noche. Jehová te guardará de todo mal: él guardará tu alma. Jehová guardará tu salida y tu entrada, desde ahora y para siempre."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.1",
+   "order": 116,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "isaias-53-4-6",
+   "ref": "Isaías 53:4-6",
+   "book": "Isaías",
+   "location": "53:4-6",
+   "category": "evangelio",
+   "theme": "El evangelio",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Ciertamente llevó él nuestras enfermedades, y sufrió nuestros dolores; y nosotros le tuvimos por azotado, por herido de Dios y abatido. Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados. Todos nosotros nos descarriamos como ovejas, cada cual se apartó por su camino: mas Jehová cargó en él el pecado de todos nosotros.",
+   "words": 69,
+   "texts": {
+    "RV1909": "Ciertamente llevó él nuestras enfermedades, y sufrió nuestros dolores; y nosotros le tuvimos por azotado, por herido de Dios y abatido. Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados. Todos nosotros nos descarriamos como ovejas, cada cual se apartó por su camino: mas Jehová cargó en él el pecado de todos nosotros."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "4.2",
+   "order": 117,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "1-juan-4-9-10",
+   "ref": "1 Juan 4:9-10",
+   "book": "1 Juan",
+   "location": "4:9-10",
+   "category": "amor",
+   "theme": "Amor y fidelidad de Dios",
+   "level": "fruto",
+   "bonus": false,
+   "text": "En esto se mostró el amor de Dios para con nosotros, en que Dios envió á su Hijo unigénito al mundo, para que vivamos por él. En esto consiste el amor: no que nosotros hayamos amado á Dios, sino que él nos amó á nosotros, y ha enviado á su Hijo en propiciación por nuestros pecados.",
+   "words": 56,
+   "texts": {
+    "RV1909": "En esto se mostró el amor de Dios para con nosotros, en que Dios envió á su Hijo unigénito al mundo, para que vivamos por él. En esto consiste el amor: no que nosotros hayamos amado á Dios, sino que él nos amó á nosotros, y ha enviado á su Hijo en propiciación por nuestros pecados."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "4.3",
+   "order": 118,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "mateo-5-3-10",
+   "ref": "Mateo 5:3-10",
+   "book": "Mateo",
+   "location": "5:3-10",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Bienaventurados los pobres en espíritu: porque de ellos es el reino de los cielos. Bienaventurados los que lloran: porque ellos recibirán consolación. Bienaventurados los mansos: porque ellos recibirán la tierra por heredad. Bienaventurados los que tienen hambre y sed de justicia: porque ellos serán hartos. Bienaventurados los misericordiosos: porque ellos alcanzarán misericordia. Bienaventurados los de limpio corazón: porque ellos verán á Dios. Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios. Bienaventurados los que padecen persecución por causa de la justicia: porque de ellos es el reino de los cielos.",
+   "words": 91,
+   "texts": {
+    "RV1909": "Bienaventurados los pobres en espíritu: porque de ellos es el reino de los cielos. Bienaventurados los que lloran: porque ellos recibirán consolación. Bienaventurados los mansos: porque ellos recibirán la tierra por heredad. Bienaventurados los que tienen hambre y sed de justicia: porque ellos serán hartos. Bienaventurados los misericordiosos: porque ellos alcanzarán misericordia. Bienaventurados los de limpio corazón: porque ellos verán á Dios. Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios. Bienaventurados los que padecen persecución por causa de la justicia: porque de ellos es el reino de los cielos."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.4",
+   "order": 119,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "1-corintios-13-4-7",
+   "ref": "1 Corintios 13:4-7",
+   "book": "1 Corintios",
+   "location": "13:4-7",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "fruto",
+   "bonus": false,
+   "text": "La caridad es sufrida, es benigna; la caridad no tiene envidia, la caridad no hace sinrazón, no se ensancha; No es injuriosa, no busca lo suyo, no se irrita, no piensa el mal; No se huelga de la injusticia, mas se huelga de la verdad; Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.",
+   "words": 57,
+   "texts": {
+    "RV1909": "La caridad es sufrida, es benigna; la caridad no tiene envidia, la caridad no hace sinrazón, no se ensancha; No es injuriosa, no busca lo suyo, no se irrita, no piensa el mal; No se huelga de la injusticia, mas se huelga de la verdad; Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.4",
+   "order": 120,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "exodo-20-13",
+   "ref": "Éxodo 20:13",
+   "book": "Éxodo",
+   "location": "20:13",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "fruto",
+   "bonus": true,
+   "text": "No matarás.",
+   "words": 2,
+   "texts": {
+    "RV1909": "No matarás."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "4.4",
+   "order": 121,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "1-corintios-16-14",
+   "ref": "1 Corintios 16:14",
+   "book": "1 Corintios",
+   "location": "16:14",
+   "category": "vivir",
+   "theme": "Cómo vivir",
+   "level": "fruto",
+   "bonus": true,
+   "text": "Todas vuestras cosas sean hechas con caridad.",
+   "words": 7,
+   "texts": {
+    "RV1909": "Todas vuestras cosas sean hechas con caridad."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "4.4",
+   "order": 122,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "mateo-6-9-13",
+   "ref": "Mateo 6:9-13",
+   "book": "Mateo",
+   "location": "6:9-13",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Vosotros pues, oraréis así: Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Sea hecha tu voluntad, como en el cielo, así también en la tierra. Danos hoy nuestro pan cotidiano. Y perdónanos nuestras deudas, como también nosotros perdonamos á nuestros deudores. Y no nos metas en tentación, mas líbranos del mal: porque tuyo es el reino, y el poder, y la gloria, por todos los siglos. Amén.",
+   "words": 73,
+   "texts": {
+    "RV1909": "Vosotros pues, oraréis así: Padre nuestro que estás en los cielos, santificado sea tu nombre. Venga tu reino. Sea hecha tu voluntad, como en el cielo, así también en la tierra. Danos hoy nuestro pan cotidiano. Y perdónanos nuestras deudas, como también nosotros perdonamos á nuestros deudores. Y no nos metas en tentación, mas líbranos del mal: porque tuyo es el reino, y el poder, y la gloria, por todos los siglos. Amén."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.5",
+   "order": 123,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "salmos-1-1-3",
+   "ref": "Salmos 1:1-3",
+   "book": "Salmos",
+   "location": "1:1-3",
+   "category": "palabra",
+   "theme": "La Palabra y la oración",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Bienaventurado el varón que no anduvo en consejo de malos, ni estuvo en camino de pecadores, ni en silla de escarnecedores se ha sentado; Antes en la ley de Jehová está su delicia, y en su ley medita de día y de noche. Y será como el árbol plantado junto á arroyos de aguas, que da su fruto en su tiempo, y su hoja no cae; y todo lo que hace, prosperará.",
+   "words": 72,
+   "texts": {
+    "RV1909": "Bienaventurado el varón que no anduvo en consejo de malos, ni estuvo en camino de pecadores, ni en silla de escarnecedores se ha sentado; Antes en la ley de Jehová está su delicia, y en su ley medita de día y de noche. Y será como el árbol plantado junto á arroyos de aguas, que da su fruto en su tiempo, y su hoja no cae; y todo lo que hace, prosperará."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.5",
+   "order": 124,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "salmos-100-1-5",
+   "ref": "Salmos 100:1-5",
+   "book": "Salmos",
+   "location": "100:1-5",
+   "category": "alabanza",
+   "theme": "Alabanza y gratitud",
+   "level": "fruto",
+   "bonus": false,
+   "text": "Cantad alegres á Dios, habitantes de toda la tierra. Servid á Jehová con alegría: Venid ante su acatamiento con regocijo. Reconoced que Jehová él es Dios: El nos hizo, y no nosotros á nosotros mismos. Pueblo suyo somos, y ovejas de su prado. Entrad por sus puertas con reconocimiento, por sus atrios con alabanza: Alabadle, bendecid su nombre. Porque Jehová es bueno: para siempre es su misericordia, y su verdad por todas las generaciones.",
+   "words": 74,
+   "texts": {
+    "RV1909": "Cantad alegres á Dios, habitantes de toda la tierra. Servid á Jehová con alegría: Venid ante su acatamiento con regocijo. Reconoced que Jehová él es Dios: El nos hizo, y no nosotros á nosotros mismos. Pueblo suyo somos, y ovejas de su prado. Entrad por sus puertas con reconocimiento, por sus atrios con alabanza: Alabadle, bendecid su nombre. Porque Jehová es bueno: para siempre es su misericordia, y su verdad por todas las generaciones."
+   },
+   "source": "BibleGateway RVA",
+   "status": "review",
+   "unit": "4.6",
+   "order": 125,
+   "section": 4,
+   "difficulty": "passage"
+  },
+  {
+   "id": "juan-14-1-3",
+   "ref": "Juan 14:1-3",
+   "book": "Juan",
+   "location": "14:1-3",
+   "category": "esperanza",
+   "theme": "Esperanza y vida eterna",
+   "level": "fruto",
+   "bonus": false,
+   "text": "No se turbe vuestro corazón: creéis en Dios, creed también en mí. En la casa de mi Padre muchas moradas hay: de otra manera os lo hubiera dicho: voy, pues, á preparar lugar para vosotros. Y si me fuere, y os aparejare lugar, vendré otra vez, y os tomaré á mí mismo: para que donde yo estoy, vosotros también estéis.",
+   "words": 60,
+   "texts": {
+    "RV1909": "No se turbe vuestro corazón: creéis en Dios, creed también en mí. En la casa de mi Padre muchas moradas hay: de otra manera os lo hubiera dicho: voy, pues, á preparar lugar para vosotros. Y si me fuere, y os aparejare lugar, vendré otra vez, y os tomaré á mí mismo: para que donde yo estoy, vosotros también estéis."
+   },
+   "source": "Clásico (por validar)",
+   "status": "review",
+   "unit": "4.7",
+   "order": 126,
+   "section": 4,
+   "difficulty": "passage"
+  }
+ ]
+}

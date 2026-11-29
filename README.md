@@ -9,9 +9,13 @@ El origen del proyecto, las decisiones y los documentos base están en [docs/ori
 ```
 go.mod                  módulo Go del monorepo (github.com/jacknemesis/trivia)
 content/                contenido canónico, única fuente de verdad
-  verses/rv1909_fase1.json   159 versículos RV1909 en 9 secciones y 30 unidades
+  verses/banco.json          banco v2: 126 versículos RV1909 (26 bonus) en 4 niveles,
+                             12 categorías y 43 unidades, con texto por versión
   content.go                 lo embebe para el backend
-  tools/normalize.py         lo regenera desde docs/origen/.../bank.json
+  tools/curriculo.py         categorías, bonus y prueba de ubicación (lo que se edita a mano)
+  tools/build_bank.py        arma banco.json desde el currículo (make content)
+  tools/fetch_rva.py         baja el texto RV1909 que falte de BibleGateway (RVA)
+  fuentes/                   texto de origen: el banco de la fase 1 y lo bajado de BibleGateway
 backend/
   cmd/api               servidor HTTP
   cmd/lessondump        imprime lecciones generadas para revisar contenido
@@ -34,7 +38,7 @@ make test         # pruebas de Go (en el build-runner)
 make ios-gen      # genera apps/ios/TriBlia.xcodeproj
 make ios-build    # compila para el simulador
 make ios-test     # pruebas de iOS en el simulador "TriBlia iPhone"
-make lessons V="juan-3-16 salmos-23-1"   # revisar lecciones generadas
+make lessons V="juan-3-16 salmos-23-1-6"   # revisar lecciones generadas
 ```
 
 Con la API corriendo, abre `apps/ios/TriBlia.xcodeproj` y ejecuta en un simulador: la app la busca en `localhost:8080` (`TRIBLIA_API_URL` en `project.yml`).
@@ -49,9 +53,10 @@ xcrun simctl launch "TriBlia iPhone" app.triblia.ios -tribliaOpen juan-3-16 -tri
 
 | Método | Ruta | Qué hace |
 | --- | --- | --- |
-| GET | `/v1/path` | Secciones, unidades y versículos del camino |
+| GET | `/v1/path?version=` | Niveles (secciones), categorías (unidades) y versículos del camino en esa versión, más la lista de versiones y categorías |
+| GET | `/v1/placement?version=&seed=` | Prueba de ubicación: 6 versículos con 2 huecos cada uno |
 | GET | `/v1/verses/{id}` | Un versículo |
-| GET | `/v1/verses/{id}/lesson?seed=` | Lección del versículo: leer, completar, ordenar, ¿dónde está?, primeras letras y de memoria, más repasos de la unidad |
+| GET | `/v1/verses/{id}/lesson?version=&seed=` | Lección del versículo: leer, completar, ordenar, ¿dónde está?, primeras letras y de memoria, más repasos de la unidad |
 | POST | `/v1/users/{user}/reviews` | `{verseId, correct}`: actualiza la memoria del versículo |
 | PUT | `/v1/users/{user}/devices/{token}` | `{environment: sandbox\|production}`: registra el token de APNs del dispositivo |
 | POST | `/v1/users/{user}/push/test` | Manda una notificación de prueba a sus dispositivos. Solo con `APNS_TEST_ROUTE=1` |

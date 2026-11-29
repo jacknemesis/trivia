@@ -72,8 +72,8 @@ func TestEveryVerseBuilds(t *testing.T) {
 
 func TestDeterministic(t *testing.T) {
 	lb, _ := builder(t)
-	a, _ := lb.Build("salmos-23-1", 7)
-	b, _ := lb.Build("salmos-23-1", 7)
+	a, _ := lb.Build("juan-3-16", 7)
+	b, _ := lb.Build("juan-3-16", 7)
 	if !reflect.DeepEqual(a, b) {
 		t.Fatal("misma semilla, lecciones distintas")
 	}

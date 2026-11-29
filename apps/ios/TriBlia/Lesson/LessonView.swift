@@ -5,6 +5,7 @@ struct LessonScreen: View {
     let verse: PathVerse
     var api: APIClient = .shared
     @Environment(\.dismiss) private var dismiss
+    @Environment(PlayerProgress.self) private var progress
     @State private var model: LessonModel?
     @State private var error: String?
 
@@ -29,7 +30,7 @@ struct LessonScreen: View {
     private func load() async {
         error = nil
         do {
-            let loaded = LessonModel(lesson: try await api.lesson(verseID: verse.id))
+            let loaded = LessonModel(lesson: try await api.lesson(verseID: verse.id, version: progress.activeVersion))
             #if DEBUG
             loaded.debugAutoplay()
             #endif

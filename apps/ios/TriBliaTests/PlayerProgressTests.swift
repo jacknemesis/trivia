@@ -36,3 +36,29 @@ struct PlayerProgressTests {
         #expect(p.currentStreak(now: day(4)) == 1)
     }
 }
+
+@MainActor
+struct OnboardingProgressTests {
+    @Test func onboardingIsSavedAndKnownVersesCount() {
+        let suite = "triblia.tests.\(UUID().uuidString)"
+        let p = PlayerProgress(defaults: UserDefaults(suiteName: suite)!)
+        #expect(p.needsOnboarding)
+        #expect(p.activeVersion == "RV1909")
+        p.finishOnboarding(version: "RV1909", level: "raiz", known: ["juan-3-16", "jeremias-29-11"])
+        #expect(!p.needsOnboarding)
+        #expect(p.completed == ["juan-3-16", "jeremias-29-11"])
+        // Lo que acertó en la prueba no da XP ni racha: no jugó una lección.
+        #expect(p.xp == 0 && p.currentStreak() == 0)
+
+        let reopened = PlayerProgress(defaults: UserDefaults(suiteName: suite)!)
+        #expect(reopened.startLevel == "raiz")
+        #expect(reopened.version == "RV1909")
+        reopened.resetOnboarding()
+        #expect(reopened.needsOnboarding)
+        #expect(reopened.completed.count == 2)
+    }
+
+    @Test func placementLevels() {
+        #expect((0...6).map(Levels.placed) == ["semilla", "semilla", "semilla", "raiz", "raiz", "tronco", "fruto"])
+    }
+}

@@ -25,12 +25,16 @@ struct APIClient: Sendable {
             ?? URL(string: "http://localhost:8080")!
     )
 
-    func path() async throws -> PathResponse {
-        try await send(URLRequest(url: baseURL.appending(path: "v1/path")))
+    func path(version: String = BibleVersions.default) async throws -> PathResponse {
+        try await send(URLRequest(url: baseURL.appending(path: "v1/path").appending(queryItems: [.init(name: "version", value: version)])))
     }
 
-    func lesson(verseID: String) async throws -> Lesson {
-        try await send(URLRequest(url: baseURL.appending(path: "v1/verses/\(verseID)/lesson")))
+    func lesson(verseID: String, version: String = BibleVersions.default) async throws -> Lesson {
+        try await send(URLRequest(url: baseURL.appending(path: "v1/verses/\(verseID)/lesson").appending(queryItems: [.init(name: "version", value: version)])))
+    }
+
+    func placement(version: String) async throws -> Placement {
+        try await send(URLRequest(url: baseURL.appending(path: "v1/placement").appending(queryItems: [.init(name: "version", value: version)])))
     }
 
     @discardableResult

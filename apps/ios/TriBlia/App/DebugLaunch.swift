@@ -17,6 +17,11 @@ import Foundation
 ///   (`-tribliaPlus YES`).
 /// - tribliaPaywall: abre la pantalla de Plus al cargar el camino, con ese
 ///   placement (`-tribliaPaywall settings`). Enciende Plus.
+/// - tribliaOnboarding: vuelve a la bienvenida y abre ese paso: `version`,
+///   `nivel`, `prueba` o `resultado-<nivel>` (`resultado-raiz`).
+/// - tribliaPlacementPicks: en la prueba, deja puestos los primeros N huecos.
+/// - tribliaLevel: salta la bienvenida y empieza el camino en ese nivel
+///   (`-tribliaLevel tronco`).
 enum DebugLaunch {
     static var askPush: Bool { UserDefaults.standard.bool(forKey: "tribliaPush") }
     static var openVerse: String? { UserDefaults.standard.string(forKey: "tribliaOpen") }
@@ -24,6 +29,15 @@ enum DebugLaunch {
     static var show: String? { UserDefaults.standard.string(forKey: "tribliaShow") }
     static var paywall: String? { UserDefaults.standard.string(forKey: "tribliaPaywall") }
     static var plus: Bool { UserDefaults.standard.bool(forKey: "tribliaPlus") || paywall != nil }
+    static var onboardingStep: String? { UserDefaults.standard.string(forKey: "tribliaOnboarding") }
+    static var placementPicks: Int { UserDefaults.standard.integer(forKey: "tribliaPlacementPicks") }
+    static var level: String? { UserDefaults.standard.string(forKey: "tribliaLevel") }
+
+    /// Aplica tribliaOnboarding y tribliaLevel al progreso guardado.
+    @MainActor static func apply(to progress: PlayerProgress) {
+        if onboardingStep != nil { progress.resetOnboarding() }
+        if let level { progress.finishOnboarding(version: BibleVersions.default, level: level) }
+    }
 }
 
 extension LessonModel {
