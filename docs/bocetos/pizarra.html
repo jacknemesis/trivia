@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boceto: la pizarra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+:root {
+  --pizarra: #27342D; --pizarra-borde: #1C2621; --tiza: #F1EFE6; --tiza-tenue: rgba(241,239,230,.28);
+  --tiza-amarilla: #F3D27A; --granada: #E0718F; --madera: #8A5E3C; --madera-osc: #6B452A;
+  --tinta: #1E2B1F; --tinta-suave: #4A5A48; --hoja: #4E8A3A; --hoja-osc: #376428; --cielo: #E9F0E4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #E2E4DE; font-family: 'Alegreya Sans', sans-serif; color: var(--tinta); padding: 48px; width: 1900px; }
+.hoja-titulo { font-family: 'Alegreya', serif; font-weight: 800; font-size: 40px; margin-bottom: 6px; }
+.hoja-sub { font-size: 20px; color: var(--tinta-suave); margin-bottom: 36px; max-width: 80ch; line-height: 1.35; }
+.fila { display: flex; gap: 40px; }
+.tel { width: 402px; height: 874px; border-radius: 52px; overflow: hidden; position: relative; flex: none;
+       background: var(--pizarra); color: var(--tiza);
+       box-shadow: 0 0 0 10px #1c1f1b, 0 0 0 11px #3a3f38; }
+.tel::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.05), transparent 60%),
+              radial-gradient(ellipse at 70% 75%, rgba(255,255,255,.04), transparent 55%); }
+.pie { margin-top: 26px; font-size: 18px; color: var(--tinta-suave); max-width: 402px; line-height: 1.4; }
+.pie b { color: var(--tinta); }
+.isla { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 20px; background: #000; z-index: 2; }
+.estado { height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 14px 34px 0; font-weight: 800; font-size: 17px; color: var(--tiza); }
+.arriba { display: flex; align-items: center; gap: 14px; padding: 8px 22px 0; }
+.cerrar { font-size: 26px; color: var(--tiza-tenue); font-weight: 500; }
+.rayas { display: flex; gap: 7px; }
+.rayas i { width: 4px; height: 22px; border-radius: 2px; background: var(--tiza-tenue); transform: rotate(8deg); }
+.rayas i.ok { background: var(--tiza); }
+.cita { padding: 34px 26px 0; font-family: 'Alegreya', serif; font-weight: 700; font-size: 20px; color: var(--tiza-amarilla); }
+.indic { padding: 4px 26px 0; font-size: 17px; color: rgba(241,239,230,.62); font-weight: 500; }
+.verso { padding: 22px 26px 0; font-family: 'Alegreya', serif; font-weight: 500; font-size: 31px; line-height: 1.42; }
+.verso .frase { display: block; margin-bottom: 14px; }
+.verso .tenue { color: var(--tiza-tenue); }
+.borrado { display: inline-block; min-width: 3.3em; height: .95em; vertical-align: -0.12em; border-radius: 6px;
+           background: rgba(241,239,230,.10); box-shadow: 0 0 14px 4px rgba(241,239,230,.07); border-bottom: 3px solid var(--tiza-amarilla); }
+.hueco { display: inline-block; margin: 0 .12em; height: .9em; vertical-align: -0.1em; border-bottom: 2px dashed var(--tiza-tenue); }
+.hueco.actual { border-bottom: 3px solid var(--tiza-amarilla); }
+.puesta { color: var(--tiza-amarilla); }
+.ayuda { color: var(--granada); text-decoration: underline wavy var(--granada); text-underline-offset: 6px; }
+.repisa { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(var(--madera), var(--madera-osc));
+          border-top: 3px solid #A87850; padding: 18px 18px 40px; }
+.tizas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.tizas span { background: var(--tiza); color: var(--tinta); font-family: 'Alegreya', serif; font-weight: 700; font-size: 22px;
+              padding: 8px 16px; border-radius: 10px; box-shadow: 0 3px 0 #C9C4B1; }
+.tizas span.usada { opacity: .3; }
+.boton { background: var(--tiza-amarilla); color: #3B2E0B; font-weight: 800; font-size: 19px; text-align: center; padding: 15px; border-radius: 16px; box-shadow: 0 4px 0 #B8963F; }
+.boton.claro { background: transparent; color: var(--tiza); box-shadow: none; border: 2px solid rgba(241,239,230,.35); }
+.oir { margin: 26px 26px 0; display: inline-flex; gap: 10px; align-items: center; border: 2px solid rgba(241,239,230,.35); border-radius: 14px; padding: 10px 16px; font-weight: 700; font-size: 17px; }
+.nota { margin: 16px 26px 0; font-size: 16px; color: var(--granada); font-weight: 700; }
+.teclado { display: grid; gap: 7px; margin-bottom: 4px; }
+.teclado div { display: flex; gap: 6px; justify-content: center; }
+.teclado b { width: 31px; height: 42px; border-radius: 8px; background: rgba(241,239,230,.92); color: var(--tinta); display: grid; place-items: center; font-size: 19px; font-weight: 700; }
+.teclado b.ok { background: var(--tiza-amarilla); }
+.final { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: var(--cielo); color: var(--tinta);
+         border-radius: 34px 34px 0 0; padding: 0 22px 40px; text-align: center; }
+.final h2 { font-family: 'Alegreya', serif; font-weight: 800; font-size: 28px; margin-top: -10px; }
+.final p { font-size: 17px; color: var(--tinta-suave); margin: 6px 6px 18px; line-height: 1.35; }
+.final .boton { background: var(--hoja); color: #fff; box-shadow: 0 4px 0 var(--hoja-osc); }
+.pasos { margin-top: 44px; background: #fff; border-radius: 28px; padding: 28px 32px; max-width: 1730px; }
+.pasos h2 { font-family: 'Alegreya', serif; font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+.pasos ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 30px; list-style: none; counter-reset: p; }
+.pasos li { counter-increment: p; font-size: 17px; color: var(--tinta-suave); line-height: 1.35; padding-left: 38px; position: relative; }
+.pasos li::before { content: counter(p); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--pizarra); color: var(--tiza); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.pasos li b { color: var(--tinta); }
+</style>
+</head>
+<body>
+<div class="hoja-titulo">Boceto 2. La lección en una pizarra</div>
+<div class="hoja-sub">El versículo no se va de la pantalla. Se aprende por frases y las palabras se borran de a poco, como en el tablero de la escuela dominical. Las piezas de tiza salen del mismo versículo y el acierto o el error se marca en la palabra, no en una franja abajo. Ejemplo: el día 1 de Salmos 119:105.</div>
+
+<div class="fila">
+  <!-- 1 -->
+  <div>
+    <div class="tel">
+      <div class="isla"></div>
+      <div class="estado"><span>9:41</span><span>●●●</span></div>
+      <div class="arriba"><span class="cerrar">✕</span><div class="rayas"><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cita">Salmos 119:105</div>
+      <div class="indic">Léelo y escúchalo. Son dos frases.</div>
+      <div class="verso">
+        <span class="frase">Lámpara es á mis pies tu palabra,</span>
+        <span class="frase">y lumbrera á mi camino.</span>
+      </div>
+      <div class="oir"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 8 h4 l5 -4 v14 l-5 -4 h-4 Z M15 7 q3 4 0 8" stroke="#F1EFE6" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Escuchar</div>
+      <div class="repisa"><div class="boton">Ya lo leí</div></div>
+    </div>
+    <p class="pie"><b>Leer y escuchar.</b> Arriba, rayas de tiza en vez de barra de progreso. El versículo ya viene partido en frases de 4 a 8 palabras.</p>
+  </div>
+
+  <!-- 2 -->
+  <div>
+    <div class="tel">
+      <div class="isla"></div>
+      <div class="estado"><span>9:41</span><span>●●●</span></div>
+      <div class="arriba"><span class="cerrar">✕</span><div class="rayas"><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cita">Salmos 119:105</div>
+      <div class="indic">Frase 1. Se borró una palabra.</div>
+      <div class="verso">
+        <span class="frase">Lámpara es á mis pies tu <span class="borrado"></span>,</span>
+        <span class="frase tenue">y lumbrera á mi camino.</span>
+      </div>
+      <div class="repisa">
+        <div class="tizas"><span>camino</span><span>palabra</span><span>lumbrera</span></div>
+        <div class="boton claro">No me acuerdo</div>
+      </div>
+    </div>
+    <p class="pie"><b>Borrar de a poco.</b> Primero falta una palabra, luego media frase, luego toda. Las opciones son palabras del mismo versículo, así que no se adivina por descarte.</p>
+  </div>
+
+  <!-- 3 -->
+  <div>
+    <div class="tel">
+      <div class="isla"></div>
+      <div class="estado"><span>9:41</span><span>●●●</span></div>
+      <div class="arriba"><span class="cerrar">✕</span><div class="rayas"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i></div></div>
+      <div class="cita">Salmos 119:105</div>
+      <div class="indic">Las dos frases. Toca la primera letra de cada palabra.</div>
+      <div class="verso">
+        <span class="frase"><span class="puesta">Lámpara es á mis</span> <span class="ayuda">pies</span> <span class="puesta">tu</span> <span class="hueco actual" style="width:4.3em"></span>,</span>
+        <span class="frase"><span class="hueco" style="width:.5em"></span> <span class="hueco" style="width:3.4em"></span> <span class="hueco" style="width:.5em"></span> <span class="hueco" style="width:1em"></span> <span class="hueco" style="width:2.6em"></span>.</span>
+      </div>
+      <div class="nota">«pies» necesitó ayuda: vuelve al final del día.</div>
+      <div class="repisa">
+        <div class="teclado">
+          <div><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b class="ok">p</b></div>
+          <div><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b><b>ñ</b></div>
+          <div><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="pie"><b>Unir las frases, casi sin pistas.</b> Solo ves el largo de cada palabra y tocas su primera letra. Si fallas dos veces, la palabra aparece en rojo, se cuenta como ayuda y vuelve a salir.</p>
+  </div>
+
+  <!-- 4 -->
+  <div>
+    <div class="tel">
+      <div class="isla"></div>
+      <div class="estado"><span>9:41</span><span>●●●</span></div>
+      <div class="arriba"><span class="cerrar">✕</span><div class="rayas"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div>
+      <div class="cita">Salmos 119:105</div>
+      <div class="verso">
+        <span class="frase">Lámpara es á mis pies tu palabra,</span>
+        <span class="frase">y lumbrera á mi camino.</span>
+      </div>
+      <div class="final">
+        <i data-planta="brote" data-tam="150"></i>
+        <h2>Quedó sembrado</h2>
+        <p>Mañana lo afianzas: te lo pido con menos pistas. Tu planta de La Palabra ya tiene su primer brote.</p>
+        <div class="boton">Volver al huerto</div>
+      </div>
+    </div>
+    <p class="pie"><b>Sembrado.</b> El día 1 termina aquí, sin pedirlo entero de memoria. El versículo pasa al huerto como brote.</p>
+  </div>
+</div>
+
+<div class="pasos">
+  <h2>El día 1 completo de Salmos 119:105 (12 palabras, unos 4 minutos)</h2>
+  <ol>
+    <li><b>Leer y escuchar</b> el versículo entero, partido en sus dos frases.</li>
+    <li><b>Frase 1, falta una palabra:</b> la pones con una pieza de tiza.</li>
+    <li><b>Frase 1, falta la mitad:</b> pones tres palabras en su sitio.</li>
+    <li><b>Frase 1 entera:</b> la armas con las piezas en orden.</li>
+    <li><b>Frase 2:</b> los mismos tres pasos, más cortos.</li>
+    <li><b>Las dos frases juntas,</b> con la mitad borrada.</li>
+    <li><b>Primera letra de cada palabra,</b> viendo solo el largo de cada una.</li>
+    <li><b>Repetir lo que necesitó ayuda</b> y cerrar: queda sembrado.</li>
+  </ol>
+</div>
+<script src="comun.js"></script>
+</body>
+</html>

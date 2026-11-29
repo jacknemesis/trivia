@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Boceto: el huerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+:root {
+  --cielo: #E9F0E4; --terreno: #DAE6CF; --tinta: #1E2B1F; --tinta-suave: #4A5A48; --tenue: #7D8B79;
+  --hoja: #4E8A3A; --hoja-osc: #376428; --tierra: #6B4A33; --trigo: #D9A441; --granada: #B52B57; --agua: #3D7FB8;
+  --hoja-sheet: #E2E4DE;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--hoja-sheet); font-family: 'Alegreya Sans', sans-serif; color: var(--tinta); padding: 48px; width: 1460px; }
+.hoja-titulo { font-family: 'Alegreya', serif; font-weight: 800; font-size: 40px; margin-bottom: 6px; }
+.hoja-sub { font-size: 20px; color: var(--tinta-suave); margin-bottom: 36px; max-width: 70ch; }
+.fila { display: flex; gap: 40px; align-items: flex-start; }
+.tel { width: 402px; height: 874px; border-radius: 52px; background: var(--cielo); overflow: hidden; position: relative;
+       box-shadow: 0 0 0 10px #1c1f1b, 0 0 0 11px #3a3f38; flex: none; }
+.pie { margin-top: 26px; font-size: 18px; color: var(--tinta-suave); max-width: 402px; line-height: 1.4; }
+.pie b { color: var(--tinta); }
+.estado { height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 14px 34px 0; font-weight: 800; font-size: 17px; }
+.isla { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 20px; background: #000; }
+
+/* Huerto */
+.cab { padding: 14px 22px 0; }
+.cab h1 { font-family: 'Alegreya', serif; font-weight: 800; font-size: 38px; letter-spacing: -.5px; }
+.cab p { font-size: 17px; color: var(--tinta-suave); margin-top: 2px; }
+.cab p b { color: var(--hoja-osc); }
+.hoy { margin: 16px 16px 0; display: grid; gap: 10px; }
+.accion { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; }
+.accion .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.accion h3 { font-size: 18px; font-weight: 800; }
+.accion p { font-size: 15px; font-weight: 500; opacity: .85; }
+.sembrar { background: var(--hoja); color: #fff; box-shadow: inset 0 -4px 0 var(--hoja-osc); }
+.sembrar .ico { background: rgba(255,255,255,.16); }
+.regar { background: #fff; color: var(--tinta); border: 2px solid #CFDDC6; }
+.regar .ico { background: #E3EEF7; }
+.terreno { margin: 16px 16px 0; background: var(--terreno); border-radius: 26px; padding: 10px 6px 6px;
+           display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 2px; }
+.cuadro { text-align: center; padding-bottom: 6px; }
+.cuadro span { display: block; font-size: 14px; font-weight: 700; color: var(--tinta-suave); margin-top: -6px; }
+.cuadro.sed span { color: #8A6E1E; }
+.barra { position: absolute; bottom: 0; left: 0; right: 0; height: 86px; background: #fff; border-top: 1px solid #D5E0CD;
+         display: flex; justify-content: space-around; padding-top: 12px; }
+.barra div { text-align: center; font-size: 13px; font-weight: 700; color: var(--tenue); }
+.barra div.on { color: var(--hoja-osc); }
+.barra svg { display: block; margin: 0 auto 3px; }
+
+/* Detalle */
+.volver { padding: 6px 18px 0; color: var(--tenue); font-weight: 800; font-size: 17px; }
+.det-cab { text-align: center; padding-top: 2px; }
+.det-cab h1 { font-family: 'Alegreya', serif; font-weight: 800; font-size: 32px; }
+.det-cab p { font-size: 17px; color: var(--tinta-suave); }
+.lista { margin: 12px 16px 0; display: grid; gap: 8px; }
+.vers { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 6px 12px 6px 6px; }
+.vers .info { flex: 1; }
+.vers h3 { font-family: 'Alegreya', serif; font-size: 19px; font-weight: 700; }
+.vers p { font-size: 14px; color: var(--tenue); font-weight: 500; }
+.vers .tag { font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 10px; }
+.t-guardado { background: #F6E1E8; color: var(--granada); }
+.t-afianzar { background: #E1EEDA; color: var(--hoja-osc); }
+.t-sed { background: #F3EBCF; color: #7E6417; }
+.t-sig { background: var(--hoja); color: #fff; }
+.vers.cerrado { background: transparent; border: 2px dashed #C9D6C0; }
+.vers.cerrado h3, .vers.cerrado p { color: #9AA696; }
+
+/* Leyenda */
+.leyenda { width: 520px; background: #fff; border-radius: 28px; padding: 28px 28px 20px; }
+.leyenda h2 { font-family: 'Alegreya', serif; font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+.leyenda > p { font-size: 17px; color: var(--tinta-suave); margin-bottom: 16px; line-height: 1.4; }
+.ley { display: flex; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid #ECEFE8; }
+.ley h3 { font-size: 19px; font-weight: 800; }
+.ley p { font-size: 16px; color: var(--tinta-suave); line-height: 1.35; }
+</style>
+</head>
+<body>
+<div class="hoja-titulo">Boceto 1. El huerto</div>
+<div class="hoja-sub">La pantalla principal deja de ser un camino. Cada categoría es una planta que crece con los versículos que guardas, y lo que hay que hacer hoy está arriba: sembrar uno nuevo y regar los que tienen sed.</div>
+
+<div class="fila">
+  <div>
+    <div class="tel">
+      <div class="isla"></div>
+      <div class="estado"><span>9:41</span><span>●●●</span></div>
+      <div class="cab">
+        <h1>Tu huerto</h1>
+        <p><b>14 versículos</b> guardados en el corazón</p>
+      </div>
+      <div class="hoy">
+        <div class="accion sembrar">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 26 26"><ellipse cx="13" cy="16" rx="6" ry="4.5" fill="#F3D27A"/><path d="M13 12 C13 8, 15 6, 19 5 C18 9, 16 11, 13 12 Z" fill="#CFE7B9"/></svg></div>
+          <div><h3>Sembrar uno nuevo</h3><p>Salmos 119:105, 12 palabras</p></div>
+        </div>
+        <div class="accion regar">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 3 C13 3, 6 12, 6 16 a7 7 0 0 0 14 0 C20 12, 13 3, 13 3 Z" fill="#3D7FB8"/></svg></div>
+          <div><h3>Regar 3 que tienen sed</h3><p>Unos 4 minutos</p></div>
+        </div>
+      </div>
+      <div class="terreno">
+        <div class="cuadro"><i data-planta="hoja" data-tam="92"></i><span>Ánimo</span></div>
+        <div class="cuadro sed"><i data-planta="sediento" data-tam="92"></i><span>Fortaleza</span></div>
+        <div class="cuadro"><i data-planta="hoja" data-tam="92"></i><span>Paz</span></div>
+        <div class="cuadro"><i data-planta="brote" data-tam="92"></i><span>Refugio</span></div>
+        <div class="cuadro"><i data-planta="fruto" data-tam="92"></i><span>Confianza</span></div>
+        <div class="cuadro sed"><i data-planta="sediento" data-tam="92"></i><span>Evangelio</span></div>
+        <div class="cuadro"><i data-planta="brote" data-tam="92"></i><span>Amor de Dios</span></div>
+        <div class="cuadro"><i data-planta="semilla" data-tam="92"></i><span>Identidad</span></div>
+        <div class="cuadro sed"><i data-planta="sediento" data-tam="92"></i><span>Cómo vivir</span></div>
+      </div>
+      <div class="barra">
+        <div class="on"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21 V11 M12 13 C8 13 6 10 6 6 C10 6 12 9 12 13 M12 11 C12 7 14 4 18 4 C18 8 16 11 12 11" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Huerto</div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 4 h10 l4 4 v12 H5 Z M8 11 h8 M8 15 h8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Mis versículos</div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M4 21 c1-5 5-7 8-7 s7 2 8 7" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>Perfil</div>
+      </div>
+    </div>
+    <p class="pie"><b>Tu huerto.</b> Doce plantas, una por categoría (aquí se ven nueve; las demás, al bajar). Crecen de semilla a árbol con fruto según los versículos guardados. Las amarillas con gota tienen sed: les toca repaso.</p>
+  </div>
+
+  <div>
+    <div class="tel">
+      <div class="isla"></div>
+      <div class="estado"><span>9:41</span><span>●●●</span></div>
+      <div class="volver">‹ Huerto</div>
+      <div class="det-cab">
+        <i data-planta="hoja" data-tam="150"></i>
+        <h1>Ánimo y valentía</h1>
+        <p>3 guardados de 8, de corto a largo</p>
+      </div>
+      <div class="lista">
+        <div class="vers"><i data-planta="fruto" data-tam="50"></i><div class="info"><h3>Salmos 27:14</h3><p>12 palabras</p></div><span class="tag t-guardado">Guardado</span></div>
+        <div class="vers"><i data-planta="sediento" data-tam="50"></i><div class="info"><h3>2 Timoteo 1:7</h3><p>20 palabras</p></div><span class="tag t-sed">Tiene sed</span></div>
+        <div class="vers"><i data-planta="hoja" data-tam="50"></i><div class="info"><h3>Salmos 27:1</h3><p>22 palabras</p></div><span class="tag t-afianzar">Afianzando</span></div>
+        <div class="vers"><i data-planta="brote" data-tam="50"></i><div class="info"><h3>Juan 16:33</h3><p>23 palabras</p></div><span class="tag t-sig">Sembrar</span></div>
+        <div class="vers cerrado"><i data-planta="cerrado" data-tam="50"></i><div class="info"><h3>Josué 1:9</h3><p>25 palabras</p></div></div>
+        <div class="vers cerrado"><i data-planta="cerrado" data-tam="50"></i><div class="info"><h3>Deuteronomio 31:6</h3><p>26 palabras</p></div></div>
+      </div>
+    </div>
+    <p class="pie"><b>Una planta por dentro.</b> Sus versículos en orden de largo, no de fama. Cada uno muestra en qué va y el siguiente se siembra cuando el anterior ya echó raíz.</p>
+  </div>
+
+  <div class="leyenda">
+    <h2>Cómo crece un versículo</h2>
+    <p>Cada versículo pasa por tres días de trabajo y después solo pide riego de vez en cuando.</p>
+    <div class="ley"><i data-planta="semilla" data-tam="72"></i><div><h3>Por sembrar</h3><p>Todavía no lo empiezas.</p></div></div>
+    <div class="ley"><i data-planta="brote" data-tam="72"></i><div><h3>Sembrado, día 1</h3><p>Lo aprendiste por frases en la pizarra. Nadie te pide decirlo de memoria todavía.</p></div></div>
+    <div class="ley"><i data-planta="hoja" data-tam="72"></i><div><h3>Afianzando, día 2</h3><p>Ya lo dices con muy pocas pistas.</p></div></div>
+    <div class="ley"><i data-planta="fruto" data-tam="72"></i><div><h3>Guardado, día 3 en adelante</h3><p>Lo dices entero de memoria. Cuenta para tu huerto.</p></div></div>
+    <div class="ley"><i data-planta="sediento" data-tam="72"></i><div><h3>Tiene sed</h3><p>Le toca repaso (a los 3, 7, 14 y 30 días). No se muere ni te quita nada: solo pide agua.</p></div></div>
+  </div>
+</div>
+<script src="comun.js"></script>
+</body>
+</html>
